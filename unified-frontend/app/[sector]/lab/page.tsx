@@ -119,7 +119,9 @@ const SUPPLY_CONTROLS: Record<string, SupplyControl[]> = {
     { key: "circular_cap", label: "Circular textiles cap", unit: "% demand", min: 5, max: 40, step: 5, default: 40, desc: "Max fraction served by Circular-Textiles" },
   ],
   fertiliser: [{ key: "bio_cap", label: "Bio-Ammonia supply cap", unit: "% demand", min: 5, max: 50, step: 5, default: 35, desc: "Max fraction from biomass-based ammonia route" }],
-  steel:      [],
+  steel:      [
+    { key: "scrap_collection_rate", label: "Scrap collection rate", unit: "% EOL collected", min: 70, max: 95, step: 1, default: 80, desc: "Share of end-of-life steel scrap collected for recycling (confirmed cost-saving intervention — IEA SDS benchmark is 90%; requires Dynamic Scrap toggle ON)" },
+  ],
 };
 
 // Reference carbon prices — calibrated to sector YAML configs (all sectors share same trajectory)

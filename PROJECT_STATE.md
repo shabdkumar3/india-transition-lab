@@ -37,10 +37,10 @@ D:\niti\
 |------|-------------|---------------------|--------------------------------------|
 | 3010 | ALL         | Next.js 16 App Router | `D:\niti\unified-frontend`          |
 | 8000 | Steel       | Pyomo MILP (HiGHS)  | `D:\niti\steel-transition-model\webapp\app\main.py` |
-| 8001 | Cement      | scipy MILP (HiGHS)  | `D:\niti\sector-backends\cement_backend_v2.py`      |
-| 8002 | Aluminium   | scipy MILP (HiGHS)  | `D:\niti\sector-backends\aluminium_backend_v2.py`   |
-| 8003 | Textile     | scipy MILP (HiGHS)  | `D:\niti\sector-backends\textile_backend_v2.py`     |
-| 8004 | Fertiliser  | scipy MILP (HiGHS)  | `D:\niti\sector-backends\fertiliser_backend_v2.py`  |
+| 8001 | Cement      | scipy MILP (HiGHS)  | `D:\niti\sector-backends\cement_backend_v3.py`      |
+| 8002 | Aluminium   | scipy MILP (HiGHS)  | `D:\niti\sector-backends\aluminium_backend_v3.py`   |
+| 8003 | Textile     | scipy MILP (HiGHS)  | `D:\niti\sector-backends\textile_backend_v3.py`     |
+| 8004 | Fertiliser  | scipy MILP (HiGHS)  | `D:\niti\sector-backends\fertiliser_backend_v3.py`  |
 
 **Start everything**: `powershell -ExecutionPolicy Bypass -File D:\niti\start_all.ps1`
 
@@ -115,13 +115,13 @@ Remaining failures: `test_scrap_price_path` (3), `test_scrap_regression` (2), `t
 ## 6. Non-Steel Backends (sector-backends/)
 
 ### Common Pattern
-Each backend (`cement_backend_v2.py`, etc.) is a FastAPI app + `solve()` function that:
+Each backend (`cement_backend_v3.py`, etc.) is a FastAPI app + `solve()` function that:
 1. Takes scenario parameters (carbon_price, capex_multiplier, resource price adjs, etc.)
 2. Builds a cost vector `c[]` over routes × time periods
 3. Applies HiGHS MILP via `scipy.optimize.milp`
 4. Returns yearly_results dict
 
-### Cement Backend (`cement_backend_v2.py`, port 8001)
+### Cement Backend (`cement_backend_v3.py`, port 8001)
 **Routes**: Coal-Blended (base), AltFuel-Blended, Coal-LC3, CCUS-Blended, Coal-OPC
 **Key `solve()` params**:
 ```python
@@ -136,7 +136,7 @@ alt_fuel_cap: float = 0.80        # max fraction from AltFuel route
 discount_rate_adj: float = 0.0    # ±ppt adjustment to WACC
 ```
 
-### Aluminium Backend (`aluminium_backend_v2.py`, port 8002)
+### Aluminium Backend (`aluminium_backend_v3.py`, port 8002)
 **Routes**: Coal-Smelting (base), Grid-Electrolysis, RE-Electrolysis, Inert-Anode, Secondary-Al
 **Key `solve()` params**:
 ```python
@@ -150,7 +150,7 @@ capex_by_route: Dict[str,float]
 discount_rate_adj: float = 0.0
 ```
 
-### Textile Backend (`textile_backend_v2.py`, port 8003)
+### Textile Backend (`textile_backend_v3.py`, port 8003)
 **Routes**: Coal-Processing (base), Gas-Processing, Biomass-Processing, RE-Processing, Circular-Textiles
 **Key `solve()` params**:
 ```python
@@ -165,7 +165,7 @@ capex_by_route: Dict[str,float]
 discount_rate_adj: float = 0.0
 ```
 
-### Fertiliser Backend (`fertiliser_backend_v2.py`, port 8004)
+### Fertiliser Backend (`fertiliser_backend_v3.py`, port 8004)
 **Routes**: Coal-Ammonia (base), NG-SMR, NG-SMR-CCUS, Green-H2-Urea, Bio-Ammonia
 **Key `solve()` params**:
 ```python
@@ -351,10 +351,10 @@ Invoke-RestMethod http://localhost:8004/health
 | `D:\niti\unified-frontend\lib\sectors.ts` | All sector config, Vol.4 anchors, route colors |
 | `D:\niti\unified-frontend\lib\api.ts` | API call wrappers |
 | `D:\niti\unified-frontend\app\[sector]\lab\page.tsx` | Lab page — full parameter UI |
-| `D:\niti\sector-backends\cement_backend_v2.py` | Cement MILP backend |
-| `D:\niti\sector-backends\aluminium_backend_v2.py` | Aluminium MILP backend |
-| `D:\niti\sector-backends\textile_backend_v2.py` | Textile MILP backend |
-| `D:\niti\sector-backends\fertiliser_backend_v2.py` | Fertiliser MILP backend |
+| `D:\niti\sector-backends\cement_backend_v3.py` | Cement MILP backend |
+| `D:\niti\sector-backends\aluminium_backend_v3.py` | Aluminium MILP backend |
+| `D:\niti\sector-backends\textile_backend_v3.py` | Textile MILP backend |
+| `D:\niti\sector-backends\fertiliser_backend_v3.py` | Fertiliser MILP backend |
 | `D:\niti\steel-transition-model\src\steel_model\optimization\model.py` | Full steel MILP (3000+ lines) |
 | `D:\niti\steel-transition-model\configs\optimization\baseline.yaml` | Steel baseline config |
 | `D:\niti\steel-transition-model\configs\optimization\mode_b_policy.yaml` | CPS/NZS policy config |
@@ -669,6 +669,8 @@ expected direction, not results.
   `_v3` version of each. The `_v2` files still exist on disk but are not served. **Not corrected in
   this phase** (flagged for a future documentation-only session) — same pattern first found during the
   cement research pass.
+  **Corrected 2026-12-09**: all "current state" references above (§3, §5, §6, §11) now say `_v3`; this
+  historical note is left as-is since it documents the finding itself, not current state.
 - All four `*-transition-model/` legacy directories (cement, aluminium, fertiliser, textile) were
   independently confirmed unused: no live config files, not imported by `combined_backend.py`.
   `sector-backends/*_backend_v3.py` + `sector-backends/configs/*_config.yaml` is the live model for

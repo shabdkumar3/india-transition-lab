@@ -57,12 +57,21 @@ const TT = {
   boxShadow: "0 4px 16px rgba(0,0,0,0.08)",
 };
 
+// India's own stated goal: net zero by 2070 (COP26). No official interim
+// cumulative industrial-CO2 "budget" number exists for these 5 sectors, so
+// this is NOT an official allocation — it's a simple reference line: hold
+// 2024 industrial CO2 flat (no growth) through 2070, for scale only.
+function nationalFlatReferenceGt(co2_2024_total: number): number {
+  return (co2_2024_total * 47) / 1000; // 2024..2070 inclusive, Mt -> Gt
+}
+
 export default function ComparePage() {
   const [scenario, setScenario] = useState<ScenarioKey>("CPS");
   const [metric,   setMetric]   = useState<MetricKey>("co2_intensity");
   const [selected, setSelected] = useState<Set<string>>(new Set(SECTOR_LIST.map(s => s.id)));
   const [data,     setData]     = useState<Record<string, Record<number, YearlyResult>>>({});
   const [loading,  setLoading]  = useState(true);
+  const [showNational, setShowNational] = useState(true);
 
   useEffect(() => {
     const fetches = SECTOR_LIST.flatMap(s =>
@@ -81,14 +90,40 @@ export default function ComparePage() {
   const chartData = useMemo(() => {
     return CHART_YEARS.map(yr => {
       const row: Record<string, number> = { year: yr };
+      let total = 0, nSectors = 0;
       for (const s of SECTOR_LIST) {
         if (!selected.has(s.id)) continue;
         const d = data[s.id + "_" + scenario]?.[yr];
-        if (d) row[s.id] = +(d[metric] as number).toFixed(metric === "co2_intensity" ? 3 : 1);
+        if (d) {
+          row[s.id] = +(d[metric] as number).toFixed(metric === "co2_intensity" ? 3 : 1);
+          total += d.co2_total as number;
+          nSectors++;
+        }
       }
+      // National Total only makes physical sense for co2_total (Mt/yr is additive
+      // across sectors regardless of each sector's own production unit; intensity
+      // and production are not, since denominators/units differ per sector).
+      if (metric === "co2_total" && nSectors > 0) row.national = +total.toFixed(1);
       return row;
     });
   }, [data, scenario, metric, selected]);
+
+  // Cumulative national CO2, summed over EVERY year each sector's own result
+  // actually has (not just the sparse CHART_YEARS points used for the line chart).
+  const nationalCumulative = useMemo(() => {
+    let gt = 0;
+    let co2_2024 = 0;
+    for (const s of SECTOR_LIST) {
+      if (!selected.has(s.id)) continue;
+      const res = data[s.id + "_" + scenario];
+      if (!res) continue;
+      for (const yr of Object.keys(res)) {
+        gt += (res[+yr].co2_total as number) / 1000;
+      }
+      if (res[2024]) co2_2024 += res[2024].co2_total as number;
+    }
+    return { gt, co2_2024, refGt: nationalFlatReferenceGt(co2_2024) };
+  }, [data, scenario, selected]);
 
   const ranking = useMemo(() => {
     return SECTOR_LIST.filter(s => selected.has(s.id)).map(s => {
@@ -237,7 +272,60 @@ export default function ComparePage() {
               })}
             </div>
           </div>
+
+          {/* National Total toggle — only meaningful for co2_total (Mt/yr sums cleanly
+              across sectors; intensity/production don't, since units differ per sector) */}
+          {metric === "co2_total" && (
+            <div>
+              <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: T.dim, margin: "0 0 8px" }}>National</p>
+              <button onClick={() => setShowNational(v => !v)}
+                style={{
+                  display: "flex", alignItems: "center", gap: 6, padding: "5px 12px",
+                  borderRadius: 7, fontSize: 11, fontWeight: 600, cursor: "pointer", transition: "all 150ms",
+                  border: `1px solid ${showNational ? "#00000055" : T.border}`,
+                  background: showNational ? "#00000010" : T.bg,
+                  color: showNational ? T.text : T.muted,
+                }}>
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: showNational ? T.text : T.dim, flexShrink: 0 }} />
+                Show National Total
+              </button>
+            </div>
+          )}
         </div>
+
+        {/* National carbon-scale cards — only for co2_total, where summing across
+            sectors is physically meaningful */}
+        {metric === "co2_total" && showNational && !loading && (
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <div style={{ ...CARD, padding: "14px 18px", flex: "1 1 220px" }}>
+              <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.dim, margin: "0 0 4px" }}>
+                National Total CO₂ · 2024 ({selected.size} sectors)
+              </p>
+              <p style={{ fontSize: 22, fontWeight: 700, color: T.text, margin: 0, fontVariantNumeric: "tabular-nums" }}>
+                {fmt1(nationalCumulative.co2_2024)} <span style={{ fontSize: 12, fontWeight: 500, color: T.muted }}>Mt/yr</span>
+              </p>
+            </div>
+            <div style={{ ...CARD, padding: "14px 18px", flex: "1 1 220px" }}>
+              <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.dim, margin: "0 0 4px" }}>
+                Cumulative National CO₂ · 2024–2070 ({scenario})
+              </p>
+              <p style={{ fontSize: 22, fontWeight: 700, color: T.text, margin: 0, fontVariantNumeric: "tabular-nums" }}>
+                {nationalCumulative.gt.toFixed(1)} <span style={{ fontSize: 12, fontWeight: 500, color: T.muted }}>GtCO₂</span>
+              </p>
+            </div>
+            <div style={{ ...CARD, padding: "14px 18px", flex: "1 1 260px" }}>
+              <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.dim, margin: "0 0 4px" }}>
+                vs. flat-2024 reference line
+                <Tip text="Not an official carbon budget — no such interim allocation for these 5 industrial sectors is published. This is just '2024 emissions held flat through 2070' as a scale reference, so a reduction below 100% means the scenario emits less than doing nothing at all." width={280}/>
+              </p>
+              <p style={{ fontSize: 22, fontWeight: 700, margin: 0, fontVariantNumeric: "tabular-nums",
+                color: nationalCumulative.gt < nationalCumulative.refGt ? "#16a34a" : "#dc2626" }}>
+                {nationalCumulative.refGt > 0 ? ((nationalCumulative.gt / nationalCumulative.refGt) * 100).toFixed(0) : "—"}
+                <span style={{ fontSize: 12, fontWeight: 500, color: T.muted }}>% of flat-2024 reference ({nationalCumulative.refGt.toFixed(1)} Gt)</span>
+              </p>
+            </div>
+          </div>
+        )}
 
         {/* Chart */}
         <div style={{ ...CARD, padding: 20 }}>
@@ -261,6 +349,10 @@ export default function ComparePage() {
                   label={{ value: metricDef.unit("Mt"), angle: -90, position: "insideLeft", offset: 10, style: { fontSize: 10, fill: T.dim } }} />
                 <Tooltip contentStyle={TT}
                   formatter={(val: unknown, name: unknown) => {
+                    if (name === "national") {
+                      const v = typeof val === "number" ? fmt1(val) : String(val);
+                      return [`${v} Mt/yr`, "National Total"];
+                    }
                     const s = SECTOR_LIST.find(x => x.id === name);
                     const v = typeof val === "number"
                       ? (metric === "co2_intensity" ? val.toFixed(3) : fmt1(val))
@@ -269,11 +361,15 @@ export default function ComparePage() {
                   }} />
                 <Legend iconType="circle"
                   wrapperStyle={{ fontSize: 11, color: T.muted }}
-                  formatter={(val) => SECTOR_LIST.find(x => x.id === val)?.label ?? val} />
+                  formatter={(val) => val === "national" ? "National Total" : (SECTOR_LIST.find(x => x.id === val)?.label ?? val)} />
                 {SECTOR_LIST.filter(s => selected.has(s.id)).map(s => (
                   <Line key={s.id} type="monotone" dataKey={s.id}
                     stroke={SECTOR_COLORS[s.id]} strokeWidth={2} dot={false} connectNulls />
                 ))}
+                {metric === "co2_total" && showNational && (
+                  <Line key="national" type="monotone" dataKey="national"
+                    stroke="#111111" strokeWidth={2.5} strokeDasharray="6 3" dot={false} connectNulls />
+                )}
               </LineChart>
             </ResponsiveContainer>
           )}

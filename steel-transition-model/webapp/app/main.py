@@ -928,6 +928,26 @@ async def lab_run_shim(payload: dict) -> Dict[str, Any]:
     if ccus_val is not None:
         overrides["ccus.enabled"] = bool(ccus_val)
 
+    # Scrap collection rate (confirmed intervention INT-05, research/steel_sector_research.md).
+    # dynamic_scrap is a top-level ALLOWED_OVERRIDE_KEY and deep-merges into the base
+    # config's dynamic_scrap block — only collection_rate.value/provenance change;
+    # processing_yield, historical_cohorts etc. and the enabled flag (driven by the
+    # separate "Dynamic Scrap" toggle above) are left untouched.
+    scrap_cr = payload.get("scrap_collection_rate")
+    if scrap_cr is not None:
+        try:
+            cr = float(scrap_cr)
+            overrides["dynamic_scrap"] = {
+                "collection": {
+                    "collection_rate": {
+                        "value": cr,
+                        "provenance": f"Lab user override: collection rate {cr:.0%} (base 0.80)",
+                    }
+                }
+            }
+        except (TypeError, ValueError):
+            pass
+
     import asyncio, functools
     loop = asyncio.get_event_loop()
     return await loop.run_in_executor(None, functools.partial(_sync_run, sc, overrides))
