@@ -143,7 +143,14 @@ interface LabState {
   resPrices:    Record<string, number>;
   capexByRoute: Record<string, number>;
   supply:       Record<string, number>;
+  ccusRoutes:   Record<string, boolean>;
 }
+
+// Steel-only: the 4 routes CCUS is applied to by default (mode_b_policy.yaml
+// ccus.eligible_routes). ML-02 model extension (2026-12-09): the backend has
+// always supported per-route capture rates and an eligible_routes list —
+// this was never a missing constraint, only a missing Lab UI control.
+const STEEL_CCUS_ROUTES = ["BF-BOF", "NG-DRI-EAF", "Coal-DRI-IF", "Coal-DRI-EAF"];
 
 function makeDefaults(sectorId: string): LabState {
   const toggles: Record<string, boolean> = {};
@@ -154,13 +161,15 @@ function makeDefaults(sectorId: string): LabState {
   for (const r of ROUTE_CAPEX[sectorId] ?? []) capexByRoute[r.routeId] = r.default;
   const supply: Record<string, number> = {};
   for (const c of SUPPLY_CONTROLS[sectorId] ?? []) supply[c.key] = c.default / 100;
+  const ccusRoutes: Record<string, boolean> = {};
+  if (sectorId === "steel") for (const r of STEEL_CCUS_ROUTES) ccusRoutes[r] = true;
   return {
     scenario: "CPS",
     demandModel: "niti",
     carbonPrice: { "2030": 15, "2050": 65, "2070": 110 },  // CPS YAML defaults
     h2Cost:      { "2030": 4.0, "2050": 1.5, "2070": 1.0 },
     greenPremium: 0, waccPct: 10, gridEI2070: 0,  // 0 = use scenario trajectory (auto)
-    toggles, resPrices, capexByRoute, supply,
+    toggles, resPrices, capexByRoute, supply, ccusRoutes,
   };
 }
 
@@ -326,6 +335,7 @@ export default function LabPage() {
   }, [sectorId]);
 
   const setT_  = (k:string,v:boolean)=>setLab(p=>({...p,toggles:{...p.toggles,[k]:v}}));
+  const setCcusRoute = (r:string,v:boolean)=>setLab(p=>({...p,ccusRoutes:{...p.ccusRoutes,[r]:v}}));
   const setR   = (k:string,v:number)=>setLab(p=>({...p,resPrices:{...p.resPrices,[k]:v}}));
   const setCR  = (k:string,v:number)=>setLab(p=>({...p,capexByRoute:{...p.capexByRoute,[k]:v}}));
   const setSup = (k:string,v:number)=>setLab(p=>({...p,supply:{...p.supply,[k]:v}}));
@@ -379,6 +389,13 @@ export default function LabPage() {
       if (rp.coking_coal!==undefined) resourcePrices.coking_coal     =140+rp.coking_coal;
       if (rp.non_coking!==undefined)  resourcePrices.non_coking_coal =70 +rp.non_coking;
       p.resource_prices=resourcePrices;
+      // ML-02: route-specific CCUS. Only send a restricted list when at least
+      // one route has been unchecked — sending the full default set is a
+      // no-op (same as not sending it at all), so skip it for a cleaner payload.
+      if (l.toggles.ccus) {
+        const selected = STEEL_CCUS_ROUTES.filter(r => l.ccusRoutes[r] !== false);
+        if (selected.length < STEEL_CCUS_ROUTES.length) p.ccus_eligible_routes = selected;
+      }
     }
     if (sectorId==="fertiliser") p.h2_cost={...l.h2Cost};
     return p;
@@ -578,6 +595,25 @@ export default function LabPage() {
                     </PRow>
                   ))}
                 </div>
+                {/* ML-02: route-specific CCUS — the model has always supported
+                    per-route capture rates and an eligible_routes list; this
+                    was a missing UI control, not a missing constraint. */}
+                {sectorId === "steel" && lab.toggles.ccus && (
+                  <div style={{ marginTop: 8, paddingTop: 8, borderTop: `1px solid ${T.border}` }}>
+                    <p style={{ fontSize: 10, fontWeight: 600, color: T.muted, margin: "0 0 6px" }}>
+                      CCUS applied to:
+                    </p>
+                    <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                      {STEEL_CCUS_ROUTES.map(r => (
+                        <label key={r} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: T.sub, cursor: "pointer", padding: "3px 0" }}>
+                          <input type="checkbox" checked={lab.ccusRoutes[r] !== false}
+                            onChange={e => setCcusRoute(r, e.target.checked)} />
+                          {r}
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </Section>
             )}
 

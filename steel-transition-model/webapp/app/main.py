@@ -928,6 +928,16 @@ async def lab_run_shim(payload: dict) -> Dict[str, Any]:
     if ccus_val is not None:
         overrides["ccus.enabled"] = bool(ccus_val)
 
+    # ML-02: route-specific CCUS (never a missing constraint — model.py has
+    # always read capture_rate_by_route / eligible_routes per-route; this
+    # restricts which of the 4 CCUS-eligible routes actually get it, instead
+    # of always applying to all 4). Dot-notation direct-assigns just this
+    # leaf, consistent with ccus.enabled above — does not touch
+    # capture_rate_by_route or the cost adders for routes still in the list.
+    ccus_routes = payload.get("ccus_eligible_routes")
+    if ccus_routes is not None and isinstance(ccus_routes, list):
+        overrides["ccus.eligible_routes"] = [str(r) for r in ccus_routes]
+
     # Scrap collection rate (confirmed intervention INT-05, research/steel_sector_research.md).
     # dynamic_scrap is a top-level ALLOWED_OVERRIDE_KEY and deep-merges into the base
     # config's dynamic_scrap block — only collection_rate.value/provenance change;
