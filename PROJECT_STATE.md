@@ -110,6 +110,16 @@ All backends return:
 ```
 Remaining failures: `test_scrap_price_path` (3), `test_scrap_regression` (2), `test_uncertainty_pathway` (4), `test_backend_guardrails` (2), `test_benchmark_status` (2), `test_data_closure` (2), `test_deployment` (1), `test_explainability` (1), `test_internal_completeness` (3), `test_learning_loop` (2), `test_m1_guardrails` (1), `test_provenance_gating` (3), `test_result_schema` (1).
 
+**Update (2026-12-09)**: re-ran the full suite while verifying this session's
+`main.py` change (`python -m pytest tests/ -q`) — **521 passed, 0 failed**
+(521 = 494+27, so every previously-failing test now passes). Whatever fixed
+them was never recorded in this document; no PR/commit message in the
+current git log between 2026-09-01 and now mentions it, so the fix most
+likely happened in one of the uncommitted research-session changes that
+`git commit 6fa184d` (this session) finally brought into version control.
+Not investigated further — flagged here so it stops being listed as a known
+gap.
+
 ---
 
 ## 6. Non-Steel Backends (sector-backends/)
