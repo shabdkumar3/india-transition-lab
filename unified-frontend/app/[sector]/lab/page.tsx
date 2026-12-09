@@ -61,6 +61,8 @@ const SECTOR_TOGGLES: Record<string, Toggle[]> = {
     { key: "lc3_active",      label: "LC3 Cement",  default: true,  desc: "Limestone calcined clay cement route" },
     { key: "alt_fuel_active", label: "Alt. Fuels",  default: true,  desc: "Alternative fuel substitution in kilns" },
     { key: "ccus_active",     label: "CCUS",        default: true,  desc: "Post-combustion CO₂ capture on kilns" },
+    { key: "ccus_pilot_active", label: "CCUS Pilot-Scale Cap (realistic)", default: false,
+      desc: "Caps CCUS at NITI Mission's stated 0.67 Mt/yr pilot scale through 2035 (5-10yr prerequisite infrastructure: storage-site mapping, land, pipelines — NITI 2026 §5.3.1/§5.3.4), instead of letting CCUS scale unconstrained from day one" },
   ],
   aluminium: [
     { key: "pli_active",         label: "PLI Scheme",  default: true, desc: "Production-linked incentives active" },
@@ -366,6 +368,14 @@ export default function LabPage() {
     if (sectorId==="cement") {
       if (rp.coal!==undefined) p.coal_price_adj=rp.coal;
       if (rp.elec!==undefined) p.elec_price_adj=rp.elec;
+      // INT-03 (research/cement_sector_research.md): the backend has already
+      // supported this pilot-scale cap since it was implemented — only the
+      // Lab UI was missing. Boolean toggle -> the actual numeric override
+      // keys cement_backend_v3.py's build_milp reads directly.
+      if (l.toggles.ccus_pilot_active) {
+        p.ccus_pilot_cap_mt = 0.67;
+        p.ccus_pilot_cutoff_year = 2035;
+      }
     } else if (sectorId==="aluminium") {
       if (rp.coal_mwh!==undefined)  p.coal_price_adj =rp.coal_mwh;
       if (rp.grid_elec!==undefined) p.grid_price_adj =rp.grid_elec;
