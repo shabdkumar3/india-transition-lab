@@ -67,6 +67,10 @@ const SECTOR_TOGGLES: Record<string, Toggle[]> = {
   aluminium: [
     { key: "pli_active",         label: "PLI Scheme",  default: true, desc: "Production-linked incentives active" },
     { key: "inert_anode_active", label: "Inert Anode", default: true, desc: "Carbon-free anode technology (no anode CO₂)" },
+    { key: "pfc_reduction_active", label: "PFC Reduction Program (INT-01)", default: false,
+      desc: "Within-route PFC/anode-effect reduction trajectory (0%→50% by 2050, 80% by 2070) — perfluorocarbons are a potent GHG by-product of the smelting process, reducible via better anode-effect control" },
+    { key: "ccus_captive_coal_active", label: "CCUS on Captive Coal Power (INT-03)", default: false,
+      desc: "Carbon capture on captive coal power plants from 2030, 85% capture rate — reduces the indirect electricity-CO2 of CoalPP-Primary route" },
   ],
   textile: [
     { key: "pli_active",      label: "PLI / PM MITRA", default: true, desc: "PLI scheme & integrated textile parks" },
@@ -380,6 +384,20 @@ export default function LabPage() {
       if (rp.coal_mwh!==undefined)  p.coal_price_adj =rp.coal_mwh;
       if (rp.grid_elec!==undefined) p.grid_price_adj =rp.grid_elec;
       if (rp.re_elec!==undefined)   p.re_price_adj   =rp.re_elec;
+      // INT-01 (research/aluminium_sector_research.md): uses the research note's
+      // own "PFC_NITI_Bundled_Conservative" variant, EXPLICITLY labelled in that
+      // document as "an assumption, flagged as such, not a source-stated figure"
+      // (NITI's 11% smelting abatement figure is bundled, not PFC-isolated).
+      if (l.toggles.pfc_reduction_active) {
+        p.pfc_reduction_trajectory = { "2024": 0, "2040": 0.15, "2070": 0.25 };
+      }
+      // INT-03: CEEW 2024 sourced values (entry year = NITI's own "2040 and
+      // beyond" framing; capture rate = CEEW/IAI standard 85-90%, using the
+      // conservative end).
+      if (l.toggles.ccus_captive_coal_active) {
+        p.ccus_capture_fraction = 0.85;
+        p.ccus_entry_year = 2040;
+      }
     } else if (sectorId==="textile") {
       if (rp.coal!==undefined)    p.coal_price_adj   =rp.coal;
       if (rp.gas!==undefined)     p.gas_price_adj    =rp.gas;
