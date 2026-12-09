@@ -164,6 +164,25 @@ function makeDefaults(sectorId: string): LabState {
   };
 }
 
+// Steel-only: the 3 CONFIRMED interventions from research/steel_sector_research.md
+// (INT-01 carbon price, INT-03 Comprehensive CCUS, INT-05 scrap acceleration), run
+// together. PROJECT_STATE.md §13/14 flagged this combined/interaction run as the
+// single highest-priority next step (ML-05/ML-07) — it had never been executed,
+// individually or combined, anywhere outside one-off research scripts. This preset
+// makes it a real, live, re-runnable Lab scenario instead.
+// Carbon price points match the exact trajectory executed in research/
+// run_interventions.py L127-139 (2030/2050/2070 anchors of the 9-point curve).
+function makeCombinedPolicyPackage(sectorId: string): LabState {
+  const d = makeDefaults(sectorId);
+  if (sectorId !== "steel") return d;
+  return {
+    ...d,
+    carbonPrice: { "2030": 15, "2050": 80, "2070": 130 },
+    toggles: { ...d.toggles, ccus: true },
+    supply: { ...d.supply, scrap_collection_rate: 0.90 },
+  };
+}
+
 const DEMAND_OPTS: { key: DemandKey; label: string; tip: string }[] = [
   { key: "niti",          label: "NITI Vol.4",             tip: "Official Government of India projection from NITI Aayog Vol.4 (2026). This is the government's planning assumption — aggressive infrastructure + manufacturing growth." },
   { key: "model_fitted",  label: "Historical trend",       tip: "A mathematical S-curve fitted to India's actual production data (1990–2025). Pure data extrapolation with no policy assumptions — where the trend naturally leads." },
@@ -694,10 +713,23 @@ export default function LabPage() {
             <Share2 className="h-3.5 w-3.5"/> Share
           </button>
 
+          {sectorId === "steel" && (
+            <button onClick={()=>{ const d=makeCombinedPolicyPackage(sectorId); setLab(d); doRun(d); }}
+              style={{
+                display:"flex", alignItems:"center", gap:5,
+                padding:"8px 16px", borderRadius:8, fontSize:12, fontWeight:600, cursor:"pointer",
+                border:`1px solid ${accent}55`, background:`${accent}12`, color:accent,
+                transition:"all 150ms", marginLeft:"auto",
+              }}
+              title="Runs all 3 confirmed interventions together (carbon price + Comprehensive CCUS + 90% scrap collection) — never tested combined before this.">
+              <FlaskConical className="h-3.5 w-3.5"/> Combined Policy Package
+            </button>
+          )}
+
           <button onClick={()=>{ const d=makeDefaults(sectorId); setLab(d); doRun(d); }}
             style={{ display:"flex", alignItems:"center", gap:4,
               fontSize:11, color:T.dim, background:"none", border:"none",
-              cursor:"pointer", padding:"8px 10px", marginLeft:"auto" }}>
+              cursor:"pointer", padding:"8px 10px", marginLeft: sectorId === "steel" ? 0 : "auto" }}>
             <RotateCcw size={12}/> Reset to defaults
           </button>
         </div>
