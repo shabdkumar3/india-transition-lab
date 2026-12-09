@@ -1,0 +1,34 @@
+﻿Sector,Resource,Type,Unit,Route_users,Intensity_per_t_output,Supply_constrained,Supply_cap_CPS_2024,Supply_cap_NZS_2024,Supply_cap_2050_CPS,Supply_cap_2050_NZS,Cap_source,Provenance,Notes
+Steel,Coking coal,Feedstock,t coal/t HM,BF-BOF,0.89,No,Abundant,Abundant,,,World Steel 2022,EXTERNAL,India imports coking coal; price volatile
+Steel,Coal (non-coking),Fuel,t/t DRI,Coal-DRI-EAF/Coal-DRI-IF,1.06,No,Abundant,Abundant,,,IEA 2022,EXTERNAL,Domestic supply via CIL
+Steel,Natural gas,Fuel,GJ/t DRI,NG-DRI-EAF,10.5,No,Moderate,Abundant,,,IGX gas exchange 2023,EXTERNAL,India gas supply constrained
+Steel,Green hydrogen,Feedstock,kg H2/t DRI,H2-DRI-EAF,65,No,Limited,Growing,,,IRENA 2022,PROJECT_PROPOSAL,H2 produced from RE electrolysis
+Steel,Scrap (EoL),Feedstock,t scrap/t steel,Scrap-EAF,1.08,YES,21 Mt,21 Mt,70 Mt,120 Mt,Weibull EoL model (Mode B),PROJECT_PROPOSAL,CRITICAL CONSTRAINT: limits Scrap-EAF
+Steel,Electricity,Energy,kWh/t steel,EAF routes,550-700,No,Grid-based,,,,CEA grid,EXTERNAL,Grid EI declining per scenario
+Cement,Coal (thermal),Fuel,GJ/t clinker via GCV,ALL coal routes,3.2-3.5,No,Abundant,Abundant,,,BEE PAT 2019,EXTERNAL,~26 GJ/t coal; CIL supply
+Cement,Alternative fuels,Fuel,GJ/t clinker,AltFuel-Blended,~1.5 (30% share),Partially,Limited,Moderate,,,GTZ/GIZ 2022,EXTERNAL,Waste tyres / biomass / MSW
+Cement,Fly ash (SCM),Supplementary,t SCM/t cement,Coal-Blended/AltFuel-Blended,0.22-0.30,YES,135 Mt/yr,135 Mt,80 Mt,35 Mt,CEA 2022 fly ash utilisation,EXTERNAL,CRITICAL: DECLINES as coal power phases out in NZS
+Cement,Slag (SCM),Supplementary,t SCM/t cement,Coal-Blended/CCUS-Blended,0.10-0.15,YES,25 Mt/yr,25 Mt,15 Mt,5 Mt,JSW/SAIL slag data 2023,EXTERNAL,CRITICAL: DECLINES as BF-BOF phases out
+Cement,Calcined clay (LC3),Supplementary,t clay/t cement,Coal-LC3,0.30-0.45,No,Abundant,Abundant,,,World Cement 2021,EXTERNAL,Clay abundant in India; calcination needed
+Cement,Electricity,Energy,kWh/t cement,All routes,80-120,No,Grid-based,,,,CEA grid,EXTERNAL,Grid EI declining per scenario
+Aluminium,Bauxite,Raw material,t/t Al2O3,Primary routes,~2.8,No,Abundant,Abundant,,,IBM 2022,EXTERNAL,India large bauxite reserves
+Aluminium,Alumina,Intermediate,t/t Al,Primary routes,1.93,No,Mostly domestic,Domestic,,,IAI stoichiometry,FROZEN_EXTERNAL,1.93 t Al2O3 per t Al (stoichiometry)
+Aluminium,Electricity (captive coal),Energy,kWh/t Al,CoalPP-Primary,14500,No,Coal plant captive,,,,CEA 2022,EXTERNAL,Captive EI 1.2 kgCO2/kWh
+Aluminium,Electricity (grid),Energy,kWh/t Al,GridPP-Primary/Secondary,14000/700,No,Grid,,,,CEA 2022,EXTERNAL,Grid EI declining per scenario
+Aluminium,Electricity (RE),Energy,kWh/t Al,RE-Primary/Inert-Anode,13500/13000,No,Growing,,,,MNRE 2023,EXTERNAL,Dedicated RE + storage
+Aluminium,Carbon anodes,Consumable,t/t Al,CoalPP/GridPP/RE-Primary,~0.40-0.45,No,Imported,Imported,,,IAI 2022,EXTERNAL,Petroleum coke -> CO2 during electrolysis
+Aluminium,Scrap (EoL),Feedstock,t scrap/t Al,Secondary-Al,~1.05,YES,0.85 Mt,0.85 Mt,4.8 Mt,7.0 Mt,IAI 2022 India scrap model,EXTERNAL,CRITICAL: stock-in-use lag limits supply
+Fertiliser,Natural gas,Feedstock+fuel,GJ/t NH3,NG-SMR/NG-SMR-CCS,32.5-33.5,No,Moderate,Growing,,,PPAC 2023,EXTERNAL,APM gas + open market; supply constraint possible
+Fertiliser,Coal,Feedstock,t/t NH3,Coal-Gasif,1.45,No,Abundant,Abundant,,,CIL 2023,EXTERNAL,Sub-bituminous; phasing out in NZS
+Fertiliser,Green hydrogen,Feedstock,kg H2/t NH3,Green-H2,176.5,No,Very limited,Growing,,,IRENA 2022,PROJECT_PROPOSAL,176.5 kg H2/t NH3 (corrected stoichiometry: 3H2+N2->2NH3; prior value 353 was 2x stoich)
+Fertiliser,Biomass,Feedstock,GJ/t NH3,Biomass-Reform,38.0,YES,~400 GJ/yr (fert share),~400 GJ/yr,See cap,See cap,MNRE 2023 Biomass Atlas,EXTERNAL,Fertiliser shares 10% of total biomass pool
+Fertiliser,Electricity,Energy,kWh/t NH3,All routes,150-10500,No,Grid-based,,,,CEA grid,EXTERNAL,Green-H2 uses RE electricity 10500 kWh/t
+Fertiliser,N2 (air),Feedstock,0 cost,All routes,~0.83,No,Unlimited,Unlimited,,,Atmospheric,FROZEN_EXTERNAL,Air separation produces N2 for Haber-Bosch
+Textile,Coal,Fuel,GJ/t fibre,Coal-Conventional,16.0,No,Abundant,Abundant,,,CIL 2023 GCV data,EXTERNAL_PENDING,Steam coal grade E/F; 16 GJ/t fibre
+Textile,Natural gas,Fuel,GJ/t fibre,Gas-Transition,14.5,No,Moderate,Declining,,,PPAC 2023,EXTERNAL_PENDING,Piped gas to industrial clusters
+Textile,Biomass/agri-residue,Fuel,GJ/t fibre,Biomass-Cogen,18.0,YES,800 GJ/yr (textile share),800 GJ/yr,700 GJ/yr,1000 GJ/yr,MNRE 2023 Biomass Atlas,EXTERNAL,Competes with power and fertiliser sectors
+Textile,Green hydrogen,Fuel,kg H2/t fibre,Green-H2-Steam,280,No,Very limited,Growing,,,PROJECT_PROPOSAL,EXTERNAL_PENDING,H2 for industrial steam via combustion
+Textile,Electricity (grid),Energy,kWh/t fibre,All routes,2700-3200,No,Grid-based,,,,CEA grid,EXTERNAL_PENDING,Grid EI declining per scenario
+Textile,Electricity (RE),Energy,kWh/t fibre,RE-Electrified,6500,No,Growing,,,,MNRE 2023,EXTERNAL_PENDING,Dedicated RE for electrified heat
+Textile,Post-consumer waste,Feedstock,t waste/t fibre,Circular-Fibre,~1.54 (1/0.65 yield),YES,0.30 Mt/yr,0.30 Mt/yr,2.0 Mt/yr,3.5 Mt/yr,DPIIT 2023 estimate,EXTERNAL_PENDING,Collection + sorting infrastructure needed
+Textile,Water,Process input,m3/t fabric,All (especially dyeing),80-150,Increasingly,,,,,TERI 2020 textile audit,EXTERNAL_PENDING,Water stress increasingly binding in key clusters

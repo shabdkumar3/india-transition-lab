@@ -195,6 +195,36 @@ def build_milp(sc: str, overrides: Dict[str, Any]) -> Tuple[np.ndarray, lil_matr
     alt_fuel_active    = bool(overrides.get("alt_fuel_active", True))
     alt_fuel_cap_frac  = overrides.get("alt_fuel_cap")           # max fraction of demand
     scm_cap_mult       = float(overrides.get("scm_cap_mult", 1.0))
+    # ── Research extensions (Step: four-sector research phase, 2026-10-26) ──
+    # alt_fuel_tsr_trajectory: {year_str: fraction} -- replaces the static
+    #   alt_fuel_fraction on routes that already have alt_fuel_fraction > 0
+    #   (i.e. AltFuel-Blended) with a year-interpolated ramp. Default: None
+    #   (falls back to the route's static config value, unchanged behaviour).
+    alt_fuel_tsr_traj  = overrides.get("alt_fuel_tsr_trajectory")
+    # sec_improvement: {year_str: fractional reduction, e.g. 0.05 = 5% less
+    #   thermal energy per tonne of clinker}, applied as a multiplier on
+    #   thermal_sec_gj_per_t_clinker, uniformly across all routes (mirrors
+    #   steel's sec_improvement key). Default: 0.0 (no change).
+    sec_improvement_traj = overrides.get("sec_improvement")
+    # ccus_pilot_cap_mt / ccus_pilot_cutoff_year: caps CCUS-Blended route's
+    #   ACT (production) at a pilot scale until the cutoff year, after which
+    #   the existing max_ramp_mt_yr logic takes over unconstrained. Default:
+    #   None (no pilot cap, unchanged behaviour).
+    ccus_pilot_cap_mt     = overrides.get("ccus_pilot_cap_mt")
+    ccus_pilot_cutoff_yr  = int(overrides.get("ccus_pilot_cutoff_year", 2035))
+
+    def _eff_alt_frac(rid: str, rc: Dict, y: int) -> float:
+        base = rc.get("alt_fuel_fraction", 0.0)
+        if alt_fuel_tsr_traj and base > 0.0:
+            return interp({str(k): float(v) for k, v in alt_fuel_tsr_traj.items()}, y)
+        return base
+
+    def _eff_sec(rc: Dict, y: int) -> float:
+        base = rc["thermal_sec_gj_per_t_clinker"]
+        if sec_improvement_traj:
+            frac = interp({str(k): float(v) for k, v in sec_improvement_traj.items()}, y)
+            return base * (1.0 - frac)
+        return base
 
     c   = np.zeros(NV)
     lb  = np.zeros(NV)
@@ -362,8 +392,8 @@ def build_milp(sc: str, overrides: Dict[str, Any]) -> Tuple[np.ndarray, lil_matr
         for ri, rid in enumerate(ROUTE_IDS):
             rc  = _route_cfg(rid)
             ccr = rc["clinker_factor"]
-            sec = rc["thermal_sec_gj_per_t_clinker"]
-            alt_frac = rc.get("alt_fuel_fraction", 0.0)
+            sec = _eff_sec(rc, y)
+            alt_frac = _eff_alt_frac(rid, rc, y)
             coal_t_per_t = ccr * sec * (1.0 - alt_frac) / COAL_GCV_GJ_T
             row = {_COAL(ri, ti): 1.0, _ACT(ri, ti): -coal_t_per_t}
             add_row(row, 0.0, 0.0)
@@ -386,8 +416,8 @@ def build_milp(sc: str, overrides: Dict[str, Any]) -> Tuple[np.ndarray, lil_matr
         for ri, rid in enumerate(ROUTE_IDS):
             rc   = _route_cfg(rid)
             ccr  = rc["clinker_factor"]
-            sec  = rc["thermal_sec_gj_per_t_clinker"]
-            alt_frac = rc.get("alt_fuel_fraction", 0.0)
+            sec  = _eff_sec(rc, y)
+            alt_frac = _eff_alt_frac(rid, rc, y)
             kwh  = rc["elec_kwh_per_t_cement"]
             cap_rate = rc.get("ccus_capture_rate", 0.0)
             # Respect CCUS toggle: if ccus_active=False, capture rate → 0
@@ -440,6 +470,13 @@ def build_milp(sc: str, overrides: Dict[str, Any]) -> Tuple[np.ndarray, lil_matr
             if row:
                 add_row(row, -np.inf, scm_cap)
 
+        # ── Constraint 13: CCUS pilot-scale cap (research extension) ─────────
+        # Caps CCUS-Blended production at a pilot scale through a cutoff year,
+        # after which the existing max_ramp_mt_yr ramp logic applies unconstrained.
+        if ccus_pilot_cap_mt is not None and y <= ccus_pilot_cutoff_yr and "CCUS-Blended" in ROUTE_IDS:
+            ccus_ri = ROUTE_IDS.index("CCUS-Blended")
+            ub[_ACT(ccus_ri, ti)] = min(ub[_ACT(ccus_ri, ti)], float(ccus_pilot_cap_mt))
+
     # ── Assemble sparse matrix ─────────────────────────────────────────────────
     nr = len(rows)
     A  = lil_matrix((nr, NV))
@@ -491,6 +528,21 @@ def _solve(sc: str, overrides: Dict[str, Any]) -> Dict[str, Any]:
     green_prem_ov     = float(overrides.get("green_premium", 0.0))
     pli_active        = bool(overrides.get("pli_active", True))
     grid_ei_2070_ov   = overrides.get("grid_ei_2070")
+    alt_fuel_tsr_traj    = overrides.get("alt_fuel_tsr_trajectory")
+    sec_improvement_traj = overrides.get("sec_improvement")
+
+    def _eff_alt_frac(rid: str, rc: Dict, y: int) -> float:
+        base = rc.get("alt_fuel_fraction", 0.0)
+        if alt_fuel_tsr_traj and base > 0.0:
+            return interp({str(k): float(v) for k, v in alt_fuel_tsr_traj.items()}, y)
+        return base
+
+    def _eff_sec(rc: Dict, y: int) -> float:
+        base = rc["thermal_sec_gj_per_t_clinker"]
+        if sec_improvement_traj:
+            frac = interp({str(k): float(v) for k, v in sec_improvement_traj.items()}, y)
+            return base * (1.0 - frac)
+        return base
 
     for ti, y in enumerate(YEARS):
         prod_by_route: Dict[str, float] = {}
@@ -512,8 +564,8 @@ def _solve(sc: str, overrides: Dict[str, Any]) -> Dict[str, Any]:
 
             # Per-route CO2 decomposition
             ccr       = rc["clinker_factor"]
-            sec       = rc["thermal_sec_gj_per_t_clinker"]
-            alt_frac  = rc.get("alt_fuel_fraction", 0.0)
+            sec       = _eff_sec(rc, y)
+            alt_frac  = _eff_alt_frac(rid, rc, y)
             kwh       = rc["elec_kwh_per_t_cement"]
             cap_rate  = rc.get("ccus_capture_rate", 0.0)
             if grid_ei_2070_ov is not None:

@@ -1,0 +1,26 @@
+Source,Metric,Count
+FINAL_BACKEND_PARAMETER_INVENTORY.csv,Total parameters,99
+FINAL_BACKEND_PARAMETER_INVENTORY.csv,FROZEN,56
+FINAL_BACKEND_PARAMETER_INVENTORY.csv,CANDIDATE,18
+FINAL_BACKEND_PARAMETER_INVENTORY.csv,EXTERNAL_PENDING,17
+FINAL_BACKEND_PARAMETER_INVENTORY.csv,PROJECT_PROPOSAL,8
+FINAL_EXTERNAL_PARAMETER_FREEZE.csv,Total externally frozen,24
+FINAL_EXTERNAL_PARAMETER_FREEZE.csv,FROZEN_EXTERNAL,8
+FINAL_EXTERNAL_PARAMETER_FREEZE.csv,CANDIDATE_EXTERNAL,1
+FINAL_EXTERNAL_PARAMETER_FREEZE.csv,EXTERNAL,10
+FINAL_EXTERNAL_PARAMETER_FREEZE.csv,EXTERNAL_PENDING,5
+FINAL_EVIDENCE_LEDGER.csv,Total evidence items,81
+FINAL_EVIDENCE_LEDGER.yaml,Total evidence items,81
+FINAL_MASTER_EVIDENCE_DATA.csv,Total evidence items,21
+COAL_DRI_CHARGE_EVIDENCE.csv,Charge mix entries,12
+COAL_DRI_ECONOMICS_EVIDENCE.csv,Economics entries,18
+H2_DRI_ECONOMICS_EVIDENCE.csv,Economics entries,20
+SCRAP_EAF_EVIDENCE.csv,Evidence entries,17
+FINAL_PARAMETER_READINESS_MATRIX.csv,Total parameters,64
+data/external/m1/electrolyser_cost_deployment.csv,M1 observations,60
+configs/resources/steel_intensities.yaml,Resource intensities,22
+configs/resources/steel_intensities.yaml,Energy SEC,6
+configs/resources/steel_intensities.yaml,Emissions,12
+configs/resources/steel_intensities.yaml,H2 electrolysis,1
+tests/,Total test modules,63
+tests/,Total tests,521

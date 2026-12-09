@@ -56,6 +56,7 @@ ALLOWED_OVERRIDE_KEYS = {
     "economics",         # Step 23: CAPEX/OPEX sensitivity (H2-DRI CAPEX)
     "sec_improvement",   # Step 24: SEC improvement trajectory (NITI Vol.4-sourced)
     "demand_anchors_mt", # Step 27: custom demand trajectory (model-fitted vs NITI Vol.4)
+    "dynamic_scrap",    # Research extension: collection_rate / processing_yield overrides
 }
 
 # Uncertainty-study dimension keys.

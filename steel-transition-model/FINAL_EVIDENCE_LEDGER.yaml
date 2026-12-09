@@ -1,0 +1,1084 @@
+title: FINAL EVIDENCE LEDGER - Phase 25B + Phase 25C
+date: '2026-08-16'
+header_note: Every evidence item examined in Phase 25B and Phase 25C, with classification.
+statuses: M1_ANCHOR_ONLY | CANDIDATE | CANDIDATE_EXTERNAL | CONTEXT_ONLY | SCENARIO_ALTERNATIVES | EXTERNAL_PENDING | DEFERRED | INVALIDATED
+evidence:
+- parameter_id: M1_DEPLOY_TOTAL_2020
+  gap: Gap4-M1
+  value: '0.33'
+  unit: GW cumulative installed (year-end)
+  year: '2020'
+  scope: dedicated water electrolysis excl. chlor-alkali
+  source: IEA Global Hydrogen Review 2024 + electrolysers tracking
+  source_org: Hydrogen Projects Database (IEA)
+  page_table: GHR 2024 Hydrogen production chapter
+  provenance: LEVEL 2
+  confidence: HIGH
+  status: M1_ANCHOR_ONLY
+  notes: Total cumulative installed capacity year-end
+- parameter_id: M1_DEPLOY_TOTAL_2021
+  gap: Gap4-M1
+  value: '0.57'
+  unit: GW cumulative installed (year-end)
+  year: '2021'
+  scope: dedicated water electrolysis excl. chlor-alkali
+  source: IEA Global Hydrogen Review 2024 + electrolysers tracking
+  source_org: Hydrogen Projects Database (IEA)
+  page_table: GHR 2024 Hydrogen production chapter
+  provenance: LEVEL 2
+  confidence: HIGH
+  status: M1_ANCHOR_ONLY
+  notes: Total cumulative installed capacity year-end
+- parameter_id: M1_DEPLOY_TOTAL_2022
+  gap: Gap4-M1
+  value: '0.7'
+  unit: GW cumulative installed (year-end)
+  year: '2022'
+  scope: dedicated water electrolysis excl. chlor-alkali
+  source: IEA Global Hydrogen Review 2024 + electrolysers tracking
+  source_org: Hydrogen Projects Database (IEA)
+  page_table: GHR 2024 Hydrogen production chapter
+  provenance: LEVEL 2
+  confidence: HIGH
+  status: M1_ANCHOR_ONLY
+  notes: Total cumulative installed capacity year-end
+- parameter_id: M1_DEPLOY_TOTAL_2023
+  gap: Gap4-M1
+  value: '1.39'
+  unit: GW cumulative installed (year-end)
+  year: '2023'
+  scope: dedicated water electrolysis excl. chlor-alkali
+  source: IEA Global Hydrogen Review 2024 + electrolysers tracking
+  source_org: Hydrogen Projects Database (IEA)
+  page_table: 'GHR 2024: ''Installed water electrolyser capacity reached 1.4 GW by the end of 2023'''
+  provenance: LEVEL 2
+  confidence: HIGH
+  status: M1_ANCHOR_ONLY
+  notes: Verified verbatim quote
+- parameter_id: M1_DEPLOY_TOTAL_2024
+  gap: Gap4-M1
+  value: '2'
+  unit: GW cumulative installed (year-end)
+  year: '2024'
+  scope: dedicated water electrolysis excl. chlor-alkali
+  source: IEA Global Hydrogen Review 2025
+  source_org: Hydrogen Projects Database (IEA)
+  page_table: GHR 2025 end-2024 estimate
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: M1_ANCHOR_ONLY
+  notes: End-2024 estimate
+- parameter_id: M1_DEPLOY_ALK_2020_2023
+  gap: Gap4-M1
+  value: 200/370/400/840
+  unit: MW cumulative by year-end 2020-2023
+  year: 2020-2023
+  scope: ALK technology-specific cumulative
+  source: IEA electrolysers tracking / Hydrogen Projects Database
+  source_org: International Energy Agency
+  page_table: tracking page technology split 2020-2023
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: M1_ANCHOR_ONLY
+  notes: Sums match totals exactly; per-year table not page-verified
+- parameter_id: M1_DEPLOY_PEM_2020_2023
+  gap: Gap4-M1
+  value: 110/150/240/300
+  unit: MW cumulative by year-end 2020-2023
+  year: 2020-2023
+  scope: PEM technology-specific cumulative
+  source: IEA electrolysers tracking / Hydrogen Projects Database
+  source_org: International Energy Agency
+  page_table: tracking page technology split 2020-2023
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: M1_ANCHOR_ONLY
+  notes: Sums match totals exactly; per-year table not page-verified
+- parameter_id: M1_DEPLOY_OTHER_2020_2023
+  gap: Gap4-M1
+  value: 20/50/60/250
+  unit: MW cumulative by year-end 2020-2023
+  year: 2020-2023
+  scope: Other technology cumulative
+  source: IEA electrolysers tracking / Hydrogen Projects Database
+  source_org: International Energy Agency
+  page_table: tracking page technology split 2020-2023
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: M1_ANCHOR_ONLY
+  notes: SOEC/AEM/unknown
+- parameter_id: M1_PAIRS_ALK
+  gap: Gap4-M1
+  value: '3'
+  unit: technology-compatible pairs
+  year: 2020-2022
+  scope: ALK cost x ALK capacity
+  source: Nature SD 2025 + IEA split
+  source_org: Scientific Data / IEA
+  page_table: Zenodo 16417026 + IEA tracking
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: M1_ANCHOR_ONLY
+  notes: Compatible pairs only
+- parameter_id: M1_PAIRS_PEM
+  gap: Gap4-M1
+  value: '4'
+  unit: technology-compatible pairs
+  year: 2020-2023
+  scope: PEM cost x PEM capacity
+  source: Nature SD 2025 + IEA split
+  source_org: Scientific Data / IEA
+  page_table: Zenodo 16417026 + IEA tracking
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: M1_ANCHOR_ONLY
+  notes: Compatible pairs only
+- parameter_id: M1_READINESS
+  gap: Gap4-M1
+  value: COST=TRUE; DEPLOY=PARTIAL; PAIRED=FALSE
+  unit: M1 readiness flags
+  year: '2025'
+  scope: Phase 25B decision rule
+  source: Phase 25B decision rule
+  source_org: ''
+  page_table: ''
+  provenance: LEVEL 2
+  confidence: ''
+  status: DEFERRED / NOT_READY
+  notes: 7 pairs < 15; M1 NOT fitted; use_m1_electrolyser_learning=false
+- parameter_id: NITI_AAYOG_CAPEX_COAL_DRI_EAF
+  gap: Gap2-CoalDRI-EAF
+  value: '69750'
+  unit: INR million/Mt (overnight CAPEX, 2025 prices)
+  year: '2026'
+  scope: gate-to-gate steel plant capital cost
+  source: 'NITI Aayog Scenarios Towards Viksit Bharat and Net Zero: Financing Needs Vol.9'
+  source_org: NITI Aayog
+  page_table: Financing Needs tables (Feb 2026)
+  provenance: Literature & Industry consultations
+  confidence: LOW-MEDIUM
+  status: CANDIDATE
+  notes: NOT FROZEN; page-verified in full official PDF (Annexure-2 p.75); boundary (overnight vs annualised, EAF inclusion) not stated in the document
+- parameter_id: NITI_AAYOG_CAPEX_BF_BOF
+  gap: Gap2-CoalDRI-EAF
+  value: '73385'
+  unit: INR million/Mt (2025 prices)
+  year: '2026'
+  scope: gate-to-gate steel plant capital cost
+  source: 'NITI Aayog Scenarios Towards Viksit Bharat and Net Zero: Financing Needs Vol.9'
+  source_org: NITI Aayog
+  page_table: Financing Needs tables (Feb 2026)
+  provenance: Literature & Industry consultations
+  confidence: LOW-MEDIUM
+  status: CANDIDATE
+  notes: Cross-check anchor only
+- parameter_id: NITI_AAYOG_CAPEX_NG_DRI_EAF
+  gap: Gap2-CoalDRI-EAF
+  value: '69750'
+  unit: INR million/Mt (2025 prices)
+  year: '2026'
+  scope: gate-to-gate steel plant capital cost
+  source: 'NITI Aayog Scenarios Towards Viksit Bharat and Net Zero: Financing Needs Vol.9'
+  source_org: NITI Aayog
+  page_table: Financing Needs tables (Feb 2026)
+  provenance: Literature & Industry consultations
+  confidence: LOW-MEDIUM
+  status: CANDIDATE
+  notes: Verified in full official PDF (Annexure-2 p.75)
+- parameter_id: NITI_AAYOG_CAPEX_H2_DRI_EAF
+  gap: Gap3-H2DRI
+  value: 69,750
+  unit: INR million/Mt
+  year: '2026'
+  scope: H2-DRI-EAF capital cost claim from phase brief
+  source: 'NITI Aayog Scenarios Towards Viksit Bharat and Net Zero: Financing Needs Vol.9'
+  source_org: NITI Aayog
+  page_table: Financing Needs tables (Feb 2026)
+  provenance: phase brief claim
+  confidence: LOW
+  status: CANDIDATE_EXTERNAL
+  notes: 'Phase 25C CORRECTION of SC-12: H2-DRI-EAF row VERIFIED in the full official PDF (NITI Aayog 2026 Vol.9 Annexure-2 p.75); equals Coal/NG-DRI-EAF value; boundary (overnight/electrolyser inclusion) not stated in the document'
+- parameter_id: CEEW_2023_TOTAL_CAPEX
+  gap: Gap2-CoalDRI-EAF
+  value: '283'
+  unit: USD billion (aggregate)
+  year: '2023'
+  scope: Indian steel near-net-zero total investment
+  source: CEEW Evaluating Net-zero for the Indian Steel Industry (2023)
+  source_org: CEEW
+  page_table: ES summary
+  provenance: LEVEL 2 research
+  confidence: MEDIUM
+  status: CONTEXT_ONLY
+  notes: Not route-level per-tonne; cannot convert without capacity allocation
+- parameter_id: CEEW_2023_ANNUAL_OPEX
+  gap: Gap2-CoalDRI-EAF
+  value: '8.8'
+  unit: USD billion (aggregate)
+  year: '2023'
+  scope: additional annual OPEX
+  source: CEEW Evaluating Net-zero for the Indian Steel Industry (2023)
+  source_org: CEEW
+  page_table: ES summary
+  provenance: LEVEL 2 research
+  confidence: MEDIUM
+  status: CONTEXT_ONLY
+  notes: Not route-level
+- parameter_id: CEEW_2023_EE_MEASURES
+  gap: Gap2-CoalDRI-EAF
+  value: '9.5'
+  unit: USD billion (EE measures only)
+  year: '2023'
+  scope: energy-efficiency measures only (BF-BOF >87%)
+  source: CEEW Evaluating Net-zero for the Indian Steel Industry (2023)
+  source_org: CEEW
+  page_table: p. ES-4
+  provenance: LEVEL 2 research
+  confidence: MEDIUM
+  status: CONTEXT_ONLY
+  notes: NOT full-plant CAPEX
+- parameter_id: CEEW_2023_COAL_DRI_EAF_EE_CAPEX
+  gap: Gap2-CoalDRI-EAF
+  value: '362'
+  unit: USD million
+  year: '2023'
+  scope: energy-efficiency measures CAPEX for the coal DRI-EAF pathway
+  source: CEEW Evaluating Net-zero for the Indian Steel Industry (2023)
+  source_org: CEEW
+  page_table: ES summary / Figure 30(d) Figure 31
+  provenance: LEVEL 2 research
+  confidence: HIGH
+  status: CANDIDATE_EXTERNAL
+  notes: approximately USD 362 million for CAPEX required for energy-efficiency measures for coal DRI-EAF, not greenfield plant CAPEX; boundary = energy-efficiency retrofit/abatement CAPEX
+  currency: USD
+  base_year: '2023'
+- parameter_id: CEEW_2026_CDRI_EMISSIONS
+  gap: Gap2-CoalDRI-EAF
+  value: 2.7-3.1
+  unit: tCO2/tcs
+  year: '2026'
+  scope: C-DRI emission intensity
+  source: CEEW Advancing India's Green Steel Transition (2026)
+  source_org: CEEW
+  page_table: p.7
+  provenance: LEVEL 2 research
+  confidence: MEDIUM
+  status: CONTEXT_ONLY
+  notes: Most emission-intensive route
+- parameter_id: H2DRI_2025_STUDY
+  gap: Gap3-H2DRI
+  value: NOT LOCATED
+  unit: ''
+  year: '2025'
+  scope: 2025 1 Mt/yr component-level H2-DRI-EAF techno-economic study
+  source: phase brief claim vs literature
+  source_org: multiple
+  page_table: search across JCP/Applied Energy/IJHE 2024-2025
+  provenance: LEVEL 2 research
+  confidence: ''
+  status: EXTERNAL_PENDING
+  notes: No single 1 Mt/yr component-level study matching the phase brief located; the verified component-level study is Johnson et al. 2025 Nature Communications (see NATURE_2025_H2DRI_CAPEX)
+- parameter_id: GHR_2024_ELECTROLYSER_BOUNDARY
+  gap: Gap3-H2DRI
+  value: global average spanning ALK/PEM
+  unit: installed CAPEX boundary
+  year: '2024'
+  scope: electrolyser installed CAPEX boundary (stack/BoP/EPC/installation)
+  source: IEA Global Hydrogen Review 2024
+  source_org: IEA
+  page_table: Hydrogen production chapter
+  provenance: LEVEL 2 research
+  confidence: MEDIUM
+  status: CONTEXT_ONLY
+  notes: Corroborates IEA 452 USD/kWe boundary; no new value promoted
+- parameter_id: COAL_DRI_CHARGE_IF
+  gap: Gap1-CoalDRI-charge
+  value: 0.40-0.875
+  unit: t DRI / t steel (scenario range)
+  year: 2022-2024
+  scope: IF metallic charge DRI share
+  source: IBM IMYB 2022 / CEEW 2024 cluster survey / BigMint / technical lit
+  source_org: IBM/CEEW/BigMint
+  page_table: see COAL_DRI_CHARGE_RECONCILIATION.md
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: SCENARIO_ALTERNATIVES
+  notes: Four populations; no single route-specific point promotable
+- parameter_id: COAL_DRI_CHARGE_EAF
+  gap: Gap1-CoalDRI-charge
+  value: DEFERRED
+  unit: ''
+  year: '2025'
+  scope: EAF DRI charge ratio
+  source: no defensible source
+  source_org: ''
+  page_table: ''
+  provenance: LEVEL 2
+  confidence: ''
+  status: DEFERRED
+  notes: IF charge data NOT borrowed for EAF
+- parameter_id: M1_PRE2020_ALK_2015_2019
+  gap: Gap4-M1
+  value: 133.77-149.51
+  unit: MW cumulative installed (year-end)
+  year: 2015-2019
+  scope: ALK dedicated water electrolysis, cumulative
+  source: IEA Global Hydrogen Review 2021 chart (data-and-statistics chart CSV)
+  source_org: IEA / Hydrogen Projects Database
+  page_table: IEA chart page data-chart-csv; GHR 2021 p.116
+  provenance: LEVEL 1
+  confidence: HIGH
+  status: M1_ANCHOR_ONLY
+  notes: 'Pre-2020 ALK capacity: 133.77/136.85/140.41/145.83/149.51 MW'
+- parameter_id: M1_PRE2020_PEM_2015_2019
+  gap: Gap4-M1
+  value: 18.89-61.27
+  unit: MW cumulative installed (year-end)
+  year: 2015-2019
+  scope: PEM dedicated water electrolysis, cumulative
+  source: IEA Global Hydrogen Review 2021 chart (data-and-statistics chart CSV)
+  source_org: IEA / Hydrogen Projects Database
+  page_table: IEA chart page data-chart-csv; GHR 2021 p.116
+  provenance: LEVEL 1
+  confidence: HIGH
+  status: M1_ANCHOR_ONLY
+  notes: 'Pre-2020 PEM capacity: 18.89/20.55/20.67/37.75/61.27 MW'
+- parameter_id: M1_PRE2020_SOEC_UNKNOWN
+  gap: Gap4-M1
+  value: SOEC 0-0.79; Unknown 7.03-21.12
+  unit: MW cumulative installed (year-end)
+  year: 2015-2020
+  scope: SOEC + unspecified-technology capacity
+  source: IEA Global Hydrogen Review 2021 chart (data-and-statistics chart CSV)
+  source_org: IEA / Hydrogen Projects Database
+  page_table: IEA chart page data-chart-csv; GHR 2021 p.116
+  provenance: LEVEL 1
+  confidence: HIGH
+  status: M1_ANCHOR_ONLY
+  notes: SOEC 0.8 MW in 2020 matches GHR 2021 p.116 text
+- parameter_id: M1_PAIRED_25C
+  gap: Gap4-M1
+  value: '15'
+  unit: technology-compatible pairs (Nature SD point x IEA capacity)
+  year: 2015-2023
+  scope: ALK 2015-22 (7) + PEM 2015-23 (8) point pairs
+  source: Nature SD 2025 cost x IEA capacity (GHR 2021 chart 2015-19 + tracking 2020-23)
+  source_org: Vatankhah Ghadim et al. / IEA
+  page_table: see M1_PAIRED_DATASET_READINESS.md
+  provenance: LEVEL 1+2
+  confidence: MEDIUM
+  status: M1_ANCHOR_ONLY
+  notes: Numeric >=15 threshold MET; readiness NOT claimed (boundary unverified + IEA vintage break, SC-14)
+- parameter_id: M1_READINESS_25C
+  gap: Gap4-M1
+  value: COST=TRUE; DEPLOY=TRUE; PAIRED=CONDITIONAL; M1=FALSE
+  unit: readiness flags
+  year: '2026'
+  scope: M1 readiness assessment
+  source: Phase 25C decision rule applied to verified dataset
+  source_org: internal
+  page_table: M1_PAIRED_DATASET_READINESS.md
+  provenance: internal
+  confidence: HIGH
+  status: DEFERRED
+  notes: M1 NOT fitted; use_m1_electrolyser_learning untouched
+- parameter_id: NITI_H2_DRI_EAF_CAPEX
+  gap: Gap3-H2DRI
+  value: 69,750
+  unit: INR million / Mt (2025 prices)
+  year: '2025'
+  scope: H2-based DRI-EAF capital cost, boundary undefined
+  source: NITI Aayog 2026 Financing Needs Vol.9 Annexure-2
+  source_org: NITI Aayog (GoI)
+  page_table: p.75
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: CANDIDATE_EXTERNAL
+  notes: VERIFIED in full official PDF (corrects Phase 25B SC-12); equals Coal/NG-DRI-EAF value; boundary not stated
+- parameter_id: NITI_COAL_DRI_IF_CAPEX
+  gap: Gap2-CoalDRI-EAF
+  value: 10,000
+  unit: INR million / Mt (2025 prices)
+  year: '2025'
+  scope: Coal-based DRI-IF capital cost, boundary undefined
+  source: NITI Aayog 2026 Financing Needs Vol.9 Annexure-2
+  source_org: NITI Aayog (GoI)
+  page_table: p.75
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: CANDIDATE_EXTERNAL
+  notes: Newly captured row
+- parameter_id: NITI_SCRAP_EAF_CAPEX
+  gap: Gap3-H2DRI
+  value: 6,000
+  unit: INR million / Mt (2025 prices)
+  year: '2025'
+  scope: 100% Scrap EAF capital cost, boundary undefined
+  source: NITI Aayog 2026 Financing Needs Vol.9 Annexure-2
+  source_org: NITI Aayog (GoI)
+  page_table: p.75
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: CANDIDATE_EXTERNAL
+  notes: Newly captured row
+- parameter_id: NATURE_2025_H2DRI_CAPEX
+  gap: Gap3-H2DRI
+  value: '716'
+  unit: EUR/tCS (100% DRI), EUR 2022
+  year: '2022'
+  scope: H2-DRI-EAF CAPEX incl. EAF + electrolyser + reduction shaft; EU/global not India
+  source: Johnson et al. 2025 Nature Communications 16:9087
+  source_org: Nature Communications
+  page_table: Methods - Economics (Supplementary Table 9)
+  provenance: LEVEL 2
+  confidence: HIGH
+  status: CANDIDATE_EXTERNAL
+  notes: Page-verified; do NOT add electrolyser on top (already included); 20-yr lifetime, electrolyser 10 yr double-counted 1.17 EUR/W
+- parameter_id: NATURE_2025_ELECTROLYSER
+  gap: Gap3-H2DRI
+  value: '0.585'
+  unit: EUR/W (electrolyser)
+  year: '2022'
+  scope: electrolyser CAPEX within H2-DRI-EAF plant
+  source: Johnson et al. 2025 Nature Communications 16:9087
+  source_org: Nature Communications
+  page_table: Methods - Economics
+  provenance: LEVEL 2
+  confidence: HIGH
+  status: CANDIDATE_EXTERNAL
+  notes: Cross-check vs frozen 452 USD/kWe; annualised 1.17 EUR/W (10-yr lifetime)
+- parameter_id: DIW_2024_DRP_EAF_CAPEX
+  gap: Gap3-H2DRI
+  value: 592 (excl. electrolyser, n=11); 886 (incl., n=4)
+  unit: EUR/t steelmaking capacity (medians)
+  year: '2024'
+  scope: literature-compiled green-steel CAPEX medians
+  source: Huettel & Lehner 2024 DIW Berlin DP 2082
+  source_org: DIW Berlin
+  page_table: Table captured via EconStor/SSRN excerpts; full text bot-gated
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: CANDIDATE_EXTERNAL
+  notes: 'SC-15: brief attributed to "2026 JRC"; actual source is DIW 2024'
+- parameter_id: GSI_2025_IF_CHARGE
+  gap: Gap1-CoalDRI-charge
+  value: 59% DRI / 41% scrap
+  unit: '% of metallic charge'
+  year: 2023-24
+  scope: standalone IF units, national
+  source: Ministry of Steel GSI Report 2025
+  source_org: Ministry of Steel (GoI)
+  page_table: p.30 (Fig 1.9 + Table 1.2 context)
+  provenance: LEVEL 1
+  confidence: HIGH
+  status: SCENARIO_ALTERNATIVES
+  notes: Official national reference candidate; FROZEN withheld (IBM ~40% DRI conflicts, SC-16)
+- parameter_id: GSI_2025_GAS_DRI_EAF_CHARGE
+  gap: Gap1-CoalDRI-charge
+  value: 85% DRI / 15% scrap
+  unit: '% of metallic charge'
+  year: '2025'
+  scope: gas-based DRI-EAF (NG route), iron-to-steel ratio 1.11
+  source: Ministry of Steel GSI Report 2025
+  source_org: Ministry of Steel (GoI)
+  page_table: p.181 (Fig 8.7 context)
+  provenance: LEVEL 1
+  confidence: HIGH
+  status: CONTEXT_ONLY
+  notes: NG route only; NOT transferred to coal-DRI-EAF
+- parameter_id: GSI_2025_CDRI_SEC
+  gap: Gap2-CoalDRI-EAF
+  value: '7.0'
+  unit: Gcal/tcs
+  year: '2025'
+  scope: coal DRI-EAF/IF specific energy consumption (vs theoretical 5.3)
+  source: Ministry of Steel GSI Report 2025
+  source_org: Ministry of Steel (GoI)
+  page_table: Fig ES5, p.7
+  provenance: LEVEL 1
+  confidence: HIGH
+  status: CONTEXT_ONLY
+  notes: Official route-level energy intensity
+- parameter_id: NSP_2017_CHARGE
+  gap: Gap1-CoalDRI-charge
+  value: DR-EAF 63/35/2; DR-IF 80/20
+  unit: '% of charge (DRI/hot metal/scrap; DRI/scrap)'
+  year: 2030-31
+  scope: NSP 2017 policy projection assumptions
+  source: National Steel Policy 2017 (full-document reproduction; official steel.gov.in PDF currently not retrievable)
+  source_org: Ministry of Steel (GoI)
+  page_table: policy annexure (page verification pending)
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: SCENARIO_ALTERNATIVES
+  notes: NATIONAL_POLICY_SCENARIO - projection for 2030-31, NOT observed plant measurement
+- parameter_id: PHASE25D_BACKEND_PARAMETER_INVENTORY
+  gap: Gap12-14-provenance
+  value: 99
+  unit: parameters
+  currency: N/A
+  year: 2026
+  base_year: N/A
+  scope: Every MILP-entering parameter with source/unit/currency/base-year/boundary/population/provenance/confidence
+  source: FINAL_BACKEND_PARAMETER_INVENTORY.csv (built from live configs + freeze registry + PARAMETER_SOURCE_OF_TRUTH.md)
+  source_org: steel-transition-model (Phase 25D)
+  page_table: FINAL_BACKEND_PARAMETER_INVENTORY.csv/.yaml
+  provenance: DERIVED
+  confidence: HIGH
+  status: FROZEN
+  notes: 56 FROZEN / 17 CANDIDATE / 8 PROJECT_PROPOSAL / 18 EXTERNAL_PENDING; no undocumented unknown
+- parameter_id: PHASE25D_GUARDRAIL_TESTS
+  gap: Gap22-guardrails
+  value: 13
+  unit: tests
+  currency: N/A
+  year: 2026
+  base_year: N/A
+  scope: M1 pairing discipline; inventory completeness; readiness taxonomy; official-baseline immutability snapshot; no None->zero
+  source: tests/test_backend_guardrails.py
+  source_org: steel-transition-model (Phase 25D)
+  page_table: test_backend_guardrails.py
+  provenance: DERIVED
+  confidence: HIGH
+  status: FROZEN
+  notes: All 13 pass; closes explicit backend guardrail gaps (currency/base-year/boundary mismatch, M1 pairing, candidate->official leakage)
+- parameter_id: PHASE25D_M1_PAIRING_DISCIPLINE
+  gap: Gap1-M1
+  value: 18
+  unit: paired rows
+  currency: USD
+  year: 2015-2023
+  base_year: per-row
+  scope: 18 cost rows carry technology-compatible capacity; every pair equals the IEA ALK/PEM anchor to 1e-6
+  source: data/external/m1/electrolyser_cost_deployment.csv + tests/test_backend_guardrails.py
+  source_org: steel-transition-model (Phase 25D)
+  page_table: M1 CSV
+  provenance: DERIVED
+  confidence: HIGH
+  status: M1_ANCHOR_ONLY
+  notes: Pairing rule now mechanically enforced; M1 remains DEFERRED (per-row cost-boundary audit pending)
+- parameter_id: PHASE25D_OFFICIAL_BASELINE_SNAPSHOT
+  gap: Gap11-22-candidate-leakage
+  value: 506663.08615429624
+  unit: M USD
+  currency: USD
+  year: 2024
+  base_year: 2020
+  scope: Official Mode A objective invariant; economics/resource-price snapshot tests guard candidate->official leakage
+  source: python -m steel_model.run --config configs/runs/mode_a_baseline.yaml
+  source_org: steel-transition-model (Phase 25D)
+  page_table: results/ (baseline run)
+  provenance: FROZEN_EXTERNAL
+  confidence: HIGH
+  status: FROZEN
+  notes: Baseline invariance re-verified; snapshot tests added (test_official_baseline_economics_snapshot_unchanged)
+- parameter_id: M1_NATURE_DB_EXACT_MATCH
+  gap: Gap1-M1-boundary
+  value: 15/15
+  unit: rows verified to 4dp
+  currency: USD
+  year: 2015-2023
+  base_year: 2024
+  scope: All 15 Nature SD cost rows equal Zenodo 16417026 V2.0 coding-friendly DB V1.0 Actual_CAPEX_mean exactly
+  source: Zenodo 16417026 (downloaded) + Nature Scientific Data 2025 DOI 10.1038/s41597-025-05951-4
+  source_org: Vatankhah Ghadim et al.
+  page_table: CAPEX-Alkaline/PEM Electrolysis sheets
+  provenance: FROZEN_EXTERNAL
+  confidence: HIGH
+  status: FROZEN
+  notes: base_year corrected to 2024 (paper standardises all values to USD 2024); boundary = system-level >=1 MWe confirmed
+- parameter_id: M1_BUEHLER_DATABASE
+  gap: Gap1-M1-boundary
+  value: 549
+  unit: CAPEX entries
+  currency: EUR/USD
+  year: 1981-2022
+  base_year: 2022 (EUR)
+  scope: Buehler & Moest 2024 IJHE supplementary database downloaded; per-row Stack/System/Plant level tags; system-level curves
+  source: IJHE 89:105-116 DOI 10.1016/j.ijhydene.2024.09.243 supplementary SI-1 Data Model (downloaded)
+  source_org: Buehler & Moest, TU Dresden
+  page_table: SI-1 Data Model.xlsm CAPEX sheet
+  provenance: FROZEN_EXTERNAL
+  confidence: HIGH
+  status: FROZEN
+  notes: 'Independent cross-check: system-level AEL/PEM CAPEX magnitudes match Nature actuals (AEL 2020 USD 750-1200 vs 984; PEM 2022 USD 1000-1450 vs 1235)'
+- parameter_id: M1_BOUNDARY_SYSTEM_LEVEL
+  gap: Gap1-M1-boundary
+  value: SYSTEM
+  unit: level
+  currency: USD
+  year: 2015-2023
+  base_year: 2024
+  scope: Nature Actual_CAPEX series = system-level CAPEX (full system incl. equipment, installation, interconnection), >=1 MWe, USD/kW USD 2024
+  source: Nature SD 2025 methods + Vatankhah Ghadim et al. Appl. Energy 2025 (open access) CAPEX definition
+  source_org: Vatankhah Ghadim et al.
+  page_table: Methods (USD/kW, inflation-adjusted to 2024 USD; >=1 MWe scope)
+  provenance: FROZEN_EXTERNAL
+  confidence: HIGH
+  status: FROZEN
+  notes: M1_BOUNDARY_AUDIT.csv (18 rows); M1_PAIRED_DATASET_READINESS.md updated; M1 still NOT fitted
+- parameter_id: SCRAP_GSI_2025_FY24
+  gap: Gap5-scrap-availability
+  value: 33.36 / 25-30 / 4.74-9.91
+  unit: MT
+  currency: N/A
+  year: FY2023-24
+  base_year: N/A
+  scope: National scrap consumption 33.36 MT (Table 1.1); domestic availability 25-30 MT/yr; imports 4.74-9.91 MT/yr (Fig 1.7)
+  source: MoS 'Greening the Steel Sector in India' 2025 (downloaded)
+  source_org: Ministry of Steel
+  page_table: Table 1.1 p.30 + Fig 1.7 + sec 7.4.2
+  provenance: FROZEN_EXTERNAL
+  confidence: HIGH
+  status: FROZEN
+  notes: 21% of 144 Mt via scrap route; policy 2030 scenario 70-80 MTPA scrap
+- parameter_id: SCRAP_EAF_MAX_FEASIBLE
+  gap: Gap5-scrap-availability
+  value: 28-38 / NOT_FEASIBLE_100pct
+  unit: Mt steel/yr
+  currency: N/A
+  year: 2024
+  base_year: N/A
+  scope: Max Scrap-EAF output = (30-40 MT scrap avail) / 1.05 t/t; 100% Scrap-EAF needs ~151 MT scrap -> NOT physically feasible
+  source: Derived from SCRAP_GSI_2025_FY24 x Xylia 2018 1.05 t/t (SCRAP_EAF_EVIDENCE.csv)
+  source_org: Derived (Phase 25D)
+  page_table: SCRAP_EAF_EVIDENCE.csv
+  provenance: FROZEN_DERIVED
+  confidence: MEDIUM
+  status: FROZEN
+  notes: 'THEORETICAL ARITHMETIC BOUND - NOT evidence the system can actually run this through Scrap-EAF: the 33.36 Mt figure is national scrap consumption across all routes, not a pure Scrap-EAF feed series. Scrap-EAF bounded to ~20-26% of current production by physical supply; implies NO DRI-EAF capacity conversion'
+- parameter_id: GAS_INDIA_PNGRB_2024
+  gap: Gap9-gas-price
+  value: 7.3-13
+  unit: USD/mmBtu
+  currency: USD
+  year: 2024
+  base_year: 2024
+  scope: 'India delivered gas: APM 7.3 to LNG ~13 USD/mmBtu @80 USD/bbl; 1 t DRI needs 280 scm NG or 1100 kg coal'
+  source: PNGRB 2024 Rapid Assessment CSAUTH (downloaded) p.17
+  source_org: PNGRB (Govt of India)
+  page_table: p.17
+  provenance: FROZEN_EXTERNAL
+  confidence: HIGH
+  status: CANDIDATE
+  notes: Model 6 USD/MBtu (IEA global) is BELOW India delivered range - documented low-side
+- parameter_id: ELEC_INDIA_2024
+  gap: Gap8-electricity
+  value: 3.76-10
+  unit: INR/kWh
+  currency: INR
+  year: FY2023-24
+  base_year: 2024
+  scope: IEX open-access WAP ~3.76 INR/kWh to industrial tariffs 7-10 INR/kWh
+  source: CERC Short-Term Power Market Report 2023-24 + state industrial tariff surveys
+  source_org: CERC
+  page_table: STPMR 2023-24
+  provenance: EXTERNAL
+  confidence: MEDIUM
+  status: CANDIDATE
+  notes: 3.76 INR/kWh ~45 USD/MWh (matches model); industrial up to ~120 USD/MWh - model at low end
+- parameter_id: CDRI_COAL_INTENSITY_SCEN
+  gap: Gap3-coal-DRI
+  value: 0.44-0.88
+  unit: t coal/t steel
+  currency: N/A
+  year: 2024
+  base_year: N/A
+  scope: DRI share (IBM 0.40 / GSI 0.59 / NSP 0.80) x 1.1 t coal/t DRI (PNGRB) for Coal-DRI-IF steel basis
+  source: 'Derived: PNGRB 2024 p.17 (1.1 t coal/t DRI) x population charge shares (COAL_DRI_CHARGE_EVIDENCE.csv)'
+  source_org: Derived (Phase 25D)
+  page_table: COAL_DRI_CHARGE_EVIDENCE.csv
+  provenance: FROZEN_DERIVED
+  confidence: MEDIUM
+  status: SCENARIO
+  notes: Scenario range ONLY; charge ratio remains SCENARIO_ALTERNATIVES; model input stays EXTERNAL_PENDING
+- parameter_id: H2DRI_BERKELEY_2026
+  gap: Gap4-H2-DRI
+  value: 562
+  unit: USD/t steel
+  currency: USD
+  year: 2030
+  base_year: 2030
+  scope: India H2-DRI-EAF LCOS base case 2030 (vs BF-BOF 536); <500 by 2035; H2 ~3 USD/kg 2030 / 2.5 by 2035
+  source: Berkeley IECC 2026 'The Economic Case for Green Steel Production in India'
+  source_org: UC Berkeley IECC
+  page_table: technical report
+  provenance: EXTERNAL
+  confidence: MEDIUM
+  status: CANDIDATE
+  notes: Production cost (LCOS) cross-check, not CAPEX; India-specific
+- parameter_id: CDRI_EAF_GSI_TABLE12B
+  gap: Gap2-coal-DRI-charge
+  value: 49/28/11/13
+  unit: share %
+  currency: N/A
+  year: 2023-24
+  base_year: N/A
+  scope: 'National EAF aggregate feed: 49% BF hot metal / 28% coal DRI / 11% gas DRI / 13% scrap'
+  source: MoS GSI Report 2025 Table 1.2(b)
+  source_org: Ministry of Steel
+  page_table: Table 1.2(b) p.30-31
+  provenance: FROZEN_EXTERNAL
+  confidence: HIGH
+  status: FROZEN
+  notes: NOT a standalone Coal-DRI-EAF route - Indian EAFs are ISP-integrated; supports Coal-DRI-EAF DEFERRED
+- parameter_id: TATA_LUDHIANA_EAF_CAPEX
+  gap: Gap3-ScrapEAF-Ludhiana
+  value: '32000'
+  unit: INR million
+  currency: INR
+  year: '2026'
+  base_year: '2026'
+  scope: 0.75 MTPA 100% scrap-based EAF plant, Ludhiana, Punjab
+  source: Tata Steel Official Disclosure / Annual Report 2026
+  source_org: Tata Steel
+  page_table: Annual Report 2026
+  provenance: PROJECT_EXTERNAL
+  confidence: HIGH
+  status: CANDIDATE_EXTERNAL
+  notes: Project-specific evidence for Scrap-EAF only; provides NO evidence for Coal-DRI-EAF or H2-DRI-EAF metallic charge ratios and must NOT be used to infer a 100% scrap DRI pathway. Actual investment Rs 3,200 crore; supplied by Rohtak scrap facility (40%).
+- parameter_id: SCRAP_RAJYA_SABHA_2026
+  gap: Gap5-scrap-availability
+  value: '33.36'
+  unit: MT
+  currency: N/A
+  year: '2024'
+  base_year: N/A
+  scope: 'Scrap consumption FY2024: 33.36 Mt, FY2019: 25.58 Mt; EAF capacity FY2026: 43.99 Mt, FY2020: 40.51 Mt'
+  source: Rajya Sabha Answer, 27 March 2026
+  source_org: Ministry of Steel
+  page_table: official Rajya Sabha answer
+  provenance: FROZEN_EXTERNAL
+  confidence: HIGH
+  status: CANDIDATE_EXTERNAL
+  notes: Official scrap consumption and EAF capacity series.
+- parameter_id: TERI_GREEN_STEEL_2030
+  gap: Gap3-H2DRI
+  value: '1480'
+  unit: USD million
+  currency: USD
+  year: '2030'
+  base_year: '2024'
+  scope: implied total modeled CAPEX for greenfield H2-DRI-EAF 2 Mt HRC plant based on 50% subsidy of USD 740m (INR 6,150 crore)
+  source: TERI Green Steel by 2030
+  source_org: TERI
+  page_table: economic model
+  provenance: EXTERNAL
+  confidence: MEDIUM
+  status: CANDIDATE_EXTERNAL
+  notes: Author-model economic scenario, not an EPC contract.
+- parameter_id: BERKELEY_IECC_2026_H2DRI_CAPEX
+  gap: Gap3-H2DRI
+  value: '670'
+  unit: USD/tpy
+  currency: USD
+  year: '2026'
+  base_year: '2026'
+  scope: India H2-DRI-EAF baseline CAPEX (sensitivity USD 500-800/tpy); baseline LCOS USD 562/t
+  source: Berkeley IECC 2026 Economic Case for Green Steel Production in India
+  source_org: UC Berkeley IECC
+  page_table: technical report
+  provenance: EXTERNAL
+  confidence: MEDIUM
+  status: CANDIDATE_EXTERNAL
+  notes: techno-economic model assumption/cross-check.
+- parameter_id: IEA_FOH_H2DRI_CAPEX
+  gap: Gap3-H2DRI
+  value: 945 / 855 / 755 (today / 2030 / LT)
+  unit: USD/t crude steel capacity
+  currency: USD
+  year: '2019'
+  base_year: '2019'
+  scope: H2-DRI-EAF greenfield CAPEX INCLUDES electrolyser costs; 25-yr life; 95% availability; 95% DRI charge
+  source: IEA The Future of Hydrogen Assumptions Annex (2019), Steel table
+  source_org: IEA
+  page_table: Steel table (Industrial applications) + notes
+  provenance: LEVEL 3
+  confidence: HIGH
+  status: EXTERNAL_CROSSCHECK
+  notes: Downloaded official PDF page-verified (Phase 25E). DO NOT add electrolyser on top. 2019 USD basis.
+- parameter_id: IEA_FOH_H2DRI_OPEX
+  gap: Gap3-H2DRI
+  value: 16 / 18 / 20 (today / 2030 / LT)
+  unit: '% of CAPEX (annual)'
+  currency: USD
+  year: '2019'
+  base_year: '2019'
+  scope: H2-DRI-EAF annual OPEX as % of CAPEX; electrode/alloy/wearing costs in fixed OPEX
+  source: IEA The Future of Hydrogen Assumptions Annex (2019)
+  source_org: IEA
+  page_table: Steel table
+  provenance: LEVEL 3
+  confidence: HIGH
+  status: EXTERNAL_CROSSCHECK
+  notes: ''
+- parameter_id: IEA_FOH_H2DRI_ELECTRICITY
+  gap: Gap3-H2DRI
+  value: 14.7 / 13.9 / 13.2 (today / 2030 / LT)
+  unit: GJ/t crude steel
+  currency: N/A
+  year: '2019'
+  base_year: '2019'
+  scope: H2-DRI-EAF route electricity; biomass 1.9 GJ/t all periods
+  source: IEA The Future of Hydrogen Assumptions Annex (2019)
+  source_org: IEA
+  page_table: Steel table
+  provenance: LEVEL 3
+  confidence: HIGH
+  status: EXTERNAL_CROSSCHECK
+  notes: ~4.1-4.4 MWh/t steel; consistent with V4 H2-DRI chain.
+- parameter_id: IEA_FOH_H2DRI_H2_REQ
+  gap: Gap3-H2DRI
+  value: 47-68 (midpoint used)
+  unit: kg H2 / t DRI
+  currency: N/A
+  year: '2019'
+  base_year: '2019'
+  scope: H2 requirement for H2-DRI-EAF; 95% DRI charge assumed
+  source: IEA The Future of Hydrogen Assumptions Annex (2019)
+  source_org: IEA
+  page_table: Steel table notes
+  provenance: LEVEL 3
+  confidence: HIGH
+  status: EXTERNAL_CROSSCHECK
+  notes: Consistent with freeze INTENSITY_LIVE_HYDROGEN_H2_DRI_EAF (55 kg/t DRI equiv).
+- parameter_id: IEA_FOH_BF_BOF_CROSSCHECK
+  gap: Gap2-CoalDRI-EAF
+  value: '600'
+  unit: USD/t crude steel capacity
+  currency: USD
+  year: '2019'
+  base_year: '2019'
+  scope: BF-BOF greenfield CAPEX (OPEX 23%; electricity 0.7 / coal 18.0 / gas 1.0 GJ/t)
+  source: IEA The Future of Hydrogen Assumptions Annex (2019)
+  source_org: IEA
+  page_table: Steel table
+  provenance: LEVEL 3
+  confidence: HIGH
+  status: EXTERNAL_CROSSCHECK
+  notes: Model freeze CAPEX_ANNUALISED_BF_BOF 73 USD/t sits inside IEA annualised 52-94 range.
+- parameter_id: IEA_FOH_NGDRI_EAF_CROSSCHECK
+  gap: Gap2-CoalDRI-EAF
+  value: '590'
+  unit: USD/t crude steel capacity
+  currency: USD
+  year: '2019'
+  base_year: '2019'
+  scope: NG-based DRI-EAF greenfield CAPEX (OPEX 25%; electricity 2.5 / coal 0.5 / gas 10.1 GJ/t; 95% DRI charge)
+  source: IEA The Future of Hydrogen Assumptions Annex (2019)
+  source_org: IEA
+  page_table: Steel table
+  provenance: LEVEL 3
+  confidence: HIGH
+  status: EXTERNAL_CROSSCHECK
+  notes: ''
+- parameter_id: IEA_ANNUALISED_CAPEX_RANGES
+  gap: Gap11-benchmark
+  value: BF-BOF 52-94 / DRI-EAF 53-136 / Scrap-EAF 34-58
+  unit: USD/t crude steel (annualised)
+  currency: USD
+  year: '2020'
+  base_year: '2020'
+  scope: Annualised CAPEX incl. EPC; 8% discount, 25-yr life, 90% capacity factor
+  source: IEA Iron & Steel Technology Roadmap 2020, Fig 1.3 notes (extract line 1338)
+  source_org: IEA
+  page_table: Ch.1 notes
+  provenance: LEVEL 3
+  confidence: HIGH
+  status: EXTERNAL_CROSSCHECK
+  notes: Model freeze CAPEX_ANNUALISED_* (73/95/46 USD/t) falls inside these ranges.
+- parameter_id: MOC_COKING_IMPORT_2024
+  gap: Gap10-ore-coal
+  value: 58.81 Mt @ ~Rs 22,615/t (~USD 272/t)
+  unit: Mt; INR/t; USD/t
+  currency: INR
+  year: '2024'
+  base_year: '2024'
+  scope: Coking coal imports FY2023-24 (DGCIS); IMPORT BENCHMARK, not delivered price
+  source: Ministry of Coal / DGCIS (PIB PRID 2083140, Dec 2024)
+  source_org: Ministry of Coal / DGCIS
+  page_table: import statistics FY2023-24
+  provenance: LEVEL 3
+  confidence: HIGH
+  status: IMPORT_BENCHMARK
+  notes: Volume verified via PIB. ~83 INR/USD conversion.
+- parameter_id: MOC_NONCOKING_IMPORT_2024
+  gap: Gap10-ore-coal
+  value: 205.72 Mt @ ~Rs 8,614/t (~USD 104/t)
+  unit: Mt; INR/t; USD/t
+  currency: INR
+  year: '2024'
+  base_year: '2024'
+  scope: Non-coking coal imports FY2023-24; IMPORT BENCHMARK only
+  source: Ministry of Coal / DGCIS
+  source_org: Ministry of Coal / DGCIS
+  page_table: import statistics FY2023-24
+  provenance: LEVEL 3
+  confidence: HIGH
+  status: IMPORT_BENCHMARK
+  notes: ''
+- parameter_id: SCRAP_INDIA_EAF_SEC
+  gap: Gap5-scrap-availability
+  value: 420-775 (avg ~480)
+  unit: kWh/t liquid steel
+  currency: N/A
+  year: '2023'
+  base_year: '2023'
+  scope: 34 EAFs, 36.61 Mt installed, 28.20 Mt production 2022-23 (~77% utilisation)
+  source: MoS GSI Report 2025 (EAF section)
+  source_org: Ministry of Steel
+  page_table: GSI 2025 EAF data
+  provenance: FROZEN_EXTERNAL
+  confidence: HIGH
+  status: FROZEN_EXTERNAL
+  notes: Cross-check vs freeze INTENSITY_LIVE_ELECTRICITY_ROUTE_Scrap_EAF 0.4 MWh/t (low side).
+- parameter_id: SCRAP_INDIA_EAF_CHARGE_SHARE
+  gap: Gap5-scrap-availability
+  value: 40-80
+  unit: '% of metallic charge'
+  currency: N/A
+  year: '2023'
+  base_year: '2023'
+  scope: EAF scrap use typically 40-80%, balance DRI/other metallics; CHARGE SHARE, NOT t/t
+  source: MoS GSI Report 2025 (EAF section)
+  source_org: Ministry of Steel
+  page_table: GSI 2025 EAF data
+  provenance: FROZEN_EXTERNAL
+  confidence: MEDIUM
+  status: CHARGE_SHARE_RANGE
+  notes: Do NOT convert to t/t steel without yield evidence.
+- parameter_id: M1_FINAL_COMPATIBILITY_25E
+  gap: Gap1-M1
+  value: 15/15 pairs compatible
+  unit: count
+  currency: USD
+  year: '2025'
+  base_year: '2024'
+  scope: 'Final compatibility test: technology/year/cost-boundary/capacity-metric/cumulative-capacity all match for 15 Nature SD pairs'
+  source: Nature Scientific Data 2025 + IEA GHR 2021 chart + IEA GHR 2024 tracking
+  source_org: Nature / IEA
+  page_table: M1_FINAL_DATASET.csv
+  provenance: LEVEL 2
+  confidence: HIGH
+  status: M1_ANCHOR_ONLY
+  notes: M1_DATASET_READY=TRUE; M1_READY=FALSE (NOT_FITTED) - SC-14 2020 seam (2 pairs) + IEEE companion gated.
+- parameter_id: TATA_LUDHIANA_DERIVED_CAPEX
+  gap: Gap3-ScrapEAF-Ludhiana
+  value: ~Rs 4,267 crore/Mtpa (~USD 514/t capacity)
+  unit: INR crore/Mtpa; USD/t
+  currency: INR
+  year: '2026'
+  base_year: '2026'
+  scope: Rs 3,200 crore / 0.75 MTPA 100%-scrap EAF, Ludhiana, commissioned March 2026; ~50% renewable; CO2 <0.3 t/t
+  source: Tata Steel official disclosure (Annual Report 2026)
+  source_org: Tata Steel
+  page_table: project disclosure
+  provenance: PROJECT_EXTERNAL
+  confidence: HIGH
+  status: CANDIDATE_EXTERNAL
+  notes: PROJECT_SPECIFIC for the Scrap-EAF route only; no evidence for any DRI route metallic charge; must NOT be used to infer a 100% scrap DRI pathway.
+- parameter_id: H2_INDIA_PILOT_STATUS_2024
+  gap: Gap3-H2DRI
+  value: 7 pilots (2 Scheme A 100% H2 DRI / 2 Scheme B H2 BF injection / 3 Scheme C partial shaft substitution); Rs 455 crore till FY2029-30
+  unit: pilots; INR crore
+  currency: INR
+  year: '2024'
+  base_year: '2024'
+  scope: Ministry of Steel/MNRE green-hydrogen pilot scheme for the steel sector; Ministry states H2 green steel NOT yet commercially viable in India
+  source: Pilot Project Guidelines for utilising Green Hydrogen in the Steel Sector (PIB PRID 2113589, Mar 2025; MoS/MNRE)
+  source_org: Ministry of Steel / MNRE
+  page_table: official scheme guidelines + PIB release
+  provenance: LEVEL 1
+  confidence: HIGH
+  status: CONTEXT_ONLY
+  notes: H2_STATUS = EMERGING / PILOT / NOT_YET_COMMERCIAL (India). Do NOT represent H2-DRI as an already-commercial Indian route; do NOT put pilot capacity into existing fleet.
+- parameter_id: H2_INDIA_MNRE_SUPPLY_2024
+  gap: Gap3-H2DRI
+  value: 412,000 t/yr awarded (cumulative 862,000 t/yr per PIB Dec 2025); ~2,698.5 MW electrolyser manufacturing capacity
+  unit: t H2/yr; MW
+  currency: N/A
+  year: '2024'
+  base_year: '2024'
+  scope: MNRE National Green Hydrogen Mission SIGHT Mode-1 awarded green-H2 production capacity (SECI portal); supply-side context only
+  source: SECI NGHM SIGHT portal; MNRE announcements; PIB PRID 2204464 (Dec 2025)
+  source_org: MNRE / SECI
+  page_table: SECI NGHM SIGHT awarded capacity
+  provenance: LEVEL 1
+  confidence: HIGH
+  status: CONTEXT_ONLY
+  notes: "HYDROGEN_SUPPLY_SIDE_CONTEXT only \u2014 NOT steel-sector H2 demand; do NOT convert directly into steel capacity."
+- parameter_id: GENSOL_MATRIX_H2_PILOT_2024
+  gap: Gap3-H2DRI
+  value: Rs 321 crore total CAPEX; 50 TPD 100% green-H2 DRI pilot (vertical-shaft); 50% government CAPEX support
+  unit: INR crore; TPD
+  currency: INR
+  year: '2024'
+  base_year: '2024'
+  scope: India's first green-hydrogen steel facility pilot (Gensol Engineering + Matrix Gas & Renewables), awarded Oct 2024 under National Green Hydrogen Mission
+  source: Gensol Engineering Ltd / Matrix Gas & Renewables company disclosure (Oct 2024)
+  source_org: Gensol Engineering / Matrix Gas & Renewables
+  page_table: company disclosure / investor communication
+  provenance: PROJECT_EXTERNAL
+  confidence: HIGH
+  status: CANDIDATE_EXTERNAL
+  notes: INDIA_H2_PILOT_CAPEX / PROJECT_SPECIFIC_EXTERNAL. Do NOT extrapolate pilot CAPEX to a commercial 1 Mt/yr plant. Supports H2_STATUS = EMERGING/PILOT/NOT_YET_COMMERCIAL.
+- parameter_id: CEEW_2023_CONVERSION_FACTORS
+  gap: Gap10-ore-coal
+  value: 1 t crude steel = 1.25 t coal-DRI / 1.10 t gas-DRI / 1.10 t scrap / 1.10 t hot metal
+  unit: t/t crude steel
+  currency: N/A
+  year: '2023'
+  base_year: '2023'
+  scope: CEEW 2023 material-balance conversion factors for the Indian steel industry (methodology anchors, NOT direct observed plant intensities)
+  source: CEEW 2023 'Evaluating Net-Zero for the Indian Steel Industry' material-balance methodology
+  source_org: CEEW
+  page_table: material-balance conversion methodology
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: DERIVED_METHODOLOGY_ANCHOR
+  notes: Use only as DERIVED/METHODOLOGY_ANCHOR with CEEW wording preserved. The 1.10 t scrap/t factor is a candidate for the Scrap-EAF model input slot (CANDIDATE_DERIVED), not a frozen observed Indian fact.
+- parameter_id: GSI_2025_IF_SEC
+  gap: Gap8-electricity
+  value: EIF SEC avg ~680 kWh/t liquid steel, range 580-800; ~1032 EIF units, 68.8 Mt installed, 50.4 Mt production (73% CU)
+  unit: kWh/t liquid steel
+  currency: N/A
+  year: '2023'
+  base_year: '2023'
+  scope: Indian Electric Induction Furnace specific electricity consumption (GSI 2025 p.119, extract line 4020)
+  source: MoS Greening the Steel Sector in India (2025), EIF section
+  source_org: Ministry of Steel
+  page_table: p.119 (extract line 4020)
+  provenance: FROZEN_EXTERNAL
+  confidence: HIGH
+  status: FROZEN_EXTERNAL
+  notes: OBSERVED_INDIAN_SEC_RANGE. Cross-check vs freeze INTENSITY_LIVE_ELECTRICITY_ROUTE_Coal_DRI_IF 0.7 MWh/t (700 kWh/t) - inside 580-800 range.
+- parameter_id: GLOBAL_PLANT_CAPEX_2025
+  gap: Gap11-benchmark
+  value: 'capacity-weighted: Scrap-EAF ~581 / BF-BOF ~561 / DRI-EAF ~501 USD/t capacity; scrap feed cost ~400 USD/t for Scrap-EAF'
+  unit: USD/t capacity
+  currency: USD
+  year: '2025'
+  base_year: '2025'
+  scope: 2025 global plant-level capacity-weighted average full-plant CAPEX by route
+  source: 2025 global steel plant-level study (IDTechEx Green Steel 2025-2035 context)
+  source_org: 2025 global plant-level study
+  page_table: plant-level compilation
+  provenance: LEVEL 2
+  confidence: MEDIUM
+  status: GLOBAL_CROSSCHECK
+  notes: GLOBAL_CROSSCHECK only - NOT India frozen. Route order (Scrap-EAF 581 > BF-BOF 561 > DRI-EAF 501) reconciles qualitatively with IEA annualised freeze.
+- parameter_id: TERI_SNAPFI_BAT_INTEGRATION
+  gap: Gap2-CoalDRI-EAF
+  value: ~USD 9.3094bn BAT integration across 223 DRI plants (52.30 MTPA production capacity); ~USD 220m per ~1 Mt coal-DRI -> NG-DRI conversion
+  unit: USD billion; USD million
+  currency: USD
+  year: '2023'
+  base_year: '2023'
+  scope: TERI SNAPFI secondary-steel transition evidence
+  source: TERI SNAPFI 2023 (secondary steel transition study)
+  source_org: TERI
+  page_table: SNAPFI transition analysis
+  provenance: EXTERNAL
+  confidence: MEDIUM
+  status: RETROFIT_CAPEX
+  notes: RETROFIT / TRANSITION / DECARBONIZATION CAPEX - do NOT use as greenfield Coal-DRI-EAF CAPEX.

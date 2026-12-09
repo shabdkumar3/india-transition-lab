@@ -1,0 +1,137 @@
+================================================================================
+INDIA TRANSITION LAB — REFERENCE DATA WORKFLOW (phase 1)
+================================================================================
+Location: D:\niti\reference_data_workflow
+
+This folder holds the traceable research-and-data workflow for collecting,
+extracting, and comparing scenario data from source documents. It does NOT
+contain the model, dashboard, or intervention simulation.
+
+--------------------------------------------------------------------------------
+WHAT IS THE SOURCE OF TRUTH?
+--------------------------------------------------------------------------------
+The six .xlsx workbooks in this folder are the SINGLE canonical data store:
+
+    source_register.xlsx        — all references (repo + web), download and
+                                  review status, stable Reference_IDs
+    scenario_register.xlsx      — one row per scenario per reference, with the
+                                  source's own labels and definitions
+    data_extraction.xlsx        — observations, assumptions, evidence, and
+                                  provisional model mappings (5 sheets)
+    assumption_comparison.xlsx  — cross-reference comparisons, comparability
+                                  statuses
+    gap_register.xlsx           — candidate gaps with missingness statuses
+    research_matrix.xlsx        — matrix rows that link back to observation IDs
+
+The scripts only GENERATE or CHECK these workbooks; they are never an
+alternative place to enter data. outputs/ contains generated views and can be
+regenerated at any time.
+
+--------------------------------------------------------------------------------
+WHERE TO ADD NEW SOURCES
+--------------------------------------------------------------------------------
+1. Download the file into sources/<sector>/ (or sources/national/,
+   sources/cross_sector/). Use a filename like ORG_YEAR_Short_Title.pdf.
+2. Add ONE row to source_register.xlsx -> references sheet:
+   - give the next free Reference_ID (REF-0NN; IDs are never reused or
+     renumbered),
+   - fill Original_URL, Access_Date, Local_File_Path (relative to this folder),
+   - set Download_Status (Downloaded / Link-only / Download failed /
+     Not yet checked / Access restricted / Internal file),
+   - set Content_Review_Status = "Not reviewed" until someone actually opens
+     the document.
+3. If the source defines scenarios, add rows to scenario_register.xlsx with
+   the source's OWN scenario names/abbreviations. Never map a new source's
+   scenario onto an existing label (e.g. "CPS") without recording the
+   justification in Normalization_Justified.
+
+--------------------------------------------------------------------------------
+WHICH WORKBOOK TO FILL FIRST
+--------------------------------------------------------------------------------
+Extraction order per source:
+  1. source_register (once per source)
+  2. scenario_register (once per scenario found)
+  3. data_extraction.xlsx -> evidence, quant_observations, qual_observations,
+     assumptions (per fact extracted)
+  4. assumption_comparison.xlsx only AFTER two sources cover the same topic
+  5. gap_register.xlsx only when absence has been verified, not assumed
+
+--------------------------------------------------------------------------------
+HOW IDs CONNECT THE WORKBOOKS
+--------------------------------------------------------------------------------
+    REF-NNN  (source_register)
+       ^          \
+       |           SC-...  (scenario_register; every row cites a Reference_ID)
+       |            /
+    Observation / Qual / Assumption / Evidence rows
+       |                    (each cites Reference_ID + Scenario_ID)
+       |-- Evidence_ID links to observation/assumption IDs in Linked_IDs
+       |-- Model mapping rows cite those same IDs + an Evidence_ID
+       \-- Matrix rows (research_matrix.xlsx) cite Observation/Assumption IDs
+
+Every ID is stable and independent of row order. Never renumber; retire
+instead (set status/review fields).
+
+--------------------------------------------------------------------------------
+RECORDING SOURCE LOCATIONS AND QUOTES
+--------------------------------------------------------------------------------
+- Source_Location: use "p.<page>, Table <n>" / "Fig <n>" / "Annex <n>" /
+  "Excel tab <name>" exactly as findable in the document.
+- Quotes: copy exact wording into Source_Excerpt_Or_Paraphrase. If you
+  paraphrase, say so ("paraphrase: ..."). Keep researcher interpretation in
+  the dedicated interpretation columns — never mix it into source text.
+
+--------------------------------------------------------------------------------
+HANDLING MISSING OR UNCLEAR INFORMATION
+--------------------------------------------------------------------------------
+Missingness statuses (gap_register.xlsx, and matrix marking):
+  Reported         - the reviewed source provides it
+  Not reported     - the REVIEWED pages/sections do not provide it. You must
+                     have verified the absence in the material you actually
+                     reviewed. If part of the document (e.g. an annex) has not
+                     been obtained or reviewed, use "Needs review" instead -
+                     an unreviewed annex is NOT evidence of absence.
+  Unclear          - material does not allow confident interpretation
+  Not applicable   - genuinely does not apply to that source/scenario
+  Not represented  - the source's documented boundary excludes the topic
+                     (requires boundary evidence, NOT mere silence)
+  Needs review     - not yet verified, or absence not yet established across
+                     the whole document
+Absence of a mention is NOT proof of a gap. Scope every claim to the exact
+pages/sections you checked and record them in Evidence_For_Gap.
+
+--------------------------------------------------------------------------------
+RUNNING THE VALIDATOR
+--------------------------------------------------------------------------------
+    python reference_data_workflow\scripts\validate_workbook.py
+
+Prints a PASS/FAIL report; exit code 1 on any error. Run it after every
+editing session, and before sharing workbooks. It checks IDs, links,
+vocabularies, mock labelling, and that files marked "Downloaded" actually
+exist on disk.
+
+--------------------------------------------------------------------------------
+GENERATING MATRICES
+--------------------------------------------------------------------------------
+    python reference_data_workflow\scripts\build_matrices.py
+
+Reads the canonical workbooks and writes outputs/generated_matrices.xlsx.
+Re-run after each extraction session; never edit the generated file by hand.
+
+--------------------------------------------------------------------------------
+REBUILDING THE SIX WORKBOOKS (schema changes / fresh setup only)
+--------------------------------------------------------------------------------
+    python reference_data_workflow\scripts\build_workbooks.py
+
+WARNING: this overwrites the workbooks with the seed content defined in the
+script. Only run when intentionally resetting or after changing schemas in
+code.
+
+--------------------------------------------------------------------------------
+MOCK DATA
+--------------------------------------------------------------------------------
+Rows whose IDs contain "MOCK" and Mock column = "MOCK" are illustrative
+fiction (references REF-MOCK-A "Illustrative Research Group A" and REF-MOCK-B
+"Illustrative Research Group B"). They demonstrate the workflow end-to-end and
+must never be cited as real evidence. The validator enforces the labelling.
+================================================================================

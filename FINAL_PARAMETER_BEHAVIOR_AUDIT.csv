@@ -1,0 +1,41 @@
+﻿sector,parameter,val_base,val_test,direction,status,note
+steel,carbon_price_high,0.3837,0.3725,lower,PASS,2070 base=0.3837 test=0.3725 delta=-0.0112 | 2035 base=2.0445 test=2.0395
+steel,carbon_price_low,0.3837,1.5602,higher,PASS,2070 base=0.3837 test=1.5602 delta=1.1765 | 2035 base=2.0445 test=2.3678
+steel,h2_cost_low,0.3837,0.3837,lower,NON_MONOTONIC,2070 base=0.3837 test=0.3837 delta=0.0 | 2035 base=2.0445 test=2.0445
+steel,h2_cost_high,0.3837,0.4091,higher,PASS,2070 base=0.3837 test=0.4091 delta=0.0254 | 2035 base=2.0445 test=2.0445
+steel,green_premium_high,0.3837,0.3781,lower,PASS,2070 base=0.3837 test=0.3781 delta=-0.0056 | 2035 base=2.0445 test=2.0445
+steel,wacc_adj_high,0.3837,0.3837,higher,NON_MONOTONIC,2070 base=0.3837 test=0.3837 delta=0.0 | 2035 base=2.0445 test=2.0445
+steel,grid_ei_2070_low,0.4962,0.3837,lower,PASS,2070 base=0.4962 test=0.3837 delta=-0.1125 | 2035 base=2.0886 test=2.0445
+steel,dynamic_scrap_off,0.3837,0.3837,nochange,PASS,2070 base=0.3837 test=0.3837 diff=0.0 | 2035 base=2.0445 test=2.0445
+cement,carbon_price_high,0.296,0.296,lower,NON_MONOTONIC,base=0.296 test=0.296 delta=0.0
+cement,grid_ei_2070_low,0.328,0.296,lower,PASS,base=0.328 test=0.296 delta=-0.032
+cement,grid_ei_2070_high,0.328,0.3654,higher,PASS,base=0.328 test=0.3654 delta=0.0374
+cement,coal_price_high,0.296,0.296,lower,NON_MONOTONIC,base=0.296 test=0.296 delta=0.0
+cement,elec_price_high,0.296,0.296,higher,NON_MONOTONIC,base=0.296 test=0.296 delta=0.0
+cement,wacc_high,0.4552,0.4552,higher,NON_MONOTONIC,base=0.4552 test=0.4552 delta=0.0
+cement,wacc_low,0.4552,0.4552,lower,NON_MONOTONIC,base=0.4552 test=0.4552 delta=0.0
+cement,lc3_disabled,0.296,0.0618,higher,FAIL,base=0.296 test=0.0618 delta=-0.2342
+cement,ccus_enabled,0.4155,0.296,lower,PASS,base=0.4155 test=0.296 delta=-0.1195
+cement,alt_fuel_disabled,0.296,0.296,higher,NON_MONOTONIC,base=0.296 test=0.296 delta=0.0
+cement,demand_low,0.296,0.2463,nochange,NON_MONOTONIC,base=0.296 test=0.2463 diff=0.0497
+aluminium,carbon_price_high,1.1451,1.1451,lower,NON_MONOTONIC,base=1.1451 test=1.1451 delta=0.0
+aluminium,grid_ei_2070_low,5.4197,1.1451,lower,PASS,base=5.4197 test=1.1451 delta=-4.2746
+aluminium,coal_price_high,1.1451,1.1451,lower,NON_MONOTONIC,base=1.1451 test=1.1451 delta=0.0
+aluminium,re_price_low,1.1451,1.1451,lower,NON_MONOTONIC,base=1.1451 test=1.1451 delta=0.0
+aluminium,re_price_high,1.1451,1.1451,higher,NON_MONOTONIC,base=1.1451 test=1.1451 delta=0.0
+aluminium,wacc_high,1.1451,1.1451,higher,NON_MONOTONIC,base=1.1451 test=1.1451 delta=0.0
+textile,carbon_price_high,0.3413,0.3413,lower,NON_MONOTONIC,base=0.3413 test=0.3413 delta=0.0
+textile,grid_ei_2070_low,1.4977,0.3413,lower,PASS,base=1.4977 test=0.3413 delta=-1.1564
+textile,coal_price_high,0.3413,0.3413,lower,NON_MONOTONIC,base=0.3413 test=0.3413 delta=0.0
+textile,gas_price_high,0.3413,0.3413,lower,NON_MONOTONIC,base=0.3413 test=0.3413 delta=0.0
+textile,re_price_low,0.3413,0.3413,lower,NON_MONOTONIC,base=0.3413 test=0.3413 delta=0.0
+textile,biomass_price_high,0.3413,0.3417,higher,PASS,base=0.3413 test=0.3417 delta=0.0004
+textile,wacc_high,0.342,0.3422,higher,PASS,base=0.342 test=0.3422 delta=0.0002
+fertiliser,carbon_price_high,0.0161,0.0023,lower,PASS,base=0.0161 test=0.0023 delta=-0.0138
+fertiliser,h2_cost_low,0.046,0.0138,lower,PASS,base=0.046 test=0.0138 delta=-0.0322
+fertiliser,h2_cost_high,0.046,0.2791,higher,PASS,base=0.046 test=0.2791 delta=0.2331
+fertiliser,gas_price_high,0.0161,0.0118,lower,PASS,base=0.0161 test=0.0118 delta=-0.0043
+fertiliser,coal_price_high,0.0161,0.0164,lower,NON_MONOTONIC,base=0.0161 test=0.0164 delta=0.0003
+fertiliser,ccus_enabled,0.2972,0.0161,lower,PASS,base=0.2972 test=0.0161 delta=-0.2811
+fertiliser,wacc_high,0.2791,0.2791,higher,NON_MONOTONIC,base=0.2791 test=0.2791 delta=0.0
+fertiliser,demand_low,0.051,0.0012,nochange,NON_MONOTONIC,base=0.051 test=0.0012 diff=0.0498

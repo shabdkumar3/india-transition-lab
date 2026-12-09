@@ -1,0 +1,26 @@
+metric,value,source,verification_method,status
+csv_records,77,csv.DictReader count,automated,VERIFIED
+yaml_records,77,parameter_id count,automated,VERIFIED
+yaml_lines,1084,wc -l,automated,VERIFIED
+csv_duplicates,0,unique parameter_id check,automated,VERIFIED
+yaml_duplicates,0,unique parameter_id check,automated,VERIFIED
+status_m1_anchor_only,16,status count,automated,VERIFIED
+status_candidate_external,14,status count,automated,VERIFIED
+status_context_only,9,status count,automated,VERIFIED
+status_frozen,9,status count,automated,VERIFIED
+status_external_crosscheck,7,status count,automated,VERIFIED
+status_candidate,6,status count,automated,VERIFIED
+status_scenario_alternatives,3,status count,automated,VERIFIED
+status_deferred,2,status count,automated,VERIFIED
+status_import_benchmark,2,status count,automated,VERIFIED
+status_frozen_external,2,status count,automated,VERIFIED
+status_deferred_not_ready,1,status count,automated,VERIFIED
+status_external_pending,1,status count,automated,VERIFIED
+status_scenario,1,status count,automated,VERIFIED
+status_charge_share_range,1,status count,automated,VERIFIED
+status_derived_methodology_anchor,1,status count,automated,VERIFIED
+status_global_crosscheck,1,status count,automated,VERIFIED
+status_retrofit_capex,1,status count,automated,VERIFIED
+previous_claim,81,FINAL_AUDIT_DELIVERABLE.md,manual,INCORRECT
+actual_count,77,FINAL_EVIDENCE_LEDGER.csv/.yaml,automated,CORRECT
+discrepancy_origin,deduplication_of_records,analysis,manual,EXPLAINED

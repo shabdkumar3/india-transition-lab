@@ -1,0 +1,6 @@
+sector,model_ok,api_ok,lab_ok,parameter_change_verified,solver_status,result_correct,pathway_displayed,emissions_displayed,production_displayed,diagnostics_displayed,fresh_result,reload_ok,status
+steel,YES,YES,YES,YES-carbon_price_change,optimal,YES - 0.79 tCO2/Mt 2070,YES - stacked area chart,YES - CO2 intensity chart,YES - 821.0 Mt 2070 FIXED,YES - VS CPS baseline panel,YES - new request on Retry,YES,PASS
+cement,YES,YES,YES,YES-grid_ei_change 0.4177→0.4144,ok,YES - 0.42 tCO2/Mt 2070,YES - technology mix chart,YES - intensity KPI,YES - 845.8 Mt 2070,YES - VS CPS baseline panel,YES - new request on Run,YES,PASS
+aluminium,YES,YES,YES,YES-grid_ei_change 1.1451→0.5752,ok,YES - 1.15 tCO2/Mt 2070,YES - technology mix chart,YES - intensity KPI,YES - 23.5 Mt 2070,YES - VS CPS baseline panel,YES - new request on Run,YES,PASS
+fertiliser,YES,YES,YES,YES-carbon_price_change 0.047→0.012,ok,YES - 0.30 tCO2/Mt 2070,YES - technology mix chart,YES - intensity KPI,YES - 17.4 Mt 2070,YES - VS CPS baseline panel,YES - new request on Run,YES,PASS
+textile,YES,YES,YES,YES-grid_ei_change 1.305→0.187,ok,YES - 0.32 tCO2/Mt 2070,YES - technology mix chart,YES - intensity KPI,YES - 32.2 Mt 2070,YES - VS CPS baseline panel,YES - new request on Run,YES,PASS

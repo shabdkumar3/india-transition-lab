@@ -1,0 +1,1701 @@
+{
+  "phase": "25C",
+  "jpc_fleet_closure": [
+    {
+      "parameter": "route_production_FY24-25_BF-BOF",
+      "value": 62.488,
+      "unit": "Mt",
+      "status": "FROZEN_EXTERNAL",
+      "source": "MoS AR 2025-26 Annexure-V (Source: JPC)",
+      "page_table": "Annexure-V p.183 / Ch.3 §3.2.3",
+      "note": "41.1% share"
+    },
+    {
+      "parameter": "route_production_FY24-25_EAF",
+      "value": 31.612,
+      "unit": "Mt",
+      "status": "FROZEN_EXTERNAL",
+      "source": "MoS AR 2025-26 Annexure-V (Source: JPC)",
+      "page_table": "Annexure-V p.183 / Ch.3 §3.2.3",
+      "note": "20.8% share; feedstock split untabulated"
+    },
+    {
+      "parameter": "route_production_FY24-25_IF",
+      "value": 58.08,
+      "unit": "Mt",
+      "status": "FROZEN_EXTERNAL",
+      "source": "MoS AR 2025-26 Annexure-V (Source: JPC)",
+      "page_table": "Annexure-V p.183 / Ch.3 §3.2.3",
+      "note": "38.2% share"
+    },
+    {
+      "parameter": "route_capacity_FY24-25_BF-BOF_identifiable",
+      "value": 34.109,
+      "unit": "Mt",
+      "status": "FROZEN_EXTERNAL",
+      "source": "MoS AR 2025-26 Annexure-IV (Source: JPC)",
+      "page_table": "Annexure-IV p.182",
+      "note": "SAIL 20.632+RINL 7.300+NMDC 3.000+OTHER BOF 3.177"
+    },
+    {
+      "parameter": "route_capacity_FY24-25_IF",
+      "value": 81.92,
+      "unit": "Mt",
+      "status": "FROZEN_EXTERNAL",
+      "source": "MoS AR 2025-26 Annexure-IV (Source: JPC)",
+      "page_table": "Annexure-IV p.182 (OTHER IF row)",
+      "note": "IF route CLOSED; FY23-24 row 68,797 kt = 68.8 Mt matches Phase-20 frozen aggregate"
+    },
+    {
+      "parameter": "route_capacity_FY24-25_EAF_identifiable",
+      "value": 18.923,
+      "unit": "Mt",
+      "status": "FROZEN_EXTERNAL",
+      "source": "MoS AR 2025-26 Annexure-IV (Source: JPC)",
+      "page_table": "Annexure-IV p.182",
+      "note": "AM/NS 9.600 + OTHER EAF 9.323"
+    },
+    {
+      "parameter": "route_capacity_FY24-25_mixed_producers",
+      "value": 65.381,
+      "unit": "Mt",
+      "status": "FROZEN_EXTERNAL",
+      "source": "MoS AR 2025-26 Annexure-IV (Source: JPC)",
+      "page_table": "Annexure-IV p.182",
+      "note": "TSL 21.581+JSW 34.200+JSPL 9.600; route split NOT tabulated -> SUB-GAP"
+    },
+    {
+      "parameter": "national_capacity_FY24-25",
+      "value": 200.333,
+      "unit": "Mt",
+      "status": "FROZEN_EXTERNAL",
+      "source": "MoS AR 2025-26 Annexure-IV grand total (Source: JPC)",
+      "page_table": "Annexure-IV p.182",
+      "note": "Reconstructs exactly: BOF 34.109+EAF 18.923+IF 81.920+mixed 65.381=200.333"
+    },
+    {
+      "parameter": "national_production_FY24-25",
+      "value": 152.18,
+      "unit": "Mt",
+      "status": "FROZEN_EXTERNAL",
+      "source": "MoS AR 2025-26 Annexure-V grand total (Source: JPC)",
+      "page_table": "Annexure-V p.183",
+      "note": "BOF 62.488+EAF 31.612+IF 58.080=152.180"
+    }
+  ],
+  "route_completeness_matrix": [
+    {
+      "route": "BF-BOF",
+      "category": "CAPEX",
+      "value": 73.0,
+      "unit": "USD/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "configs/optimization/baseline.yaml economics",
+      "model_effect": "annualised CAPEX cost term in objective",
+      "note": ""
+    },
+    {
+      "route": "BF-BOF",
+      "category": "FOM",
+      "value": 68.0,
+      "unit": "USD/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "configs/optimization/baseline.yaml economics",
+      "model_effect": "fixed O&M cost term in objective",
+      "note": ""
+    },
+    {
+      "route": "BF-BOF",
+      "category": "VOM",
+      "value": 0.0,
+      "unit": "USD/t",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "VOM_ALL_ROUTES (registry: not separated from combined OPEX)",
+      "model_effect": "absent cost term (documented, not silent)",
+      "note": "VOM 0.0 is a documented EXTERNAL_PENDING absence, never a frozen fact"
+    },
+    {
+      "route": "BF-BOF",
+      "category": "SEC",
+      "value": 27.3,
+      "unit": "GJ/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "system summary only (not an intensity)",
+      "note": ""
+    },
+    {
+      "route": "BF-BOF",
+      "category": "electricity",
+      "value": 0.05,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "electricity cost term in objective",
+      "note": ""
+    },
+    {
+      "route": "BF-BOF",
+      "category": "coal",
+      "value": null,
+      "unit": null,
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "Ministry of Steel / JPC Coal Consumption Data (Pending File)",
+      "model_effect": "coal (coking/non-coking) cost term",
+      "note": ""
+    },
+    {
+      "route": "BF-BOF",
+      "category": "gas",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "natural gas cost term",
+      "note": ""
+    },
+    {
+      "route": "BF-BOF",
+      "category": "iron_ore",
+      "value": 1.45,
+      "unit": null,
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "IEA Iron and Steel Technology Roadmap 2020 / MoS process benchmarks (Pending File)",
+      "model_effect": "iron ore cost term",
+      "note": ""
+    },
+    {
+      "route": "BF-BOF",
+      "category": "scrap",
+      "value": 0.15,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "scrap cost term in objective",
+      "note": "PHASE 20: Scrap-EAF scrap intensity PROMOTED to 1.05 t/t FROZEN_EXTERNAL (Xylia et al. 2018, Energy Efficiency 11(5), Table 2 p.1063; corroborated by IEA Roadmap 2020 metallic-input 1.05-1.2 t/t). Uncertainty bounds 1.00-1.15 retained. worldsteel 0.88/0.71 are the BLENDED recycled-EAF route (boundary mismatch, NOT used)"
+    },
+    {
+      "route": "BF-BOF",
+      "category": "H2",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "hydrogen cost term (55 kg/t, V4 p.65)",
+      "note": ""
+    },
+    {
+      "route": "BF-BOF",
+      "category": "emissions",
+      "value": {
+        "process": 1.25,
+        "combustion": 1.29
+      },
+      "unit": "tCO2/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "process+combustion emissions in CO2 block",
+      "note": "no carbon price applied anywhere"
+    },
+    {
+      "route": "BF-BOF",
+      "category": "lifetime",
+      "value": 30,
+      "unit": "years",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "IEA Iron & Steel Technology Roadmap (2020) standard lifetime",
+      "model_effect": "retirement vintage constraint",
+      "note": "config lifetime_years=25 (IEA investment cycle) is the model value"
+    },
+    {
+      "route": "BF-BOF",
+      "category": "availability",
+      "value": 0.9,
+      "unit": "fraction",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "Project proposal for physical availability bound; pending external literature verification",
+      "model_effect": "ACT <= avail * CAP bound",
+      "note": "PROJECT_PROPOSAL — not a Vol.4 fact"
+    },
+    {
+      "route": "BF-BOF",
+      "category": "commercialization",
+      "value": 2024,
+      "unit": "year",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "technology card",
+      "model_effect": "route availability start (Gate F overrides)",
+      "note": ""
+    },
+    {
+      "route": "BF-BOF",
+      "category": "deployment",
+      "value": 4,
+      "unit": "years",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "technology card",
+      "model_effect": "NCAP lead-time bounds (Mode B deployment)",
+      "note": "India-specific deployment evidence remains DEFERRED"
+    },
+    {
+      "route": "BF-BOF",
+      "category": "learning",
+      "value": null,
+      "unit": "fraction",
+      "classification": "UNKNOWN",
+      "provenance": "UNKNOWN",
+      "source": "Deferred until external data audit",
+      "model_effect": "endogenous learning (Step 11, Mode B)",
+      "note": "M1 b_elec DEFERRED/NOT_READY (Phase 25B: cost series 15 obs + IEA deployment anchors 17 recorded; 7 technology-compatible pairs < 15; M1 NOT fitted; use_m1_electrolyser_learning=false)"
+    },
+    {
+      "route": "BF-BOF",
+      "category": "existing_capacity",
+      "value": 95.8,
+      "unit": "Mt",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "MoS 'Greening the Steel Sector in India: Roadmap and Action Plan' (March 2025) — BF hot-metal capacity (55 BF units), FY2023-24",
+      "model_effect": "SurvivingExisting[i,t] constant — context only; model input stays 0.0 (EXTERNAL_PENDING)",
+      "note": "PHASE 24A: route-level production (BOF 62.488 / EAF 31.612 / IF 58.080 Mt FY24-25) and IF capacity (81.92 Mt) CLOSED via JPC (MoS AR 2025-26 Annexure IV/V, Source: JPC). Model existing_capacity_per_route_mt stays 0.0 (loader flag hardcoded False — BASELINE_MILP_SPEC §5); mixed-producer route split (65.381 Mt TSL/JSW/JSPL) + EAF feedstock split remain SUB-GAPS."
+    },
+    {
+      "route": "BF-BOF",
+      "category": "vintage",
+      "value": "12 plants with vintages",
+      "unit": "-",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "india_steel_fleet_register.yaml",
+      "model_effect": "retirement timing (per-route vintages unresolved)",
+      "note": "partial plant-level coverage only; unknown vintages not inferred"
+    },
+    {
+      "route": "BF-BOF",
+      "category": "retirement",
+      "value": "12 plants with vintages",
+      "unit": "-",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "lifetime-based (no per-route vintages)",
+      "model_effect": "CumRET <= CumNCAP(t-lifetime)",
+      "note": ""
+    },
+    {
+      "route": "BF-BOF",
+      "category": "policy_availability",
+      "value": null,
+      "unit": "year",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "mode_b_policy.yaml (Gate F)",
+      "model_effect": "route availability start year (Gate F)",
+      "note": "NZS Gate-F window shown; CPS window differs where recorded (e.g. H2-DRI-EAF 2035 in CPS vs 2030 in NZS). None = no Gate-F window recorded (available from commercialization year)"
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "CAPEX",
+      "value": 82.0,
+      "unit": "USD/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "external_parameter_freeze.yaml",
+      "model_effect": "annualised CAPEX cost term in objective",
+      "note": "recorded full-plant economics (freeze file, confidence MEDIUM); route NOT_REPRESENTED in official runs — scenario-exercised only"
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "FOM",
+      "value": 35.0,
+      "unit": "USD/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "external_parameter_freeze.yaml",
+      "model_effect": "fixed O&M cost term in objective",
+      "note": "recorded full-plant economics (freeze file, confidence MEDIUM); route NOT_REPRESENTED in official runs — scenario-exercised only"
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "VOM",
+      "value": 0.0,
+      "unit": "USD/t",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "VOM_ALL_ROUTES (registry: not separated from combined OPEX)",
+      "model_effect": "absent cost term (documented, not silent)",
+      "note": "VOM 0.0 is a documented EXTERNAL_PENDING absence, never a frozen fact"
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "SEC",
+      "value": 26.2,
+      "unit": "GJ/t",
+      "classification": "FROZEN_DERIVED",
+      "provenance": "FROZEN_DERIVED",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "system summary only (not an intensity)",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "electricity",
+      "value": 0.65,
+      "unit": null,
+      "classification": "FROZEN_DERIVED",
+      "provenance": "FROZEN_DERIVED",
+      "source": "Derived from EAF power intensity in Figure 2.8",
+      "model_effect": "electricity cost term in objective",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "coal",
+      "value": null,
+      "unit": null,
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "Ministry of Steel / MoEFCC / IEA India DRI coal benchmark (Pending File)",
+      "model_effect": "coal (coking/non-coking) cost term",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "gas",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "natural gas cost term",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "iron_ore",
+      "value": 1.4,
+      "unit": null,
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "IEA Iron and Steel Technology Roadmap 2020 / MoS process benchmarks (Pending File)",
+      "model_effect": "iron ore cost term",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "scrap",
+      "value": 0.2,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "scrap cost term in objective",
+      "note": "PHASE 20: Scrap-EAF scrap intensity PROMOTED to 1.05 t/t FROZEN_EXTERNAL (Xylia et al. 2018, Energy Efficiency 11(5), Table 2 p.1063; corroborated by IEA Roadmap 2020 metallic-input 1.05-1.2 t/t). Uncertainty bounds 1.00-1.15 retained. worldsteel 0.88/0.71 are the BLENDED recycled-EAF route (boundary mismatch, NOT used)"
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "H2",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "hydrogen cost term (55 kg/t, V4 p.65)",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "emissions",
+      "value": {
+        "process": 0.85,
+        "combustion": 1.4
+      },
+      "unit": "tCO2/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "process+combustion emissions in CO2 block",
+      "note": "no carbon price applied anywhere"
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "lifetime",
+      "value": 25,
+      "unit": "years",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "IEA Iron & Steel Technology Roadmap (2020)",
+      "model_effect": "retirement vintage constraint",
+      "note": "config lifetime_years=25 (IEA investment cycle) is the model value"
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "availability",
+      "value": 0.85,
+      "unit": "fraction",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "Project proposal for physical availability bound; pending external literature verification",
+      "model_effect": "ACT <= avail * CAP bound",
+      "note": "PROJECT_PROPOSAL — not a Vol.4 fact"
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "commercialization",
+      "value": 2024,
+      "unit": "year",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "technology card",
+      "model_effect": "route availability start (Gate F overrides)",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "deployment",
+      "value": 3,
+      "unit": "years",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "technology card",
+      "model_effect": "NCAP lead-time bounds (Mode B deployment)",
+      "note": "India-specific deployment evidence remains DEFERRED"
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "learning",
+      "value": null,
+      "unit": "fraction",
+      "classification": "UNKNOWN",
+      "provenance": "UNKNOWN",
+      "source": "Deferred until external data audit",
+      "model_effect": "endogenous learning (Step 11, Mode B)",
+      "note": "M1 b_elec DEFERRED/NOT_READY (Phase 25B: cost series 15 obs + IEA deployment anchors 17 recorded; 7 technology-compatible pairs < 15; M1 NOT fitted; use_m1_electrolyser_learning=false)"
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "existing_capacity",
+      "value": null,
+      "unit": "Mt",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "EXTERNAL_PENDING (subset of EAF aggregate 36.61 Mt)",
+      "model_effect": "SurvivingExisting[i,t] constant — context only; model input stays 0.0 (EXTERNAL_PENDING)",
+      "note": "PHASE 24A: route-level production (BOF 62.488 / EAF 31.612 / IF 58.080 Mt FY24-25) and IF capacity (81.92 Mt) CLOSED via JPC (MoS AR 2025-26 Annexure IV/V, Source: JPC). Model existing_capacity_per_route_mt stays 0.0 (loader flag hardcoded False — BASELINE_MILP_SPEC §5); mixed-producer route split (65.381 Mt TSL/JSW/JSPL) + EAF feedstock split remain SUB-GAPS."
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "vintage",
+      "value": "UNRESOLVED",
+      "unit": "-",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "india_steel_fleet_register.yaml",
+      "model_effect": "retirement timing (per-route vintages unresolved)",
+      "note": "partial plant-level coverage only; unknown vintages not inferred"
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "retirement",
+      "value": "UNRESOLVED",
+      "unit": "-",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "lifetime-based (no per-route vintages)",
+      "model_effect": "CumRET <= CumNCAP(t-lifetime)",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-EAF",
+      "category": "policy_availability",
+      "value": null,
+      "unit": "year",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "mode_b_policy.yaml (Gate F)",
+      "model_effect": "route availability start year (Gate F)",
+      "note": "NZS Gate-F window shown; CPS window differs where recorded (e.g. H2-DRI-EAF 2035 in CPS vs 2030 in NZS). None = no Gate-F window recorded (available from commercialization year)"
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "CAPEX",
+      "value": 61.5,
+      "unit": "USD/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "external_parameter_freeze.yaml",
+      "model_effect": "annualised CAPEX cost term in objective",
+      "note": "recorded full-plant economics (freeze file, confidence MEDIUM); route NOT_REPRESENTED in official runs — scenario-exercised only"
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "FOM",
+      "value": 26.0,
+      "unit": "USD/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "external_parameter_freeze.yaml",
+      "model_effect": "fixed O&M cost term in objective",
+      "note": "recorded full-plant economics (freeze file, confidence MEDIUM); route NOT_REPRESENTED in official runs — scenario-exercised only"
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "VOM",
+      "value": 0.0,
+      "unit": "USD/t",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "VOM_ALL_ROUTES (registry: not separated from combined OPEX)",
+      "model_effect": "absent cost term (documented, not silent)",
+      "note": "VOM 0.0 is a documented EXTERNAL_PENDING absence, never a frozen fact"
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "SEC",
+      "value": 26.0,
+      "unit": "GJ/t",
+      "classification": "FROZEN_DERIVED",
+      "provenance": "FROZEN_DERIVED",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "system summary only (not an intensity)",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "electricity",
+      "value": 0.7,
+      "unit": null,
+      "classification": "FROZEN_DERIVED",
+      "provenance": "FROZEN_DERIVED",
+      "source": "Derived from IF electrical power requirement in Figure 2.8",
+      "model_effect": "electricity cost term in objective",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "coal",
+      "value": null,
+      "unit": null,
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "Ministry of Steel / MoEFCC / IEA India DRI coal benchmark (Pending File)",
+      "model_effect": "coal (coking/non-coking) cost term",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "gas",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "natural gas cost term",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "iron_ore",
+      "value": 1.4,
+      "unit": null,
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "IEA Iron and Steel Technology Roadmap 2020 / MoS process benchmarks (Pending File)",
+      "model_effect": "iron ore cost term",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "scrap",
+      "value": 0.15,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "scrap cost term in objective",
+      "note": "PHASE 20: Scrap-EAF scrap intensity PROMOTED to 1.05 t/t FROZEN_EXTERNAL (Xylia et al. 2018, Energy Efficiency 11(5), Table 2 p.1063; corroborated by IEA Roadmap 2020 metallic-input 1.05-1.2 t/t). Uncertainty bounds 1.00-1.15 retained. worldsteel 0.88/0.71 are the BLENDED recycled-EAF route (boundary mismatch, NOT used)"
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "H2",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "hydrogen cost term (55 kg/t, V4 p.65)",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "emissions",
+      "value": {
+        "process": 0.85,
+        "combustion": 1.45
+      },
+      "unit": "tCO2/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "process+combustion emissions in CO2 block",
+      "note": "no carbon price applied anywhere"
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "lifetime",
+      "value": 20,
+      "unit": "years",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "Domestic induction furnace plant lifetime",
+      "model_effect": "retirement vintage constraint",
+      "note": "config lifetime_years=25 (IEA investment cycle) is the model value"
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "availability",
+      "value": 0.85,
+      "unit": "fraction",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "Project proposal for physical availability bound; pending external literature verification",
+      "model_effect": "ACT <= avail * CAP bound",
+      "note": "PROJECT_PROPOSAL — not a Vol.4 fact"
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "commercialization",
+      "value": 2024,
+      "unit": "year",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "technology card",
+      "model_effect": "route availability start (Gate F overrides)",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "deployment",
+      "value": 2,
+      "unit": "years",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "technology card",
+      "model_effect": "NCAP lead-time bounds (Mode B deployment)",
+      "note": "India-specific deployment evidence remains DEFERRED"
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "learning",
+      "value": null,
+      "unit": "fraction",
+      "classification": "UNKNOWN",
+      "provenance": "UNKNOWN",
+      "source": "Deferred until external data audit",
+      "model_effect": "endogenous learning (Step 11, Mode B)",
+      "note": "M1 b_elec DEFERRED/NOT_READY (Phase 25B: cost series 15 obs + IEA deployment anchors 17 recorded; 7 technology-compatible pairs < 15; M1 NOT fitted; use_m1_electrolyser_learning=false)"
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "existing_capacity",
+      "value": 68.8,
+      "unit": "Mt",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "MoS 'Greening the Steel Sector in India: Roadmap and Action Plan' (March 2025) — IF steelmaking capacity (1,032 units), FY2023-24",
+      "model_effect": "SurvivingExisting[i,t] constant — context only; model input stays 0.0 (EXTERNAL_PENDING)",
+      "note": "PHASE 24A: route-level production (BOF 62.488 / EAF 31.612 / IF 58.080 Mt FY24-25) and IF capacity (81.92 Mt) CLOSED via JPC (MoS AR 2025-26 Annexure IV/V, Source: JPC). Model existing_capacity_per_route_mt stays 0.0 (loader flag hardcoded False — BASELINE_MILP_SPEC §5); mixed-producer route split (65.381 Mt TSL/JSW/JSPL) + EAF feedstock split remain SUB-GAPS."
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "vintage",
+      "value": "UNRESOLVED",
+      "unit": "-",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "india_steel_fleet_register.yaml",
+      "model_effect": "retirement timing (per-route vintages unresolved)",
+      "note": "partial plant-level coverage only; unknown vintages not inferred"
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "retirement",
+      "value": "UNRESOLVED",
+      "unit": "-",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "lifetime-based (no per-route vintages)",
+      "model_effect": "CumRET <= CumNCAP(t-lifetime)",
+      "note": ""
+    },
+    {
+      "route": "Coal-DRI-IF",
+      "category": "policy_availability",
+      "value": null,
+      "unit": "year",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "mode_b_policy.yaml (Gate F)",
+      "model_effect": "route availability start year (Gate F)",
+      "note": "NZS Gate-F window shown; CPS window differs where recorded (e.g. H2-DRI-EAF 2035 in CPS vs 2030 in NZS). None = no Gate-F window recorded (available from commercialization year)"
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "CAPEX",
+      "value": 95.0,
+      "unit": "USD/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "configs/optimization/baseline.yaml economics",
+      "model_effect": "annualised CAPEX cost term in objective",
+      "note": ""
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "FOM",
+      "value": 87.0,
+      "unit": "USD/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "configs/optimization/baseline.yaml economics",
+      "model_effect": "fixed O&M cost term in objective",
+      "note": ""
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "VOM",
+      "value": 0.0,
+      "unit": "USD/t",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "VOM_ALL_ROUTES (registry: not separated from combined OPEX)",
+      "model_effect": "absent cost term (documented, not silent)",
+      "note": "VOM 0.0 is a documented EXTERNAL_PENDING absence, never a frozen fact"
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "SEC",
+      "value": 12.7,
+      "unit": "GJ/t",
+      "classification": "FROZEN_DERIVED",
+      "provenance": "FROZEN_DERIVED",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "system summary only (not an intensity)",
+      "note": ""
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "electricity",
+      "value": 0.55,
+      "unit": null,
+      "classification": "FROZEN_DERIVED",
+      "provenance": "FROZEN_DERIVED",
+      "source": "Derived from EAF electricity requirement in Figure 2.8",
+      "model_effect": "electricity cost term in objective",
+      "note": ""
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "coal",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "coal (coking/non-coking) cost term",
+      "note": ""
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "gas",
+      "value": 10.7,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "natural gas cost term",
+      "note": ""
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "iron_ore",
+      "value": 1.4,
+      "unit": null,
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "IEA Iron and Steel Technology Roadmap 2020 / MIDREX ENERGIRON benchmarks (Pending File)",
+      "model_effect": "iron ore cost term",
+      "note": ""
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "scrap",
+      "value": 0.2,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "scrap cost term in objective",
+      "note": "PHASE 20: Scrap-EAF scrap intensity PROMOTED to 1.05 t/t FROZEN_EXTERNAL (Xylia et al. 2018, Energy Efficiency 11(5), Table 2 p.1063; corroborated by IEA Roadmap 2020 metallic-input 1.05-1.2 t/t). Uncertainty bounds 1.00-1.15 retained. worldsteel 0.88/0.71 are the BLENDED recycled-EAF route (boundary mismatch, NOT used)"
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "H2",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "hydrogen cost term (55 kg/t, V4 p.65)",
+      "note": ""
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "emissions",
+      "value": {
+        "process": 0.45,
+        "combustion": 0.55
+      },
+      "unit": "tCO2/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "process+combustion emissions in CO2 block",
+      "note": "no carbon price applied anywhere"
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "lifetime",
+      "value": 30,
+      "unit": "years",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "IEA Iron & Steel Technology Roadmap (2020)",
+      "model_effect": "retirement vintage constraint",
+      "note": "config lifetime_years=25 (IEA investment cycle) is the model value"
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "availability",
+      "value": 0.9,
+      "unit": "fraction",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "Project proposal for physical availability bound; pending external literature verification",
+      "model_effect": "ACT <= avail * CAP bound",
+      "note": "PROJECT_PROPOSAL — not a Vol.4 fact"
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "commercialization",
+      "value": 2024,
+      "unit": "year",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "technology card",
+      "model_effect": "route availability start (Gate F overrides)",
+      "note": ""
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "deployment",
+      "value": 3,
+      "unit": "years",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "technology card",
+      "model_effect": "NCAP lead-time bounds (Mode B deployment)",
+      "note": "India-specific deployment evidence remains DEFERRED"
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "learning",
+      "value": null,
+      "unit": "fraction",
+      "classification": "UNKNOWN",
+      "provenance": "UNKNOWN",
+      "source": "Deferred until external data audit",
+      "model_effect": "endogenous learning (Step 11, Mode B)",
+      "note": "M1 b_elec DEFERRED/NOT_READY (Phase 25B: cost series 15 obs + IEA deployment anchors 17 recorded; 7 technology-compatible pairs < 15; M1 NOT fitted; use_m1_electrolyser_learning=false)"
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "existing_capacity",
+      "value": null,
+      "unit": "Mt",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "EXTERNAL_PENDING (subset of EAF aggregate 36.61 Mt)",
+      "model_effect": "SurvivingExisting[i,t] constant — context only; model input stays 0.0 (EXTERNAL_PENDING)",
+      "note": "PHASE 24A: route-level production (BOF 62.488 / EAF 31.612 / IF 58.080 Mt FY24-25) and IF capacity (81.92 Mt) CLOSED via JPC (MoS AR 2025-26 Annexure IV/V, Source: JPC). Model existing_capacity_per_route_mt stays 0.0 (loader flag hardcoded False — BASELINE_MILP_SPEC §5); mixed-producer route split (65.381 Mt TSL/JSW/JSPL) + EAF feedstock split remain SUB-GAPS."
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "vintage",
+      "value": "UNRESOLVED",
+      "unit": "-",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "india_steel_fleet_register.yaml",
+      "model_effect": "retirement timing (per-route vintages unresolved)",
+      "note": "partial plant-level coverage only; unknown vintages not inferred"
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "retirement",
+      "value": "UNRESOLVED",
+      "unit": "-",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "lifetime-based (no per-route vintages)",
+      "model_effect": "CumRET <= CumNCAP(t-lifetime)",
+      "note": ""
+    },
+    {
+      "route": "NG-DRI-EAF",
+      "category": "policy_availability",
+      "value": null,
+      "unit": "year",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "mode_b_policy.yaml (Gate F)",
+      "model_effect": "route availability start year (Gate F)",
+      "note": "NZS Gate-F window shown; CPS window differs where recorded (e.g. H2-DRI-EAF 2035 in CPS vs 2030 in NZS). None = no Gate-F window recorded (available from commercialization year)"
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "CAPEX",
+      "value": null,
+      "unit": "USD/t",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "external_parameter_freeze.yaml",
+      "model_effect": "annualised CAPEX cost term in objective",
+      "note": "full-plant CAPEX EXTERNAL_PENDING (PHASE 20 demotion: the $685/t 158+527 decomposition is NOT verifiable in the stored IEA extract); PHASE 23: India H2-DRI levelised cost of steel USD 500-860/t FROZEN (IEA 2020 Box 3.2 p.135), electrolyser CAPEX bounds 285/1067 USD/kWe FROZEN (Fig 2.12 p.108), Vogl 2018 abstract facts FROZEN (3.48 MWh/t, 361-640 EUR/t), Vogl component split EXTERNAL scenario only; route still NOT_REPRESENTED in official runs (no page-verified full-plant overnight CAPEX)"
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "FOM",
+      "value": null,
+      "unit": "USD/t",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "external_parameter_freeze.yaml",
+      "model_effect": "fixed O&M cost term in objective",
+      "note": "full-plant CAPEX EXTERNAL_PENDING (PHASE 20 demotion: the $685/t 158+527 decomposition is NOT verifiable in the stored IEA extract); PHASE 23: India H2-DRI levelised cost of steel USD 500-860/t FROZEN (IEA 2020 Box 3.2 p.135), electrolyser CAPEX bounds 285/1067 USD/kWe FROZEN (Fig 2.12 p.108), Vogl 2018 abstract facts FROZEN (3.48 MWh/t, 361-640 EUR/t), Vogl component split EXTERNAL scenario only; route still NOT_REPRESENTED in official runs (no page-verified full-plant overnight CAPEX)"
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "VOM",
+      "value": 0.0,
+      "unit": "USD/t",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "VOM_ALL_ROUTES (registry: not separated from combined OPEX)",
+      "model_effect": "absent cost term (documented, not silent)",
+      "note": "VOM 0.0 is a documented EXTERNAL_PENDING absence, never a frozen fact"
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "SEC",
+      "value": 12.8,
+      "unit": "GJ/t",
+      "classification": "FROZEN_DERIVED",
+      "provenance": "FROZEN_DERIVED",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "system summary only (not an intensity)",
+      "note": ""
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "electricity",
+      "value": 0.6,
+      "unit": null,
+      "classification": "FROZEN_DERIVED",
+      "provenance": "FROZEN_DERIVED",
+      "source": "Derived from EAF power intensity in Figure 2.8 (excluding electrolysis power)",
+      "model_effect": "electricity cost term in objective",
+      "note": ""
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "coal",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "coal (coking/non-coking) cost term",
+      "note": ""
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "gas",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "natural gas cost term",
+      "note": ""
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "iron_ore",
+      "value": 1.4,
+      "unit": null,
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "IEA Iron and Steel Technology Roadmap 2020 / Hybrit/SALCOS benchmarks (Pending File)",
+      "model_effect": "iron ore cost term",
+      "note": ""
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "scrap",
+      "value": 0.2,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "scrap cost term in objective",
+      "note": "PHASE 20: Scrap-EAF scrap intensity PROMOTED to 1.05 t/t FROZEN_EXTERNAL (Xylia et al. 2018, Energy Efficiency 11(5), Table 2 p.1063; corroborated by IEA Roadmap 2020 metallic-input 1.05-1.2 t/t). Uncertainty bounds 1.00-1.15 retained. worldsteel 0.88/0.71 are the BLENDED recycled-EAF route (boundary mismatch, NOT used)"
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "H2",
+      "value": 0.055,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "hydrogen cost term (55 kg/t, V4 p.65)",
+      "note": ""
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "emissions",
+      "value": {
+        "process": 0.0,
+        "combustion": 0.05
+      },
+      "unit": "tCO2/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "process+combustion emissions in CO2 block",
+      "note": "no carbon price applied anywhere"
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "lifetime",
+      "value": 30,
+      "unit": "years",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "IEA Iron & Steel Technology Roadmap (2020)",
+      "model_effect": "retirement vintage constraint",
+      "note": "config lifetime_years=25 (IEA investment cycle) is the model value"
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "availability",
+      "value": 0.9,
+      "unit": "fraction",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "Project proposal for physical availability bound; pending external literature verification",
+      "model_effect": "ACT <= avail * CAP bound",
+      "note": "PROJECT_PROPOSAL — not a Vol.4 fact"
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "commercialization",
+      "value": 2030,
+      "unit": "year",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "technology card",
+      "model_effect": "route availability start (Gate F overrides)",
+      "note": ""
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "deployment",
+      "value": 3,
+      "unit": "years",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "technology card",
+      "model_effect": "NCAP lead-time bounds (Mode B deployment)",
+      "note": "India-specific deployment evidence remains DEFERRED"
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "learning",
+      "value": null,
+      "unit": "fraction",
+      "classification": "UNKNOWN",
+      "provenance": "UNKNOWN",
+      "source": "Deferred until external data audit",
+      "model_effect": "endogenous learning (Step 11, Mode B)",
+      "note": "M1 b_elec DEFERRED/NOT_READY (Phase 25B: cost series 15 obs + IEA deployment anchors 17 recorded; 7 technology-compatible pairs < 15; M1 NOT fitted; use_m1_electrolyser_learning=false)"
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "existing_capacity",
+      "value": 0.0,
+      "unit": "Mt",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "Assessment — no commercial H2-DRI plant operating in India as of 2024",
+      "model_effect": "SurvivingExisting[i,t] constant — context only; model input stays 0.0 (EXTERNAL_PENDING)",
+      "note": "PHASE 24A: route-level production (BOF 62.488 / EAF 31.612 / IF 58.080 Mt FY24-25) and IF capacity (81.92 Mt) CLOSED via JPC (MoS AR 2025-26 Annexure IV/V, Source: JPC). Model existing_capacity_per_route_mt stays 0.0 (loader flag hardcoded False — BASELINE_MILP_SPEC §5); mixed-producer route split (65.381 Mt TSL/JSW/JSPL) + EAF feedstock split remain SUB-GAPS."
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "vintage",
+      "value": "UNRESOLVED",
+      "unit": "-",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "india_steel_fleet_register.yaml",
+      "model_effect": "retirement timing (per-route vintages unresolved)",
+      "note": "partial plant-level coverage only; unknown vintages not inferred"
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "retirement",
+      "value": "UNRESOLVED",
+      "unit": "-",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "lifetime-based (no per-route vintages)",
+      "model_effect": "CumRET <= CumNCAP(t-lifetime)",
+      "note": ""
+    },
+    {
+      "route": "H2-DRI-EAF",
+      "category": "policy_availability",
+      "value": 2030,
+      "unit": "year",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "mode_b_policy.yaml (Gate F)",
+      "model_effect": "route availability start year (Gate F)",
+      "note": "NZS Gate-F window shown; CPS window differs where recorded (e.g. H2-DRI-EAF 2035 in CPS vs 2030 in NZS). None = no Gate-F window recorded (available from commercialization year)"
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "CAPEX",
+      "value": 46.0,
+      "unit": "USD/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "configs/optimization/baseline.yaml economics",
+      "model_effect": "annualised CAPEX cost term in objective",
+      "note": ""
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "FOM",
+      "value": 43.0,
+      "unit": "USD/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "configs/optimization/baseline.yaml economics",
+      "model_effect": "fixed O&M cost term in objective",
+      "note": ""
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "VOM",
+      "value": 0.0,
+      "unit": "USD/t",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "VOM_ALL_ROUTES (registry: not separated from combined OPEX)",
+      "model_effect": "absent cost term (documented, not silent)",
+      "note": "VOM 0.0 is a documented EXTERNAL_PENDING absence, never a frozen fact"
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "SEC",
+      "value": 1.4,
+      "unit": "GJ/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "system summary only (not an intensity)",
+      "note": ""
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "electricity",
+      "value": 0.4,
+      "unit": null,
+      "classification": "FROZEN_DERIVED",
+      "provenance": "FROZEN_DERIVED",
+      "source": "Derived from SEC 1.4 GJ/t in Vol. 4 p. 15",
+      "model_effect": "electricity cost term in objective",
+      "note": ""
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "coal",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "coal (coking/non-coking) cost term",
+      "note": ""
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "gas",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "natural gas cost term",
+      "note": ""
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "iron_ore",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "iron ore cost term",
+      "note": ""
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "scrap",
+      "value": 1.05,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "Xylia et al. 2018, Energy Efficiency 11(5):1055-1075, Table 2 p.1063 (EAF scrap input per tonne crude steel); corroborated by IEA Iron & Steel Technology Roadmap 2020 Ch.1 notes (metallic input 1.05-1.2 t/t, extract line 1086)",
+      "model_effect": "scrap cost term in objective",
+      "note": "PHASE 20: Scrap-EAF scrap intensity PROMOTED to 1.05 t/t FROZEN_EXTERNAL (Xylia et al. 2018, Energy Efficiency 11(5), Table 2 p.1063; corroborated by IEA Roadmap 2020 metallic-input 1.05-1.2 t/t). Uncertainty bounds 1.00-1.15 retained. worldsteel 0.88/0.71 are the BLENDED recycled-EAF route (boundary mismatch, NOT used)"
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "H2",
+      "value": 0.0,
+      "unit": null,
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "hydrogen cost term (55 kg/t, V4 p.65)",
+      "note": ""
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "emissions",
+      "value": {
+        "process": 0.0,
+        "combustion": 0.05
+      },
+      "unit": "tCO2/t",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "NITI Aayog Sectoral Insights: Industry Vol. 4",
+      "model_effect": "process+combustion emissions in CO2 block",
+      "note": "no carbon price applied anywhere"
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "lifetime",
+      "value": 30,
+      "unit": "years",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "IEA Iron & Steel Technology Roadmap (2020)",
+      "model_effect": "retirement vintage constraint",
+      "note": "config lifetime_years=25 (IEA investment cycle) is the model value"
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "availability",
+      "value": 0.9,
+      "unit": "fraction",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "Project proposal for physical availability bound; pending external literature verification",
+      "model_effect": "ACT <= avail * CAP bound",
+      "note": "PROJECT_PROPOSAL — not a Vol.4 fact"
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "commercialization",
+      "value": 2024,
+      "unit": "year",
+      "classification": "FROZEN_EXTERNAL",
+      "provenance": "FROZEN_EXTERNAL",
+      "source": "technology card",
+      "model_effect": "route availability start (Gate F overrides)",
+      "note": ""
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "deployment",
+      "value": 2,
+      "unit": "years",
+      "classification": "PROJECT_PROPOSAL",
+      "provenance": "PROJECT_PROPOSAL",
+      "source": "technology card",
+      "model_effect": "NCAP lead-time bounds (Mode B deployment)",
+      "note": "India-specific deployment evidence remains DEFERRED"
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "learning",
+      "value": null,
+      "unit": "fraction",
+      "classification": "UNKNOWN",
+      "provenance": "UNKNOWN",
+      "source": "Deferred until external data audit",
+      "model_effect": "endogenous learning (Step 11, Mode B)",
+      "note": "M1 b_elec DEFERRED/NOT_READY (Phase 25B: cost series 15 obs + IEA deployment anchors 17 recorded; 7 technology-compatible pairs < 15; M1 NOT fitted; use_m1_electrolyser_learning=false)"
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "existing_capacity",
+      "value": null,
+      "unit": "Mt",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "EXTERNAL_PENDING (subset of EAF aggregate 36.61 Mt)",
+      "model_effect": "SurvivingExisting[i,t] constant — context only; model input stays 0.0 (EXTERNAL_PENDING)",
+      "note": "PHASE 24A: route-level production (BOF 62.488 / EAF 31.612 / IF 58.080 Mt FY24-25) and IF capacity (81.92 Mt) CLOSED via JPC (MoS AR 2025-26 Annexure IV/V, Source: JPC). Model existing_capacity_per_route_mt stays 0.0 (loader flag hardcoded False — BASELINE_MILP_SPEC §5); mixed-producer route split (65.381 Mt TSL/JSW/JSPL) + EAF feedstock split remain SUB-GAPS."
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "vintage",
+      "value": "UNRESOLVED",
+      "unit": "-",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "india_steel_fleet_register.yaml",
+      "model_effect": "retirement timing (per-route vintages unresolved)",
+      "note": "partial plant-level coverage only; unknown vintages not inferred"
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "retirement",
+      "value": "UNRESOLVED",
+      "unit": "-",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "lifetime-based (no per-route vintages)",
+      "model_effect": "CumRET <= CumNCAP(t-lifetime)",
+      "note": ""
+    },
+    {
+      "route": "Scrap-EAF",
+      "category": "policy_availability",
+      "value": null,
+      "unit": "year",
+      "classification": "EXTERNAL_PENDING",
+      "provenance": "EXTERNAL_PENDING",
+      "source": "mode_b_policy.yaml (Gate F)",
+      "model_effect": "route availability start year (Gate F)",
+      "note": "NZS Gate-F window shown; CPS window differs where recorded (e.g. H2-DRI-EAF 2035 in CPS vs 2030 in NZS). None = no Gate-F window recorded (available from commercialization year)"
+    }
+  ],
+  "note": "Phase 24A JPC fleet closure retained; Phase 25B evidence closure retained; Phase 25C evidence closure appended (2026-08-16): IEA GHR 2021 pre-2020 electrolysis deployment verified (chart data CSV), 15 Nature-SD point pairs formed (M1 still DEFERRED); NITI Aayog Vol.9 Annexure-2 p.75 page-verified (H2-DRI-EAF 69,750 row CONFIRMED - SC-12 corrected); Nature Comms 2025 H2-DRI-EAF decomposition (EUR 716/tCS incl. electrolyser) + DIW 2024 medians (EUR 592/886/t) verified; GSI/MoS 2025 IF charge mix 59/41 verified. NO parameter promoted to FROZEN in Phase 25C; official baseline unchanged at 506,663.08615429624 M USD.",
+  "phase25b_evidence": [
+    {
+      "parameter": "m1_cost_dataset_ready",
+      "value": "TRUE",
+      "unit": "-",
+      "status": "M1_ANCHOR_ONLY",
+      "source": "Nature Scientific Data 2025 (Vatankhah Ghadim et al., DOI 10.1038/s41597-025-05951-4)",
+      "page_table": "Zenodo 16417026 V2.0",
+      "note": "15 annual mean observations (ALK 2015-2022, PEM 2015-2023, USD/kW, system-level)"
+    },
+    {
+      "parameter": "m1_deployment_dataset_ready",
+      "value": "PARTIAL",
+      "unit": "GW",
+      "status": "M1_ANCHOR_ONLY",
+      "source": "IEA Global Hydrogen Review 2024 + electrolysers tracking (PHASE 25B)",
+      "page_table": "GHR 2024 Hydrogen production chapter",
+      "note": "Cumulative year-end total 0.33/0.57/0.70/1.39 GW (2020-2023) + ~2.0 GW (2024); technology split 2020-2023 (ALK/PEM/Other) sums match totals"
+    },
+    {
+      "parameter": "m1_paired_dataset_ready",
+      "value": "FALSE",
+      "unit": "pairs",
+      "status": "M1_ANCHOR_ONLY",
+      "source": "Nature SD 2025 x IEA split (PHASE 25B)",
+      "page_table": "see M1_DEPLOYMENT_EVIDENCE_REPORT.md",
+      "note": "7 technology-compatible pairs (ALK 2020-22, PEM 2020-23) < 15; 8 pre-2020 cost observations unpaired"
+    },
+    {
+      "parameter": "m1_status",
+      "value": "DEFERRED / NOT_READY",
+      "unit": "-",
+      "status": "EXTERNAL_PENDING",
+      "source": "Phase 25B decision rule",
+      "page_table": "M1_DEPLOYMENT_EVIDENCE_REPORT.md",
+      "note": "M1 NOT fitted; use_m1_electrolyser_learning=false; no synthetic data"
+    },
+    {
+      "parameter": "capex_overnight_coal_dri_eaf_niti2026",
+      "value": "69750",
+      "unit": "INR million/Mt (2025 prices)",
+      "status": "CANDIDATE",
+      "source": "NITI Aayog Scenarios Towards Viksit Bharat and Net Zero: Financing Needs Vol.9 (Feb 2026)",
+      "page_table": "Financing Needs tables",
+      "note": "Coal-based DRI-EAF capital cost; 'Literature & Industry consultations'; NOT FROZEN (boundary unverified); ~840 USD/t at 83 INR/USD"
+    },
+    {
+      "parameter": "capex_overnight_bf_bof_niti2026",
+      "value": "73385",
+      "unit": "INR million/Mt (2025 prices)",
+      "status": "CANDIDATE",
+      "source": "NITI Aayog Vol.9 (Feb 2026)",
+      "page_table": "Financing Needs tables",
+      "note": "BF-BOF capital cost; NOT FROZEN"
+    },
+    {
+      "parameter": "capex_h2_dri_eaf_niti2026",
+      "value": "NOT VERIFIED",
+      "unit": "INR million/Mt",
+      "status": "EXTERNAL_PENDING",
+      "source": "NITI Aayog Vol.9 (Feb 2026) vs phase brief claim",
+      "page_table": "Financing Needs tables",
+      "note": "Brief claimed H2-DRI-EAF 69,750; researcher found only BF-BOF/Coal-DRI-EAF/NG-DRI-EAF rows -> SC-12; no H2-DRI-EAF row located"
+    },
+    {
+      "parameter": "ceew_2023_total_capex",
+      "value": "283",
+      "unit": "USD billion",
+      "status": "CONTEXT_ONLY",
+      "source": "CEEW Evaluating Net-zero for the Indian Steel Industry (2023)",
+      "page_table": "ES summary",
+      "note": "Aggregate near-net-zero investment; NOT route-level; not convertible without capacity allocation"
+    },
+    {
+      "parameter": "ceew_2023_ee_measures",
+      "value": "9.5",
+      "unit": "USD billion",
+      "status": "CONTEXT_ONLY",
+      "source": "CEEW 2023",
+      "page_table": "p. ES-4",
+      "note": "Energy-efficiency measures only (BF-BOF >87%); NOT full-plant CAPEX"
+    },
+    {
+      "parameter": "ceew_362m_claim",
+      "value": "NOT FOUND",
+      "unit": "USD million",
+      "status": "INVALIDATED",
+      "source": "Phase brief claim vs CEEW reports",
+      "page_table": "all accessible CEEW steel reports",
+      "note": "Does NOT appear in any CEEW steel report (SC-13); NOT entered as plant CAPEX"
+    },
+    {
+      "parameter": "coal_dri_charge_if",
+      "value": "0.40-0.875",
+      "unit": "t DRI / t steel",
+      "status": "SCENARIO_ALTERNATIVES",
+      "source": "IBM IMYB 2022 / CEEW 2024 / BigMint / technical lit",
+      "page_table": "COAL_DRI_CHARGE_RECONCILIATION.md",
+      "note": "Four populations (national avg 40% DRI; cluster 87.5%; trade 59%; technical 70-80%); no single point promotable"
+    },
+    {
+      "parameter": "coal_dri_charge_eaf",
+      "value": "DEFERRED",
+      "unit": "-",
+      "status": "DEFERRED",
+      "source": "no defensible source",
+      "page_table": "COAL_DRI_CHARGE_RECONCILIATION.md",
+      "note": "IF charge data NOT borrowed for EAF"
+    }
+  ],
+  "phase25c_evidence": [
+    {
+      "parameter": "m1_deployment_dataset_ready",
+      "value": "TRUE",
+      "unit": "-",
+      "status": "M1_ANCHOR_ONLY",
+      "source": "IEA GHR 2021 chart (2015-2020) + GHR 2024/tracking (2020-2024)",
+      "page_table": "IEA chart page data-chart-csv; GHR 2021 p.116",
+      "note": "42 deployment anchors (2015-2024 totals + tech splits), official IEA, dedicated water electrolysis"
+    },
+    {
+      "parameter": "m1_pre2020_deployment_verified",
+      "value": "ALK 133.77->175.76; PEM 18.89->89.26 MW (2015->2020)",
+      "unit": "MW cumulative",
+      "status": "M1_ANCHOR_ONLY",
+      "source": "IEA GHR 2021 chart data CSV (Hydrogen Projects Database)",
+      "page_table": "IEA chart page; GHR 2021 p.116 (61% ALK / 31% PEM / SOEC 0.8 MW text cross-check)",
+      "note": "Closes the Phase 25B pre-2020 gap; no pixel-reading, no interpolation"
+    },
+    {
+      "parameter": "m1_paired_nature_sd_points",
+      "value": "15",
+      "unit": "pairs",
+      "status": "M1_ANCHOR_ONLY",
+      "source": "Nature SD 2025 cost x IEA capacity (GHR 2021 chart 2015-19 + tracking 2020-23)",
+      "page_table": "see M1_PAIRED_DATASET_READINESS.md",
+      "note": "ALK 2015-22 (7) + PEM 2015-23 (8); numeric >=15 threshold met"
+    },
+    {
+      "parameter": "m1_paired_dataset_ready",
+      "value": "CONDITIONAL / NOT CLAIMED",
+      "unit": "-",
+      "status": "DEFERRED",
+      "source": "Phase 25C decision rule",
+      "page_table": "M1_PAIRED_DATASET_READINESS.md",
+      "note": "Cost boundary (stack vs system) not per-row verified; IEA capacity-vintage break at 2020 (SC-14)"
+    },
+    {
+      "parameter": "m1_ready",
+      "value": "FALSE",
+      "unit": "-",
+      "status": "DEFERRED",
+      "source": "internal assessment",
+      "page_table": "M1_PAIRED_DATASET_READINESS.md",
+      "note": "M1 NOT fitted; use_m1_electrolyser_learning untouched"
+    },
+    {
+      "parameter": "niti_h2_dri_eaf_capex",
+      "value": "69,750",
+      "unit": "INR million/Mt (2025 prices)",
+      "status": "CANDIDATE_EXTERNAL",
+      "source": "NITI Aayog 2026 Financing Needs Vol.9 Annexure-2",
+      "page_table": "p.75",
+      "note": "VERIFIED in full official PDF - corrects Phase 25B SC-12; boundary undefined in source"
+    },
+    {
+      "parameter": "niti_coal_dri_if_capex",
+      "value": "10,000",
+      "unit": "INR million/Mt (2025 prices)",
+      "status": "CANDIDATE_EXTERNAL",
+      "source": "NITI Aayog 2026 Financing Needs Vol.9 Annexure-2",
+      "page_table": "p.75",
+      "note": "Newly captured row"
+    },
+    {
+      "parameter": "niti_scrap_eaf_capex",
+      "value": "6,000",
+      "unit": "INR million/Mt (2025 prices)",
+      "status": "CANDIDATE_EXTERNAL",
+      "source": "NITI Aayog 2026 Financing Needs Vol.9 Annexure-2",
+      "page_table": "p.75",
+      "note": "Newly captured row"
+    },
+    {
+      "parameter": "nature_2025_h2dri_capex",
+      "value": "716",
+      "unit": "EUR/tCS (100% DRI), EUR 2022",
+      "status": "CANDIDATE_EXTERNAL",
+      "source": "Johnson et al. 2025, Nature Communications 16:9087",
+      "page_table": "Methods - Economics (Supp. Table 9)",
+      "note": "INCLUDES EAF + electrolyser (EUR 0.585/W) + shaft (EUR 308/tCS); do not add electrolyser on top; 20-yr lifetime"
+    },
+    {
+      "parameter": "nature_2025_electrolyser",
+      "value": "0.585",
+      "unit": "EUR/W",
+      "status": "CANDIDATE_EXTERNAL",
+      "source": "Johnson et al. 2025, Nature Communications 16:9087",
+      "page_table": "Methods - Economics",
+      "note": "Cross-check vs frozen 452 USD/kWe; annualised EUR 1.17/W (10-yr lifetime)"
+    },
+    {
+      "parameter": "diw_2024_drp_eaf_capex",
+      "value": "592 (excl. electrolyser, n=11); 886 (incl., n=4)",
+      "unit": "EUR/t",
+      "status": "CANDIDATE_EXTERNAL",
+      "source": "Huettel & Lehner 2024, DIW Berlin DP 2082",
+      "page_table": "table via EconStor/SSRN excerpts (full text bot-gated)",
+      "note": "SC-15: brief attributed to \"2026 JRC\"; actual source is DIW 2024"
+    },
+    {
+      "parameter": "gsi_2025_if_charge",
+      "value": "59% DRI / 41% scrap",
+      "unit": "% of metallic charge",
+      "status": "SCENARIO_ALTERNATIVES",
+      "source": "Ministry of Steel, Greening the Steel Sector in India (2025)",
+      "page_table": "p.30 (Fig 1.9 + Table 1.2 context)",
+      "note": "Official national reference candidate (2023-24); FROZEN withheld - IBM ~40% DRI conflicts (SC-16)"
+    },
+    {
+      "parameter": "gsi_2025_gas_dri_eaf_charge",
+      "value": "85% DRI / 15% scrap",
+      "unit": "%",
+      "status": "CONTEXT_ONLY",
+      "source": "Ministry of Steel GSI Report 2025",
+      "page_table": "p.181 (Fig 8.7 context)",
+      "note": "NG route only (iron-to-steel ratio 1.11); NOT transferred to coal-DRI-EAF"
+    },
+    {
+      "parameter": "gsi_2025_cdri_sec",
+      "value": "7.0",
+      "unit": "Gcal/tcs",
+      "status": "CONTEXT_ONLY",
+      "source": "Ministry of Steel GSI Report 2025",
+      "page_table": "Fig ES5, p.7",
+      "note": "Coal DRI-EAF/IF specific energy consumption vs theoretical 5.3"
+    },
+    {
+      "parameter": "nsp_2017_charge",
+      "value": "DR-EAF 63/35/2; DR-IF 80/20",
+      "unit": "% of charge",
+      "status": "SCENARIO_ALTERNATIVES",
+      "source": "National Steel Policy 2017 (full-document reproduction)",
+      "page_table": "policy annexure (page verification pending)",
+      "note": "NATIONAL_POLICY_SCENARIO - 2030-31 projection, NOT observed plant measurement"
+    },
+    {
+      "parameter": "coal_dri_eaf_economics",
+      "value": "PARTIALLY_CLOSED (CAPEX candidate; FOM/VOM EXTERNAL_PENDING)",
+      "unit": "-",
+      "status": "CANDIDATE_EXTERNAL",
+      "source": "NITI Aayog 2026 Vol.9 p.75 + GSI 2025 SEC",
+      "page_table": "Annexure-2 p.75; Fig ES5 p.7",
+      "note": "Full-plant economics DEFERRED; USD 362m EE lead INVALIDATED (SC-13 strengthened)"
+    },
+    {
+      "parameter": "h2_dri_eaf_economics",
+      "value": "PARTIALLY_CLOSED (CAPEX decomposition verified externally; India candidate)",
+      "unit": "-",
+      "status": "CANDIDATE_EXTERNAL",
+      "source": "Nature Comms 2025 + DIW 2024 + NITI Aayog 2026",
+      "page_table": "see H2_DRI_ECONOMICS_FINAL_REPORT.md",
+      "note": "FOM/VOM/full package EXTERNAL_PENDING; M1 interface unchanged (electrolyser component only)"
+    },
+    {
+      "parameter": "ceew_362m",
+      "value": "NOT FOUND",
+      "unit": "USD million",
+      "status": "INVALIDATED",
+      "source": "dedicated search + CEEW 2023 text + GSI Report full text",
+      "page_table": "n/a",
+      "note": "Reconfirmed absent in Phase 25C (zero search results; not in GSI)"
+    }
+  ]
+}

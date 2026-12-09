@@ -1,0 +1,29 @@
+Sector,Policy_instrument,Type,Routes_affected,Value_CPS_2030,Value_NZS_2030,Value_CPS_2050,Value_NZS_2050,Unit,Phase_out_year_CPS,Phase_out_year_NZS,Provenance,Source,Notes
+Steel,Carbon Pricing,Carbon price,All routes,15,30,60,110,USD/tCO2,Never,Never,PROJECT_PROPOSAL,MoEFCC India PAT + carbon market draft 2023,
+Steel,PLI for Green Steel,Production incentive,H2-DRI-EAF,50,80,20,40,USD/t steel,2060,2055,PROJECT_PROPOSAL,National Steel Policy 2023 (proposed),PLI phased out as technology matures
+Steel,Green Premium / CBAM,Export market premium,H2-DRI-EAF + Scrap-EAF,40,70,80,120,USD/t steel,Never,Never,EXTERNAL,EU CBAM Reg 2023/956; IEA estimate,CBAM creates implicit carbon border
+Steel,NCAP cutoff BF-BOF,Regulatory ban new investment,BF-BOF,2024 cutoff,2024 cutoff,N/A,N/A,Year,2024,2024,PROJECT_PROPOSAL,NITI Aayog decarbonisation consultation,No new BF-BOF from 2024 (config enforced)
+Steel,NCAP cutoff Coal-DRI-IF,Regulatory ban new investment,Coal-DRI-IF,2026 cutoff,2024 cutoff,N/A,N/A,Year,2026,2024,PROJECT_PROPOSAL,Model assumption consistent with policy direction,
+Steel,H2 Production Incentive,Demand subsidy,H2-DRI-EAF (via H2 cost),5,10,2.5,1.5,USD/kg H2,2060,2055,PROJECT_PROPOSAL,India National Green Hydrogen Mission 2023,H2 incentive reduces H2-DRI feedstock cost
+Cement,Carbon Pricing,Carbon price,All routes,15,30,60,110,USD/tCO2,Never,Never,PROJECT_PROPOSAL,MoEFCC 2023 carbon market,
+Cement,PLI for LC3,Production incentive,Coal-LC3,20,35,10,15,USD/t cement,2060,2055,PROJECT_PROPOSAL,NITI Aayog Vol.4 (proposed),Incentivise low-clinker technology
+Cement,PLI for CCUS,Production incentive,CCUS-Blended,40,70,20,30,USD/t cement,2060,2050,PROJECT_PROPOSAL,NITI Aayog 2023; IEA Cement Roadmap,CCS high-cost route needs strong incentive
+Cement,Green Premium / CBAM,Export market premium,Coal-LC3 + CCUS-Blended,20,40,50,80,USD/t cement,Never,Never,EXTERNAL,EU CBAM 2023; estimated cement premium,CBAM direct for cement exports to EU
+Cement,BIS Standards (OPC fraction),Regulatory,Coal-OPC (limits market share),N/A,N/A,N/A,N/A,N/A,N/A,N/A,EXTERNAL,BIS IS 269; IS 1489 blended cement norms,BIS can mandate higher blended cement use
+Cement,Fly Ash Utilisation Mandate,Regulatory,Coal-Blended + AltFuel-Blended,N/A,N/A,N/A,N/A,N/A,N/A,N/A,EXTERNAL,MoEFCC Fly Ash Notification 2021,Mandate 100% FA utilisation by power plants
+Aluminium,Carbon Pricing,Carbon price,All routes,15,30,60,110,USD/tCO2,Never,Never,PROJECT_PROPOSAL,MoEFCC 2023,
+Aluminium,PLI for RE-Primary,Production incentive,RE-Primary,20,30,10,15,USD/t Al,2060,2055,PROJECT_PROPOSAL,NITI Aayog 2023 (proposed),Green Al incentive
+Aluminium,PLI for Inert-Anode,Production incentive,Inert-Anode,40,60,20,30,USD/t Al,2060,2050,PROJECT_PROPOSAL,IEA 2023 aluminium roadmap (proposed India equivalent),Breakthrough technology premium
+Aluminium,Green Premium / CBAM,Export premium,RE-Primary + Inert-Anode + Secondary-Al,25,40,75,115,USD/t Al,Never,Never,EXTERNAL,EU CBAM Reg 2023/956,Al exports face CBAM; low-carbon premium real
+Aluminium,Captive Coal Phase-out,Regulatory ban,CoalPP-Primary (NCAP cutoff),2030,2026,N/A,N/A,Year,2030,2026,PROJECT_PROPOSAL,NITI Aayog coal phase-out timeline,No new captive coal aluminium smelters
+Fertiliser,Carbon Pricing,Carbon price,All routes,15,30,65,120,USD/tCO2,Never,Never,PROJECT_PROPOSAL,MoEFCC PAT 2023,
+Fertiliser,PLI for Green Hydrogen Ammonia,Production incentive,Green-H2,100,150,60,90,USD/t NH3,2060,2055,PROJECT_PROPOSAL,India NGHM 2023; analogous to US IRA H2 PTC,Critical for cost competitiveness
+Fertiliser,Green Premium / CBAM,Export premium,NG-SMR-CCS + Green-H2 + Biomass-Reform,40,60,120,180,USD/t NH3,Never,Never,EXTERNAL,EU CBAM 2023; hypothetical green ammonia premium,India ammonia export market EU/Japan
+Fertiliser,Coal Phase-out,Regulatory ban new,Coal-Gasif (NCAP cutoff),2030,2028,N/A,N/A,Year,2030,2028,PROJECT_PROPOSAL,NITI Aayog 2023 decarbonisation,High-CO2 route; no new investment
+Fertiliser,Urea Pricing Policy,Subsidy,All NH3→Urea routes,N/A,N/A,N/A,N/A,N/A,N/A,N/A,EXTERNAL,GoI Urea Subsidy Policy; DBT farmer subsidy,Urea price fixed; producer receives subsidy. Not explicitly in model — impacts affordability
+Textile,Carbon Pricing,Carbon price,All routes,15,30,60,110,USD/tCO2,Never,Never,PROJECT_PROPOSAL,MoEFCC 2023,
+Textile,PLI for RE-Electrified,Production incentive,RE-Electrified,15,25,5,10,USD/t fibre,2060,2055,PROJECT_PROPOSAL,PM MITRA park RE integration (proposed),
+Textile,PLI for Green H2 Steam,Production incentive,Green-H2-Steam,30,50,15,25,USD/t fibre,2060,2050,PROJECT_PROPOSAL,NGHM 2023 industrial heat (proposed),
+Textile,Green Premium / CBAM,Export premium,RE-Electrified + Green-H2 + Circular + Biomass,10,20,40,70,USD/t fibre,Never,Never,EXTERNAL,EU Ecodesign Reg 2023 (textiles 2025+); CBAM indirect,EU sustainable textile requirements create premium
+Textile,Coal Phase-out,Regulatory ban,Coal-Conventional (NCAP cutoff),2030,2027,N/A,N/A,Year,2030,2027,PROJECT_PROPOSAL,NITI Aayog coal use in industry,Cluster conversion needed
+Textile,Technology Upgrade Fund (TUFS),CAPEX subsidy,All routes,N/A,N/A,N/A,N/A,Reduces capex ~15%,N/A,N/A,EXTERNAL,GoI TUFS scheme; ongoing,Not in current model CAPEX; can be added as capex multiplier override

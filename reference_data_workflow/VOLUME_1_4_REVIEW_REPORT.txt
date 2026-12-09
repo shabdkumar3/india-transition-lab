@@ -1,0 +1,566 @@
+================================================================================
+INDIA TRANSITION LAB — REFERENCE DATA WORKFLOW
+SYSTEMATIC SOURCE REVIEW & EXTRACTION: NITI VOLUME 1 AND VOLUME 4
+================================================================================
+Date          : 2026-09-27
+Executor      : phase1-agent
+Scope         : Full-section review and indicator extraction for the five
+                project sectors (Steel, Cement, Aluminium, Fertiliser,
+                Textiles) from NITI Vol.1 and Vol.4, extraction recorded in
+                the existing workbooks IN PLACE, comparison against existing
+                repo values, validation rerun.
+Constraints honoured : no rebuild of the workbooks; no file renamed; no
+                source material overwritten; existing D:\niti project files
+                only read; no value averaged or reconciled; no missing value
+                invented; validation rules untouched (one data-entry defect
+                fixed, see 7.2).
+
+--------------------------------------------------------------------------------
+1. EXACT SOURCE FILES AND VERSIONS REVIEWED
+--------------------------------------------------------------------------------
+1.1 NITI Aayog (2026). "Scenarios Towards Viksit Bharat and Net Zero -
+    Sectoral Insights: Industry" (Vol. 4 of the series)
+    File     : D:\niti\pdf soyrces\Scenarios-Towards-Viksit-Bharat-and-Net-Zero-
+               Sectoral-Insights-Industry (1).pdf
+    Size     : 2,801,199 bytes (2.8 MB)
+    Pages    : 192 (pypdf re-count this session; unchanged from audit baseline)
+    Version  : Copyright page (PDF p.2): "Copyright © NITI Aayog, 2026";
+               Suggested citation "NITI Aayog. (2026). ... Sectoral Insights:
+               Industry (Vol. 4)"; front-matter lists Vice Chairman Suman Bery,
+               Member Dr. V.K. Saraswat, Programme Director Dr. Anshu Bharadwaj.
+               Consistent with the version registered as REF-004.
+    Registered as : REF-004 (Internal file; repo path recorded in register).
+    NOTE: the two volumes carry internal date hints ("February 2026" in the
+    repo's sectors.ts citation string; "Copyright 2026" on the PDF). The PDF
+    itself does not print a month; the month is therefore NOT asserted as a
+    document fact anywhere in the workbooks.
+
+1.2 NITI Aayog (2026). "Scenarios Towards Viksit Bharat and Net Zero: An
+    Overview" (Vol. 1 of the series, launch edition)
+    File     : D:\niti\reference_data_workflow\sources\national\
+               NITI_2026_Scenarios_Viksit_Bharat_NetZero_Overview_Vol1.pdf
+    Size     : 7,474,158 bytes (7.5 MB)
+    Pages    : 256 (pypdf re-count this session)
+    Version  : Copyright page "© NITI Aayog, 2026" (PDF p.3); title page
+               "(VOL. 1) Scenarios Towards Viksit Bharat and Net Zero: An
+               Overview — A STUDY REPORT" (PDF p.1). Consistent with the
+               version registered as REF-001.
+    Registered as : REF-001 (Downloaded; local path in register).
+
+Both files opened and verified before use. No other Vol.1 copy exists in the
+repo (checked `pdf soyrces/` listing); Vol.4 is available only in the repo
+folder (workflow `sources/` holds no separate copy — correct, it is an
+Internal-file reference).
+
+Reading evidence (new files created this session, inside the workflow only):
+  D:\niti\reference_data_workflow\extracted_data\VOL4_fulltext_pypdf.txt
+      (401 KB; all 192 pages, page-marked)
+  D:\niti\reference_data_workflow\extracted_data\VOL1_fulltext_pypdf.txt
+      (609 KB; all 256 pages, page-marked)
+Page-marked dumps were the reading substrate; every page/section claim below
+can be re-verified against them.
+
+--------------------------------------------------------------------------------
+2. SECTIONS / TABLES / PAGES ACTUALLY REVIEWED
+--------------------------------------------------------------------------------
+Legend: "printed p." = page number printed on the page; "(PDF p.N)" = position
+in the PDF file. Vol.4 mapping: printed = PDF − 29 (front matter through the
+book). Vol.1 Exec Summary printed pages xxv–xxxv sit at PDF pp.27–37.
+
+VOL.4 — READ IN FULL (all paragraphs, not keyword scans):
+  • Contents (pp.xi-xiv / PDF 13-16); List of Figures; List of Tables (mapped)
+  • §3.1 Modelling Framework, printed pp.60-63 (PDF 88-91) — demand methods
+    (logistic S-curve for steel/cement/aluminium/textiles; regression for
+    fertiliser/chemicals/paper/other), SEC-based energy estimation, IPCC
+    Tier 2/3 + AR5 GWP, scenario definitions (CPS/NZS verbatim, printed
+    p.62), CCUS excluded from baseline technology mix
+  • §3.2.1 Steel, printed pp.63-69 (PDF 91-97) — incl. Table 3.1, Figures
+    3.2-3.6 (captions + text values)
+  • §3.2.2 Cement, printed pp.69-74 (PDF 97-102) — incl. Table 3.2, Figures
+    3.7-3.10
+  • §3.2.3 Aluminium, printed pp.74-79 (PDF 102-107) — incl. Table 3.3,
+    Figures 3.11-3.14
+  • §3.2.4 Textile, printed pp.79-82 (PDF 107-110) — incl. Table 3.4,
+    Figures 3.15-3.17
+  • §3.2.8 Fertiliser, printed pp.94-97 (PDF 122-125) — incl. Table 3.8,
+    Figures 3.28-3.30
+  • §3.3 Overall Industry Results, printed pp.102-110 (PDF 130-138) — incl.
+    Table 3.10, Figures 3.33-3.39, GH2 split, CCUS trajectory, investment
+    split, full "Limitations and Future Scope" list
+  • Annexures I-V, printed pp.124-129 (PDF 152-157) — Table I.1 (macro),
+    Table II.1 (IPPU EFs), Table III.1 (grid EFs), Table IV.1 (cement
+    composition), Annexure V (fertiliser methodology + Table V.1)
+  SKIMMED ONLY (not extracted): §2.2.6-2.2.10 (paper/ethylene/chlor-alkali/
+    refinery/MSME), §2.3 levers, §3.2.5-3.2.7/3.2.9, Ch.4 (challenges).
+  NOT READ: References section beyond spot use.
+
+VOL.4 — Ch.2 sector baselines READ IN FULL (context + base values):
+  • §2.2.1 Steel, printed pp.12-19 (PDF 41-48) — FY25 152.18 Mt actual, per-
+    capita 97.7/98 kg, BF-BOF 2.36 tCO2/tcs, sector 2.54 tCO2/tCS (2023-24),
+    BF-BOF SEC 27.3 GJ/t, energy 48/68.8 Mtoe 2020/2025, Figure 2.7 FY
+    2023-24 technology split (BF 79.7, BOF 61.61, coal DRI 41.8, IF 51.1,
+    EAF 31.6, gas DRI 9.8, scrap 33.36 Mt iron; 62.68/17.03/4.53/6.20/23.04/
+    4.40/9.79/37.19 Mt steel)
+  • §2.2.2 Cement, printed pp.20-23 (PDF 48-51) — FY25 output 453 Mt, per-
+    capita 257 kg, clinker ratio 0.67 (2024), emissions 179 MtCO2e (2019)
+    / 296 MtCO2e (2025 est.), thermal ~3.1 GJ/t, electricity 50-80 kWh/t,
+    energy 18/27 Mtoe 2020/2025, PPC+PSC 72% share
+  • §2.2.3 Aluminium, printed pp.24-27 (PDF 52-55 + 56) — 14,361 kWh/t,
+    emissions 135 MtCO2e (2025 est., 3.3% of India GHG), intensity 23.5
+    tCO2/t (vs global ~16), 57% energy / rest process+PFC
+  • §2.2.4 Fertiliser, printed pp.28-30 (PDF 56-58) — production 50 Mt total
+    (2023-24), consumption 60 Mt, urea 35.78/DAP 10.97/MOP 1.64/NP-NPK 11.68
+    Mt consumed; imports 17.69 Mt; 31% of India natural gas
+  • §2.2.5 Textile, printed pp.31-34 (PDF 59-62) — emissions ~45 MtCO2
+    (2025 est.), wet processing 38% of energy, finishing 43% (73% coal),
+    spinning 24%, fibre mix MMF 27% (2022-23), fuel mix 42% coal / 40%
+    grid / 12% biomass, energy 6.6→8 Mtoe 2020/2025
+
+VOL.1 — READ IN FULL:
+  • Contents pp.xi-xiv (PDF 13-15) — mapped
+  • Executive Summary pp.xxv-xxxv (PDF 27-37) — incl. Table E1 (select
+    development indicators: urbanisation 37/51/65%; Steel 127/568/821 Mt;
+    Cement 391/1,471/1,985 Mt for 2023/2047/2070), Table E2 (final/primary
+    energy, electrification), Table E3 (power sector), investment 14.7/22.7
+    USDtn, financing gap 6.53 USDtn
+  • §2.1 Modelling Approach and Tools, printed pp.24-28 (PDF 70-74) —
+    LTGM -> sectoral demand models -> TIMES + IESS; power via NITI TIMES +
+    CEA ORDENA; CGE macro feedback; soft-linked framework
+  • §3.3 Macroeconomic Blueprint, printed pp.38-40 (PDF 84-86) — population
+    peak 1.62bn mid-2060s → ~1.6bn 2070; urbanisation 37%→65%; GDP growth
+    7.0% avg to 2047, tapering to 2-3% by 2065-70; GVA shares
+  • §4.1 Final Energy Demand, printed pp.48-50 (PDF 94-96) — 688 → 1,617/
+    1,811 CPS; 1,381/1,465 NZS Mtoe; industry share 53→63-67%
+  • §4.4 Emissions + Pillars of Transition, printed pp.60-62 (PDF 106-108)
+    — grid EF Figure 4.13 (0.713/0.710 → 0.328/0.257 → 0.067/0.000),
+    pillar contributions, residual 22% (tech capture), industry GH2 "50 Mt
+    by 2070" (note: conflicts with §5.3, see 6.3)
+  • §5.3 Industry, printed pp.86-89 (PDF 132-135) — incl. Figure 5.9
+    (production multiples), Figure 5.10 (industry energy 302/370/986|908/
+    1240|1086 Mtoe), GH2 narrative, circularity paragraph, CCUS paragraph,
+    §5.3.2 challenges (start)
+  SKIMMED ONLY: §1 landscape, §3.4 demand drivers, §4.2-4.3, §6 financing,
+    §7 macro, §8 minerals (Exec Summary versions of these were read).
+  NOT READ: remaining §5.3.2 text, sector chapters 5.1/5.2/5.4-5.6 in full.
+
+Both volumes: Lists of Figures/Tables used to map figures; figure AXIS
+interiors (bar values) were NOT digitised — see Limitations (9.2).
+
+--------------------------------------------------------------------------------
+3. INDICATORS AND VALUES EXTRACTED (WITH SOURCE LOCATIONS)
+--------------------------------------------------------------------------------
+All values below are recorded in the workbooks (see 5 for row IDs). Units and
+terminology are the source's own. Every row carries Reference_ID, Scenario_ID,
+Source_Location (volume § + printed page + PDF page + table/figure), verbatim
+or clearly-marked paraphrase excerpt, extraction status, caveats, Mock=REAL.
+
+3.1 STEEL (Vol.4 §3.2.1 + Table 3.1 + §2.2.1)
+  • crude steel production: 144.29 Mt (2024) → 624 (2050) → 821 (2070)
+    [single S-curve, saturation ~450 kg/capita; printed p.63, Figure 3.3]
+  • final energy: 69 Mtoe (2025) → 251 CPS / 155 NZS (2070) [p.66; NZS
+    "about 38% lower than under CPS"]
+  • CO2 emission intensity: 2.54 tCO2/t crude steel (2025 base; §2.2.1 gives
+    2.54 for FY 2023-24 and BF-BOF-route 2.36); CPS −44% (2050) / −62%
+    (2070); NZS −74% / −95% (printed p.68). ABSOLUTE future intensities are
+    NOT printed in text (Figure 3.6 is a chart).
+  • GH2 final energy: 81 Mtoe in NZS 2070 ("over 50% of final energy")
+  • Scenario assumption table (Table 3.1, p.65): BF-BOF dominance window,
+    H2-DRI commercialisation 2035 (CPS) / 2030 (NZS), SEC −12%/−23% (CPS)
+    vs −24%/−35-38% (NZS) vs 2025, captive shares, captive coal %, scrap
+    flat 20% (CPS) vs 20→30→40% (NZS)
+
+3.2 CEMENT (Vol.4 §3.2.2 + Table 3.2 + Annexure IV + §2.2.2)
+  • cement production: 451 Mt (2025) → 1,590 (2050) → "gradually level off
+    around 1,985" (2070) [printed p.69, Figure 3.8; SINGLE trajectory for
+    both scenarios]
+  • final energy: 27 Mtoe (2025) → 86 CPS-2050 / 98 CPS-2070; 81 NZS-2050 /
+    89 NZS-2070 [p.71]
+  • CO2 emission intensity: 0.61 tCO2/t cement (2025 base); CPS −10% (2050)
+    / −21% (2070); NZS −26% / −39% [printed pp.72-73; Figure 3.10 chart
+    only for absolutes]; "Remaining emissions (majorly process emissions)
+    in NZS will be captured through carbon capture"
+  • clinker ratio: 0.67 (2024) → 0.60 CPS / 0.55 NZS by 2070 (Table 3.2;
+    matches Figure 3.36 0.67→0.62→0.55 NZS panel and Table E1)
+  • CCUS: CPS pilots only; NZS at scale from 2040s (Table 3.2)
+  • SEC: CPS −2% / NZS −8% vs 2025 (Table 3.2); captive/grid splits as
+    printed (recorded on AS-REAL-005)
+  • Annexure IV composition (clinker %): OPC 90, PPC 60, PSC 25, PCC 25,
+    LC3 50 (with 30% calcined clay, 15% low-grade limestone, 5% gypsum)
+  • §2.2.2 baseline: FY25 output 453 Mt (IBEF 2025); emissions 296 MtCO2e
+    (2025 est.)
+
+3.3 ALUMINIUM (Vol.4 §3.2.3 + Table 3.3 + §2.2.3 + Annexure II)
+  • aluminium production: "around 38 million tonnes by 2070" (per-capita
+    ~23-24 kg) [printed pp.74-75]; 2050 value exists only in Figure 3.12
+    (chart) — NOT in text
+  • final energy: 7.2 Mtoe (2025) → 44 CPS / 37 NZS (2070; −16% vs CPS)
+    [p.76]
+  • CO2 emission intensity: 23.5 tCO2/t (2025 base); CPS −36% / −58%;
+    NZS −58% / −90% [printed pp.77-78; absolutes in Figure 3.14 chart only]
+  • Scenario assumptions (Table 3.3): scrap flat 30% (CPS) / 30→40% (NZS),
+    inert anodes NZS only, SEC −7.5%/−15%, captive coal 99→40% CPS,
+    NZS captive 2050 = 80% non-fossil (80% RE + 20% nuclear), 2070 = 100%
+    non-fossil (70% RE + 30% nuclear SMRs) [p.77 text]
+  • Annexure II IPPU: prebaked 1.6 tCO2/t + 1.45 kg CF4/t + 0.44 kg C2F6/t
+
+3.4 TEXTILE (Vol.4 §3.2.4 + Table 3.4 + §2.2.5)
+  • textile (fibre) production: 8 Mt (2020) → 53 (2050) → 61 (2070)
+    [printed p.79, Figure 3.15; FIBRE basis; single trajectory]
+  • final energy: 7.8 Mtoe (2025) → ×5.4 CPS / ×4.5 NZS by 2070 [p.80;
+    absolute 2070 Mtoe chart-only]; §2.2.5 baseline 6.6 (2020) → 8 (2025)
+  • CO2 intensity: CPS −41% (2050) / −66% (2070); NZS −64% / "effectively
+    100%" (2070, approaching net-zero per tonne) [printed p.81]. THE 2025
+    BASE INTENSITY IS NOT STATED IN THE TEXT (Figure 3.17 chart only,
+    y-axis 0-6 tCO2/t) — flagged on every textile intensity row.
+  • Scenario assumptions (Table 3.4): MMF share 27% (2023) → 70% by 2070
+    (BOTH scenarios; global MMF ~72% in 2022); cotton yield ×3 from
+    450-500 kg/ha; SEC −20% CPS / −27% NZS; captive coal 0% by 2070 NZS;
+    NZS: coal fully eliminated from direct thermal use and captive
+    generation by 2070, biomass >50% of final energy
+
+3.5 FERTILISER (Vol.4 §3.2.8 + Table 3.8 + Annexure V)
+  • production 2023-24 (actual): urea 31.41 Mt, DAP 4.29 Mt, complex 9.54
+    Mt [printed p.94]; Figure 3.28 chart-only for projections
+  • final energy: 19 Mtoe (2025) → 25 CPS / 23.5 NZS (2070) [printed p.95;
+    boundary note: "treating green hydrogen and captive electricity
+    consumption as part of fuel rather than energy required to generate
+    them"]
+  • CO2 emission intensity: ~0.56 tCO2/t fertiliser (2025, NET of urea CO2
+    uptake; uptake = 0.73 tCO2/t urea "as considered in this study");
+    CPS −32% (2050) / −88% (2070); NZS → net sink by 2070 [printed p.96;
+    Figure 3.30 chart]
+  • Annexure V methodology: response ratio 1:5.4 (2023-24) → 1:10 (2070);
+    NPK use ratio 10.9:4.4:1 → 4:2:1 by 2047 then constant; nutrient
+    demand (Table V.1): total 30.6 Mt (2023-24) → 49.8 (2049-50) → 60.1
+    (2069-70) [N 20.5→34.3; P2O5 8.3→17.2; K2O 1.9→8.6]
+
+3.6 CROSS-SECTOR / NATIONAL
+  • industry final energy (Vol.4 §3.3 p.102 + Table 3.10): 302 Mtoe (2020),
+    369/370 (2025), CPS 980 (2050) / 1,150 (2070); NZS 890 / 980; fossil
+    share 83%→72% CPS, →52%/→26% NZS; electricity share 16→29% CPS / →37%
+    /→55% NZS; GH2 50 Mtoe NZS-2050 / 100 Mtoe NZS-2070 (about 6%/10%)
+  • industry green hydrogen demand (Vol.4 §3.3 p.104): CPS 8.4 Mt (2050) /
+    24 Mt (2070); NZS 22 Mt / 42 Mt; sector split (NZS-2070): steel 28.2,
+    fertiliser 4.5, refinery 2.3, export 7 Mt
+  • CCUS (Vol.4 §3.3 pp.105-106): NZS ~100 MtCO2/yr (2050) → ~1,000
+    (2070); CPS none. Table E1 prints "~1000" for 2070.
+  • investment (Vol.4 §3.3 p.106): industry NZS USD 6.1 trillion cumulative
+    (2.2 before / 3.9 after 2050); CPS 3.4 trillion; NZS split: GH2+RE
+    backbone 36%, CAPEX 30% (steel 12%, cement 5%, chemicals 7%, other
+    0.30tn), CCUS 21%, captive 13%
+  • grid emission factor (Vol.4 Annexure III = Vol.1 Figure 4.13, identical):
+    0.713 (2020) / 0.710 (2025); CPS 0.328 (2050) / 0.067 (2070); NZS 0.257
+    (2050) / 0.000 (2070) kgCO2/kWh
+  • macro (Vol.4 Annexure I): population 1,347/1,411/1,596/1,621 million
+    (2020/2025/2050/2075* — table header prints 2075, flagged); real GDP
+    growth 7% avg (2025-2050) / 3.6% avg (2050-2070)
+  • IPPU EFs (Vol.4 Annexure II): cement clinker 0.5292 tCO2/t; soda ash
+    0.323 tCO2/t; ethylene naphtha 1.73 / ethane 0.76 tCO2/t
+  • Vol.1 national: final energy 688 (2025) → 1,617/1,811 CPS; 1,381/1,465
+    NZS Mtoe; industry share 53→63-67%; electrification 21→40% CPS / →60%
+    NZS; economy-wide investment 14.7 CPS / 22.7 NZS USDtn; financing gap
+    6.53 USDtn; residual emissions 22% of CPS in NZS (tech capture)
+  • Vol.1 §5.3.1 base-year production (2023): Steel 120 MT, Cement 360 MT,
+    Aluminium 5.4 MT, Textiles 7.46 MT, Fertilisers 38 MT (verbatim list;
+    NOTE: Vol.1 Exec Table E1 prints Steel 127 / Cement 391 for 2023 —
+    internal inconsistency, see 6.3)
+  • Vol.1 §5.3: industry energy 369 → 1,147 Mtoe CPS-2070 (text) [Figure
+    5.10 chart labels print 1,240 CPS / 1,086 NZS]; GH2 CPS 5 (2050) / 19
+    (2070), NZS 17.4 / 35 Mt; CCUS NZS ~35 MtCO2/yr (2050) → ~1,000 (2070);
+    "both the scenarios use the same production projections" (p.87);
+    clinker ratio 0.67 (2024) → 0.60 CPS / 0.55 NZS; steel scrap/EAF 18%
+    (2025) → 40%; aluminium secondary 31% (2025) → 40%
+
+--------------------------------------------------------------------------------
+4. SOURCE-TYPE / ACQUISITION / REVIEW STATUS (kept separate, per instruction 7)
+--------------------------------------------------------------------------------
+External / internal split (unchanged by this session; nothing reclassified):
+  • REF-001 Vol.1 : EXTERNAL source (NITI Aayog publication), file already
+    in repo/workflow (Downloaded 2026-09-26), now PARTIALLY REVIEWED
+    (sections in 2; transport/buildings/power/financing chapters unread).
+    Register Relevance_Notes and Scenarios_Verified updated in place.
+  • REF-004 Vol.4 : EXTERNAL source held as an INTERNAL FILE (repo copy;
+    Download_Status "Internal file" is an acquisition status, not a source
+    type — Source_Category remains "Government"). Now PARTIALLY REVIEWED
+    (sections in 2; non-target sub-sectors and Ch.4 unread). Register
+    updated in place.
+  • REF-021 PROJECT_STATE.md, REF-022 sectors.ts, REF-023 Table E1 extract :
+    INTERNAL (project provenance refs) — used ONLY as comparison targets;
+    none counted as external references; no change to their status.
+  • REF-020 ITL data reference sheets: INTERNAL; not modified this session.
+  • No source was newly acquired; no acquisition status changed.
+  • Review tiers after this session: REF-001 and REF-004 move from "title/
+    exec-summary only" to substantive partial review (documented scope);
+    their Review_Status fields were already "Reviewed" (partial-review
+    convention of this register) and Content_Review_Status remains "Partial
+    review - sections listed in Notes" — accurate, no inflation.
+  • The four NITI scenario rows (SC-NITIV1-001/002, SC-NITIV4-001/002) now
+    carry definitions and assumption sets quoted from the read sections;
+    Extraction_Status = "Complete"; Review_Status = "In review" (human
+    sign-off pending).
+
+--------------------------------------------------------------------------------
+5. FILES / WORKBOOKS UPDATED (ALL IN PLACE; NO REBUILD, NO RENAMES)
+--------------------------------------------------------------------------------
+Edit mechanism: one-off documented script
+  D:\niti\reference_data_workflow\extracted_data\apply_v1v4_extraction.py
+which appends REAL rows to existing sheets, updates specific cells of
+existing rows, and preserves all styling and prior rows. Pre-edit state was
+the post-audit, 363-checks-passing state.
+
+5.1 data_extraction.xlsx
+    • quant_observations: +81 rows (QO-REAL-003 .. QO-REAL-083). Sheet now
+      87 data rows = 4 MOCK (untouched, styling intact) + 83 REAL.
+    • assumptions: +15 rows (AS-REAL-002 .. AS-REAL-016). Sheet now 19 rows.
+    • evidence: +7 rows (EV-REAL-004 .. EV-REAL-010) linking observations to
+      page-marked dumps; Verification_Status "Verified" = the sections were
+      read this session. Sheet now 12 rows.
+    • qual_observations, model_mapping: NOT modified (no new qualitative
+      interpretation claimed this session; no model mapping proposed beyond
+      the pre-existing blocked candidate MM-REAL-001).
+5.2 scenario_register.xlsx — SC-NITIV1-001/002 and SC-NITIV4-001/002:
+    Source_Definition now verbatim quotes (Vol.1 Exec p.xxvi; Vol.4 §3.1
+    p.62); Key_Assumptions summarise the read assumption tables with page
+    refs; Source_Location expanded; Extraction_Status "In progress" →
+    "Complete"; Review_Status "Needs review" → "In review"; Notes record
+    the read scope and the internal inconsistencies. All other rows
+    untouched.
+5.3 source_register.xlsx — REF-001 and REF-004 Relevance_Notes extended
+    with the exact sections/pages read and explicit "Still partial" scope
+    statements; Scenarios_Verified fields updated. No other row changed.
+5.4 assumption_comparison.xlsx — +12 rows (CMP-REAL-004 .. CMP-REAL-015):
+    value-by-value comparison of newly extracted values against sectors.ts
+    and PROJECT_STATE.md (see 6).
+5.5 gap_register.xlsx — GAP-REAL-001 updated in place (its What/Why/Notes
+    cells extended with the §3.2.2 full-read findings; status "Unclear"
+    retained); +2 new rows GAP-REAL-002 (sectors.ts constants not traceable
+    to cited Vol.4 sections) and GAP-REAL-003 (Vol.1↔Vol.4 and intra-Vol.1
+    inconsistencies). Sheet now 5 rows.
+5.6 research_matrix.xlsx — +11 rows (MX-REAL-002 .. MX-REAL-012) for the
+    headline verified values (steel 624/821, steel intensity base 2.54,
+    cement 1590-2050, aluminium 38, textile 61/8, urea 31.41, grid EF
+    0.257, CCUS 100, industry energy 1,150). Sheet now 17 rows.
+5.7 outputs/generated_matrices.xlsx — regenerated from the updated
+    workbooks via the existing build_matrices.py (its documented purpose;
+    not a rebuild of the six canonical workbooks).
+5.8 NEW supporting files (new only, nothing overwritten):
+    extracted_data/VOL4_fulltext_pypdf.txt, extracted_data/VOL1_fulltext_
+    pypdf.txt, extracted_data/apply_v1v4_extraction.py
+5.9 NOT modified: USAGE.txt, all three scripts (validator and builder
+    untouched), AUDIT_REPORT.txt, sources/ (no acquisition), all mock rows,
+    all existing REAL rows (QO-REAL-001/002, AS-REAL-001, EV-REAL-001..003,
+    CMP-REAL-001..003, MM-REAL-001, MX-REAL-001 verified intact after edit).
+
+--------------------------------------------------------------------------------
+6. COMPARISON FINDINGS AND UNRESOLVED DISCREPANCIES
+--------------------------------------------------------------------------------
+Comparison targets read read-only this session: PROJECT_STATE.md §8
+("Vol.4 Reference Values") and unified-frontend/lib/sectors.ts vol4 blocks
+(steel L327-336, cement L535-543, aluminium L737-745, textile L938-946,
+fertiliser L1150-1157). Results (all recorded as CMP-REAL-004..015):
+
+6.1 MATCHES (verified, no conflict)
+  • Steel production 144.29/624/821 Mt — sectors.ts AND PROJECT_STATE.md
+    agree with Vol.4 printed text. [CMP-REAL-004, MX-REAL-002/003]
+  • Aluminium 2070 = 38 Mt — matches sectors.ts. [CMP-REAL-008]
+  • Textile 2050/2070 = 53/61 Mt — matches sectors.ts. [CMP-REAL-010]
+  • Grid EF: NITI 2025 value 0.710 kgCO2/kWh consistent with ITL/CEA base
+    0.72; the earlier scenario-register note "0-0.23 by 2070" was imprecise
+    and is now superseded by 0.067 CPS / 0.000 NZS (register note corrected
+    in place on AS-REAL-010; CMP-REAL-014).
+
+6.2 CONFLICTS — REPO VALUES vs PRINTED VOL.4 TEXT (no value chosen)
+  • CEMENT production [CMP-REAL-006; GAP-REAL-001 updated]: Vol.4 text
+    (read in full) prints ONE trajectory — 451 (2025) → 1,590 (2050) →
+    ~1,985 (2070) — with identical production in CPS and NZS (§3.1 p.62
+    scenario section states both scenarios share production; Vol.1 §5.3
+    p.87 confirms: "both the scenarios use the same production
+    projections"). Table E1 prints 1592/1985 (2 Mt rounding variant of the
+    text); §3.3 prints a third minor variant, 1,958 Mt. By contrast:
+      - sectors.ts {2024: 395, 2050: 1550, 2070: 1900} matches NONE of the
+        printed values although it cites "Vol. 4, Ch. 3.2" — that citation
+        is now definitively inconsistent with the section text itself
+        (§3.2.2 contains no 1,550/1,900/395).
+      - PROJECT_STATE.md {2024: 390, CPS-2070 ~800, NZS-2070 ~700} matches
+        nothing either; additionally, since production is identical across
+        scenarios in the source, a CPS/NZS production split has no basis in
+        Vol.4's printed text.
+    REMAINING UNKNOWN (unchanged from the audit): the provenance of the
+    repo figures. ADDITIONAL EVIDENCE NEEDED TO RESOLVE: (a) chart
+    digitisation of Figure 3.8 (would confirm/quantify the printed
+    trajectory, but CANNOT produce ~800/~700 — both far below any point on
+    the printed curve); (b) git history of sectors.ts / PROJECT_STATE.md to
+    identify the extraction vintage; (c) a NITI data annex or errata if
+    published. Until then: all three repo figures preserved with sources,
+    GAP-REAL-001 remains "Unclear" with Confidence "High", MM-REAL-001
+    remains a blocked candidate anchor.
+  • CEMENT CO2 intensity [CMP-REAL-007]: derived from printed percentages
+    (base 0.61, 2025): CPS-2070 ≈ 0.48; NZS-2070 ≈ 0.37. sectors.ts prints
+    CPS 0.40 / NZS 0.08; PROJECT_STATE prints CPS 0.52 / NZS 0.12. Three
+    mutually inconsistent candidate sets; also unknown whether repo values
+    are pre- or post-CCUS boundary. No value chosen.
+  • STEEL CO2 intensity [CMP-REAL-005]: sectors.ts is CONSISTENT with the
+    printed percentages (2.54 base; CPS −44%/−62%, NZS −74%/−95% reproduce
+    its 1.42/0.97/0.66/0.127 to rounding) — but PROJECT_STATE.md prints
+    CPS 2.20/2.05 and NZS 1.40/0.25, which match neither Vol.4 nor
+    sectors.ts. PROJECT_STATE steel intensities flagged for human
+    verification; not reconciled.
+  • ALUMINIUM CO2 intensity [CMP-REAL-009]: sectors.ts base 15.828 and
+    values 6.5/4.2/2.8/0.4 are inconsistent with printed base 23.5 and the
+    printed percentage path; PROJECT_STATE (8.5/1.2) also differs. Three
+    inconsistent sets.
+  • ALUMINIUM 2050 production [CMP-REAL-008]: sectors.ts 29.0 vs chart-only
+    Figure 3.12 (no printed text value). Unverifiable from text.
+  • TEXTILE 2024 production [CMP-REAL-010]: sectors.ts prints 19 Mt for
+    2024 — no located Vol.4 text supports it (source: 8 Mt fibre in 2020;
+    Vol.1: 7.46 Mt in 2023; PROJECT_STATE: 7.5 Mt in 2024). Possible
+    fabric-vs-fibre unit mismatch; unresolved.
+  • TEXTILE CO2 intensity [CMP-REAL-011]: base not printed by Vol.4
+    (chart-only); sectors.ts base 3.3323 unverifiable from text. If the
+    base is ~3.3-3.5, sectors.ts values are broadly consistent with the
+    printed percentages, but PROJECT_STATE (2.1/0.3 CPS/NZS 2070) differs
+    from sectors.ts (1.4/0.12). Requires chart read or NITI data annex.
+  • FERTILISER production and units [CMP-REAL-012]: sectors.ts {2024: 30.5,
+    2050: 55, 2070: 70} — 30.5 approximates the NUTRIENT total (30.6 Mt,
+    Annexure V), but 55/70 match neither the nutrient pathway (49.8/60.1)
+    nor any printed product figure (Figure 3.28 chart-only). PROJECT_STATE
+    "14 Mt N (2024)" matches nothing extracted. Product-tonnes vs nutrient-
+    tonnes vs N-tonnes are different bases; no conversion applied.
+  • FERTILISER CO2 intensity [CMP-REAL-013]: sectors.ts base 2.3489 and
+    tCO2/tN framing vs Vol.4 ~0.56 tCO2/t fertiliser (NET of urea sink):
+    different base, different unit basis, different boundary (urea-sink
+    credit). Not reconcilable without definitions; both preserved.
+  • sectors.ts citation strings [GAP-REAL-002, NEW]: citations "Vol. 4,
+    Ch. 3.3/3.4/3.5" on the aluminium/textile/fertiliser blocks do not
+    correspond to existing section numbers (results live in §3.2.3/§3.2.4/
+    §3.2.8); steel's untitled citation matches text exactly. The vol4
+    blocks are therefore of mixed provenance; treat as unverified until
+    re-derived (git history or chart digitisation).
+
+6.3 INTERNAL INCONSISTENCIES WITHIN/BETWEEN THE NITI VOLUMES [GAP-REAL-003,
+    NEW; values side-by-side on QO-REAL-061..066, 075..078]
+  • Industry GH2 2070: CPS 19 Mt (Vol.1 §5.3) vs 24 Mt (Vol.4 §3.3); NZS
+    35 Mt (Vol.1) vs 42 Mt (Vol.4); plus Vol.1 §4.4.1 says "50 Mt demand
+    by 2070" for industry — three variants across two volumes.
+  • CCUS 2050 (NZS): ~35 MtCO2/yr (Vol.1 §5.3) vs ~100 MtCO2/yr (Vol.4
+    §3.3). (2070 ~1,000 MtCO2/yr agrees.)
+  • Industry final energy 2070 CPS: 1,147 Mtoe (Vol.1 text) vs 1,240
+    (Vol.1 Figure 5.10 chart label) vs 1,150 (Vol.4 Table 3.10).
+  • Steel scrap 2025 baseline: 18% (Vol.1 §5.3) / 20% (Vol.4 Table 3.1) /
+    21% (Vol.4 §2.2.1) / 22% (Vol.4 Figure 3.36, 2020 label).
+  • Vol.1 base-year production: §5.3.1 lists Steel 120 / Cement 360 Mt
+    (2023) vs Exec Table E1 127 / 391 (2023). Aluminium 5.4 (2023) vs
+    sectors.ts 4.5 (2024) vs PROJECT_STATE 4.1 (2024).
+  • Cement 2070 within Vol.4: 1,985 (§3.2.2 text, Table E1) vs 1,958 (§3.3).
+  • Annexure I header prints "2075" where 2070 is intended (population row).
+  Likely explanation (UNVERIFIED): different model-run vintages between the
+  February 2026 volumes. Neither document states which is authoritative.
+  Follow-up registered: human choice of document-of-record per indicator.
+
+6.4 NOT RECONCILED, BY DESIGN
+  No averaging, no silent selection, no unit conversion, no boundary
+  adjustment anywhere in this update. Every conflict is preserved with both
+  values and sources in assumption_comparison / gap_register.
+
+--------------------------------------------------------------------------------
+7. VALIDATION / TEST RESULTS
+--------------------------------------------------------------------------------
+7.1 Commands and outputs (run from D:\niti\reference_data_workflow):
+  $ python extracted_data/apply_v1v4_extraction.py
+    → saved all six workbooks; "Done. Appended: 81 new quant rows; new
+      assumption rows: 15; new evidence rows: EV-REAL-004..010; new
+      comparison rows: CMP-REAL-004..015; new gap rows: GAP-REAL-002/003;
+      new matrix rows: MX-REAL-002..012"
+  $ python scripts/validate_workbook.py
+    → FIRST RUN: "VALIDATION FAILED — 1 error(s) across 909 checks:
+      FAIL: GAP-REAL-003: Mock column must be MOCK or REAL" (exit 1)
+    → AFTER FIX (7.2): "VALIDATION PASSED — 909 checks, no errors." (exit 0)
+  $ python scripts/build_matrices.py
+    → "Wrote reference_data_workflow\outputs\generated_matrices.xlsx" (exit 0)
+    → re-validated afterwards (exit 0).
+  Check-count context: 363 checks pre-session → 909 after (the new rows add
+  FK/vocabulary/uniqueness checks). Validator rules were NOT modified.
+7.2 Issue directly caused by this extraction/update, and its fix:
+  The GAP-REAL-003 append was written one field short (16 of 17 columns),
+  shifting "REAL" into Follow_Up_Action and leaving Mock empty — a data-
+  entry defect in my own one-off script, caught by the existing validator.
+  Fixed by correcting the three affected cells in place (Research_Notes /
+  Follow_Up_Action / Mock) in gap_register.xlsx. No validation rule was
+  weakened; the validator script was not touched.
+7.3 Post-edit verification dump (openpyxl, this session) confirmed:
+  quant sheet 87 rows (4 MOCK + 83 REAL); assumptions 19; evidence 12 (10
+  REAL + 2 mock); comparison 20 (15 REAL + 5 mock); gaps 5 (3 REAL + 2
+  mock); matrix 17 rows; mock styling intact (fill 00FDE9D9 on mock rows);
+  prior REAL rows intact (e.g. QO-REAL-001 = 1592 unchanged); generated
+  indicator matrix shows REF-004 cement columns 1592 (2050, Table-E1 first
+  record) / 1985 (2070) / 451 (2025) with all other cells "Not extracted
+  yet"; scenario register shows the four NITI rows Complete/In review and
+  all other rows untouched.
+
+--------------------------------------------------------------------------------
+8. WHAT REMAINS PENDING AND WHY
+--------------------------------------------------------------------------------
+  P1. Human sign-off ("In review" → "Reviewed") on the four NITI scenario
+      rows and on the 83 new REAL observation rows.
+  P2. Cement discrepancy GAP-REAL-001: provenance of ~800/~700 (PROJECT_
+      STATE.md) and 1550/1900 (sectors.ts). Evidence needed listed in 6.2.
+      No in-text basis for these figures exists in Vol.4.
+  P3. GAP-REAL-002: re-derive or source-verify sectors.ts vol4 blocks
+      (cement, aluminium, textile-2024, fertiliser); check git history.
+  P4. GAP-REAL-003: choose document-of-record per indicator (Vol.1 vs
+      Vol.4; and within Vol.1); check NITI errata/updates page.
+  P5. Chart-only values NOT extracted (would need image digitisation):
+      steel/cement/aluminium/textile/fertiliser absolute intensity paths
+      (Figures 3.6, 3.10, 3.14, 3.17, 3.30), textile 2070 Mtoe (3.16),
+      aluminium 2050 Mt (3.12), fertiliser product projections (3.28).
+  P6. Textile 2025 intensity base: absent from text; needs Figure 3.17
+      read or NITI data annex.
+  P7. Vol.4 sections not yet read: §2.2.6-2.2.10, §2.3, §3.2.5-3.2.7,
+      §3.2.9, Ch.4 in full; Vol.1: §5.3.2 remainder, §5.1/5.2/5.4-5.6,
+      §6-§8 beyond Exec Summary.
+  P8. Other-registry sources (IEA/CEEW/etc.) remain "Needs review" — out of
+      scope for this task.
+
+--------------------------------------------------------------------------------
+9. LIMITATIONS, UNREADABLE SECTIONS, ASSUMPTIONS
+--------------------------------------------------------------------------------
+9.1 Chart interiors were not digitised: where the source prints a value only
+    inside a figure (noted per indicator above), no value was invented; the
+    affected rows carry explicit caveats.
+9.2 Text-layer extraction (pypdf) is reliable for body text and printed
+    table values in these PDFs, but figure labels/axis numbers interleave
+    with axis ticks in the text stream; chart-internal values were treated
+    as NOT READ. One artefact observed: some glyphs render as ligature
+    variants (e.g. "T owards" on copyright pages, "Cinker" in one audit-era
+    quote); these were normalised only inside workbook notes when quoting,
+    and never in a way that changes a value.
+9.3 Sub-sector boundary assumption: "Cement" in Vol.4 = cement production
+    (not clinker-only); "Textiles" = fibre production (source's own unit);
+    fertiliser results span urea/DAP/complex on a product basis while
+    Annexure V is nutrient-basis — the two bases were NOT merged.
+9.4 The report preserves the source's scenario vocabulary (CPS/NZS) and its
+    own year labels (2023-24, 2024-25, FY25, 2069-70) exactly as printed.
+9.5 The one-off script run is deterministic and re-runnable; it appends
+    with fixed IDs, so re-running would duplicate rows — it is therefore
+    marked ONE-OFF in its header and must not be re-run (documented).
+9.6 No tests exist in the repo for the workflow beyond validate_workbook.py;
+    no other test suite was touched or created.
+
+--------------------------------------------------------------------------------
+10. BOTTOM LINE
+--------------------------------------------------------------------------------
+Both NITI volumes were located, verified, and their five-sector relevant
+sections read in full (92 of 448 pages across the two documents, precisely
+the sections listed in 2). 81 quantitative observations, 15 assumption sets,
+7 evidence records, 12 comparisons, 2 new gaps and 11 matrix rows were
+recorded with full provenance — all in place, all schemas respected, all
+mock content untouched. Every comparison conflict (including the cement
+discrepancy) is preserved with both values and both sources; nothing was
+reconciled, averaged, or chosen. Validators pass: 909/909. The workflow is
+now the single place where the NITI series' printed values, the repo's
+existing constants, and the unresolved discrepancies between them can be
+audited side by side.
+
+================================================================================
+END OF REPORT
+================================================================================

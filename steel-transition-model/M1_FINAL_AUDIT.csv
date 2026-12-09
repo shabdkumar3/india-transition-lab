@@ -1,0 +1,7 @@
+metric,value,detail,source
+COST_DATASET_READY,TRUE,18 cost observations in M1 CSV; 15 Nature SD system-level USD 2024 rows verified EXACT (4dp) vs Zenodo 16417026 V2.0; 3 IEA/IRENA rows retained as anchors,Nature Scientific Data 2025 + Zenodo 16417026 V2.0 (downloaded)
+DEPLOYMENT_DATASET_READY,TRUE,"42 IEA deployment anchors, technology-specific cumulative capacity 2015-2024 (GHR 2021 chart + GHR 2024 tracking)","IEA GHR 2021 chart CSV (embedded, extracted verbatim) + IEA tracking page"
+PAIRED_DATASET_READY,TRUE,"15/15 Nature SD pairs pass the compatibility test (technology, year, cost boundary, capacity metric, cumulative capacity all match); >=15 threshold met",M1_FINAL_DATASET.csv (Phase 25E)
+COST_BOUNDARY,"SYSTEM-level, >=1 MWe, USD/kW, USD 2024",Nature methods (page-verified) + authors' CAPEX definition (Appl. Energy 2025) + Buehler & Moest 2024 DB cross-check (system-level magnitudes match),Nature SD 2025 methods; Appl. Energy 2025; Buehler & Moest 2024 IJHE SI-1
+M1_READY,FALSE — NOT_FITTED,"Dataset meets the >=15 compatible-pair criterion, but the estimator is NOT fitted: (a) IEA capacity-vintage break at 2020 (SC-14) affects 2/15 pairs (2020 ALK/PEM); (b) IEEE ISGT Asia 2023 companion per-row component detail gated; (c) standing rule — no fit without a fully resolved deployment series",SC-14; SC-19; M1 estimator remains inert (test-enforced)
+FITTED,NOT_FITTED,"No learning-curve fit performed. Interface rule: M1 may affect ONLY CAPEX_electrolyser, never shaft/EAF/BOP/full-plant CAPEX (test-enforced).",M1 interface spec + guardrail tests

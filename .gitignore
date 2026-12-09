@@ -38,3 +38,35 @@ unified-frontend/.env.local
 # Large intermediate outputs
 *.csv.bak
 deliverables/
+
+# Logs / runtime process files
+*.log
+*.pid
+steel-transition-model/nul
+scripts/watchdog.log
+scripts/prebake.log
+scripts/watchdog.pid
+
+# Local tool state (not project source)
+.claude/
+.freebuff/
+*.pytest_cache.zip
+
+# Large reference-literature source PDFs (not project source, not for git history)
+pdf soyrces/
+reference_data_workflow/sources/
+
+# Legacy per-sector frontends/models, confirmed unused and superseded by
+# unified-frontend/ and sector-backends/ (see PROJECT_STATE.md §6).
+# aluminium-frontend/, cement-frontend/, textile-frontend/ are also embedded
+# git repos of their own, not meant to be nested here.
+aluminium-frontend/
+cement-frontend/
+textile-frontend/
+fertiliser-frontend/
+aluminium-transition-model/
+cement-transition-model/
+fertiliser-transition-model/
+textile-transition-model/
+steel-transition-model/frontend/
+steel-transition-model/frontend-v2/

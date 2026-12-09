@@ -1,0 +1,567 @@
+{
+  "cement": [
+    {
+      "label": "CPS baseline",
+      "status": "ok",
+      "scenario": "CPS",
+      "objective": 446637.91,
+      "summary": {
+        "total_cost_bn": 446.638,
+        "total_co2_cumulative_mt": 22132.6,
+        "final_co2_intensity": 0.3235,
+        "final_year_demand": 1900.0,
+        "scm_binding": true
+      },
+      "snapshot": {
+        "2024": {
+          "demand_mt": 395.0,
+          "total_co2_mt": 268.4696,
+          "co2_intensity_tco2_per_t": 0.6797,
+          "co2_intensity": 0.6797,
+          "scm_consumed_mt": 99.506,
+          "unmet_demand_mt": 0.0,
+          "total_cost": 21791.2
+        },
+        "2030": {
+          "demand_mt": 550.0,
+          "total_co2_mt": 319.1355,
+          "co2_intensity_tco2_per_t": 0.5802,
+          "co2_intensity": 0.5802,
+          "scm_consumed_mt": 84.953,
+          "unmet_demand_mt": 0.0,
+          "total_cost": 30715.0
+        },
+        "2050": {
+          "demand_mt": 1550.0,
+          "total_co2_mt": 571.4601,
+          "co2_intensity_tco2_per_t": 0.3687,
+          "co2_intensity": 0.3687,
+          "scm_consumed_mt": 70.22,
+          "unmet_demand_mt": 0.0,
+          "total_cost": 47893.1
+        },
+        "2070": {
+          "demand_mt": 1900.0,
+          "total_co2_mt": 614.6847,
+          "co2_intensity_tco2_per_t": 0.3235,
+          "co2_intensity": 0.3235,
+          "scm_consumed_mt": 73.35,
+          "unmet_demand_mt": 0.0,
+          "total_cost": 39145.7
+        }
+      }
+    },
+    {
+      "label": "NZS baseline",
+      "status": "ok",
+      "scenario": "NZS",
+      "objective": 371018.11,
+      "summary": {
+        "total_cost_bn": 371.018,
+        "total_co2_cumulative_mt": 20416.5,
+        "final_co2_intensity": 0.2935,
+        "final_year_demand": 1900.0,
+        "scm_binding": true
+      },
+      "snapshot": {
+        "2024": {
+          "demand_mt": 395.0,
+          "total_co2_mt": 268.4383,
+          "co2_intensity_tco2_per_t": 0.6796,
+          "co2_intensity": 0.6796,
+          "scm_consumed_mt": 99.544,
+          "unmet_demand_mt": 0.0,
+          "total_cost": 23894.5
+        },
+        "2030": {
+          "demand_mt": 550.0,
+          "total_co2_mt": 290.6546,
+          "co2_intensity_tco2_per_t": 0.5285,
+          "co2_intensity": 0.5285,
+          "scm_consumed_mt": 111.649,
+          "unmet_demand_mt": 0.0,
+          "total_cost": 35018.4
+        },
+        "2050": {
+          "demand_mt": 1550.0,
+          "total_co2_mt": 534.9813,
+          "co2_intensity_tco2_per_t": 0.3451,
+          "co2_intensity": 0.3451,
+          "scm_consumed_mt": 70.0,
+          "unmet_demand_mt": 0.0,
+          "total_cost": 18726.3
+        },
+        "2070": {
+          "demand_mt": 1900.0,
+          "total_co2_mt": 557.7336,
+          "co2_intensity_tco2_per_t": 0.2935,
+          "co2_intensity": 0.2935,
+          "scm_consumed_mt": 16.0,
+          "unmet_demand_mt": 0.0,
+          "total_cost": -64833.1
+        }
+      }
+    },
+    {
+      "label": "INT-05: NITI 2026 roadmap demand (CPS tech mix)",
+      "status": "infeasible",
+      "message": "Demand constraint unmet by 46.89 Mt"
+    },
+    {
+      "label": "INT-04 (price-proxy variant): weak CCTS-level carbon price",
+      "status": "ok",
+      "scenario": "CPS",
+      "objective": 433366.53,
+      "summary": {
+        "total_cost_bn": 433.367,
+        "total_co2_cumulative_mt": 22380.6,
+        "final_co2_intensity": 0.3238,
+        "final_year_demand": 1900.0,
+        "scm_binding": true
+      },
+      "snapshot": {
+        "2024": {
+          "demand_mt": 395.0,
+          "total_co2_mt": 268.4696,
+          "co2_intensity_tco2_per_t": 0.6797,
+          "co2_intensity": 0.6797,
+          "scm_consumed_mt": 99.506,
+          "unmet_demand_mt": 0.0,
+          "total_cost": 21522.7
+        },
+        "2030": {
+          "demand_mt": 550.0,
+          "total_co2_mt": 319.1355,
+          "co2_intensity_tco2_per_t": 0.5802,
+          "co2_intensity": 0.5802,
+          "scm_consumed_mt": 84.953,
+          "unmet_demand_mt": 0.0,
+          "total_cost": 29096.9
+        },
+        "2050": {
+          "demand_mt": 1550.0,
+          "total_co2_mt": 583.1435,
+          "co2_intensity_tco2_per_t": 0.3762,
+          "co2_intensity": 0.3762,
+          "scm_consumed_mt": 70.22,
+          "unmet_demand_mt": 0.0,
+          "total_cost": 42702.2
+        },
+        "2070": {
+          "demand_mt": 1900.0,
+          "total_co2_mt": 615.3079,
+          "co2_intensity_tco2_per_t": 0.3238,
+          "co2_intensity": 0.3238,
+          "scm_consumed_mt": 75.199,
+          "unmet_demand_mt": 0.0,
+          "total_cost": 24700.6
+        }
+      }
+    }
+  ],
+  "aluminium": [
+    {
+      "label": "CPS baseline",
+      "status": "ok",
+      "scenario": "CPS",
+      "objective": 195469.3,
+      "summary": {
+        "total_cost_bn": 0.195,
+        "total_co2_cumulative_mt": 3227.4,
+        "final_co2_intensity": 1.5553,
+        "final_year_demand": 38.0,
+        "scrap_supply_binding": true
+      },
+      "snapshot": {
+        "2024": {
+          "demand_mt": 4.4,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 69.6434,
+          "co2_intensity_tco2_per_t": 15.828,
+          "co2_intensity": 15.828,
+          "total_cost": 5962.8
+        },
+        "2030": {
+          "demand_mt": 9.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 79.266,
+          "co2_intensity_tco2_per_t": 8.8073,
+          "co2_intensity": 8.8073,
+          "total_cost": 14727.3
+        },
+        "2050": {
+          "demand_mt": 29.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 60.1628,
+          "co2_intensity_tco2_per_t": 2.0746,
+          "co2_intensity": 2.0746,
+          "total_cost": 29258.9
+        },
+        "2070": {
+          "demand_mt": 38.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 59.1023,
+          "co2_intensity_tco2_per_t": 1.5553,
+          "co2_intensity": 1.5553,
+          "total_cost": 33579.2
+        }
+      }
+    },
+    {
+      "label": "NZS baseline",
+      "status": "ok",
+      "scenario": "NZS",
+      "objective": 177023.14,
+      "summary": {
+        "total_cost_bn": 0.177,
+        "total_co2_cumulative_mt": 2499.0,
+        "final_co2_intensity": 1.1514,
+        "final_year_demand": 38.0,
+        "scrap_supply_binding": true
+      },
+      "snapshot": {
+        "2024": {
+          "demand_mt": 4.4,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 69.6434,
+          "co2_intensity_tco2_per_t": 15.828,
+          "co2_intensity": 15.828,
+          "total_cost": 5976.6
+        },
+        "2030": {
+          "demand_mt": 9.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 72.0446,
+          "co2_intensity_tco2_per_t": 8.005,
+          "co2_intensity": 8.005,
+          "total_cost": 14321.1
+        },
+        "2050": {
+          "demand_mt": 29.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 45.5056,
+          "co2_intensity_tco2_per_t": 1.5692,
+          "co2_intensity": 1.5692,
+          "total_cost": 23941.7
+        },
+        "2070": {
+          "demand_mt": 38.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 43.7526,
+          "co2_intensity_tco2_per_t": 1.1514,
+          "co2_intensity": 1.1514,
+          "total_cost": 20764.2
+        }
+      }
+    },
+    {
+      "label": "INT-04: scrap cap scaled toward NITI 2026 secondary trajectory (flat multiplier)",
+      "status": "ok",
+      "scenario": "CPS",
+      "objective": 158129.08,
+      "summary": {
+        "total_cost_bn": 0.158,
+        "total_co2_cumulative_mt": 2297.7,
+        "final_co2_intensity": 1.0602,
+        "final_year_demand": 38.0,
+        "scrap_supply_binding": true
+      },
+      "snapshot": {
+        "2024": {
+          "demand_mt": 4.4,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 69.6434,
+          "co2_intensity_tco2_per_t": 15.828,
+          "co2_intensity": 15.828,
+          "total_cost": 6242.7
+        },
+        "2030": {
+          "demand_mt": 9.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 63.473,
+          "co2_intensity_tco2_per_t": 7.0526,
+          "co2_intensity": 7.0526,
+          "total_cost": 12852.4
+        },
+        "2050": {
+          "demand_mt": 29.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 38.7582,
+          "co2_intensity_tco2_per_t": 1.3365,
+          "co2_intensity": 1.3365,
+          "total_cost": 19787.7
+        },
+        "2070": {
+          "demand_mt": 38.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 40.2893,
+          "co2_intensity_tco2_per_t": 1.0602,
+          "co2_intensity": 1.0602,
+          "total_cost": 19854.0
+        }
+      }
+    }
+  ],
+  "fertiliser": [
+    {
+      "label": "CPS baseline",
+      "status": "ok",
+      "scenario": "CPS",
+      "objective": 115361.0,
+      "summary": {
+        "total_cost_bn": 0.115,
+        "total_co2_cumulative_mt": 871.3,
+        "final_co2_intensity": 0.1142,
+        "final_year_demand": 39.7,
+        "urea_fraction_used": 0.82,
+        "co2_seq_credit": "0.733 tCO2/t_urea (FROZEN_EXTERNAL)"
+      },
+      "snapshot": {
+        "2024": {
+          "demand_mt": 17.3,
+          "unmet_demand_mt": 0.0,
+          "co2_intensity": 2.3489,
+          "total_cost": 6927.9
+        },
+        "2030": {
+          "demand_mt": 20.51,
+          "unmet_demand_mt": 0.0,
+          "co2_intensity": 1.9287,
+          "total_cost": 9106.2
+        },
+        "2050": {
+          "demand_mt": 31.2,
+          "unmet_demand_mt": 0.0,
+          "co2_intensity": 0.2739,
+          "total_cost": 12830.8
+        },
+        "2070": {
+          "demand_mt": 39.7,
+          "unmet_demand_mt": 0.0,
+          "co2_intensity": 0.1142,
+          "total_cost": 12198.0
+        }
+      }
+    },
+    {
+      "label": "NZS baseline",
+      "status": "ok",
+      "scenario": "NZS",
+      "objective": 108727.22,
+      "summary": {
+        "total_cost_bn": 0.109,
+        "total_co2_cumulative_mt": 633.4,
+        "final_co2_intensity": 0.0746,
+        "final_year_demand": 39.7,
+        "urea_fraction_used": 0.82,
+        "co2_seq_credit": "0.733 tCO2/t_urea (FROZEN_EXTERNAL)"
+      },
+      "snapshot": {
+        "2024": {
+          "demand_mt": 17.3,
+          "unmet_demand_mt": 0.0,
+          "co2_intensity": 2.3489,
+          "total_cost": 6927.9
+        },
+        "2030": {
+          "demand_mt": 20.51,
+          "unmet_demand_mt": 0.0,
+          "co2_intensity": 1.7479,
+          "total_cost": 9563.9
+        },
+        "2050": {
+          "demand_mt": 31.2,
+          "unmet_demand_mt": 0.0,
+          "co2_intensity": 0.0576,
+          "total_cost": 7303.9
+        },
+        "2070": {
+          "demand_mt": 39.7,
+          "unmet_demand_mt": 0.0,
+          "co2_intensity": 0.0746,
+          "total_cost": 4897.7
+        }
+      }
+    },
+    {
+      "label": "INT-05: no-CCTS-coverage sensitivity (zero carbon price)",
+      "status": "ok",
+      "scenario": "CPS",
+      "objective": 108186.95,
+      "summary": {
+        "total_cost_bn": 0.108,
+        "total_co2_cumulative_mt": 1453.6,
+        "final_co2_intensity": 0.5044,
+        "final_year_demand": 39.7,
+        "urea_fraction_used": 0.82,
+        "co2_seq_credit": "0.733 tCO2/t_urea (FROZEN_EXTERNAL)"
+      },
+      "snapshot": {
+        "2024": {
+          "demand_mt": 17.3,
+          "unmet_demand_mt": 0.0,
+          "co2_intensity": 2.3489,
+          "total_cost": 6724.7
+        },
+        "2030": {
+          "demand_mt": 20.51,
+          "unmet_demand_mt": 0.0,
+          "co2_intensity": 1.9287,
+          "total_cost": 8512.9
+        },
+        "2050": {
+          "demand_mt": 31.2,
+          "unmet_demand_mt": 0.0,
+          "co2_intensity": 0.9879,
+          "total_cost": 12929.0
+        },
+        "2070": {
+          "demand_mt": 39.7,
+          "unmet_demand_mt": 0.0,
+          "co2_intensity": 0.5044,
+          "total_cost": 12101.4
+        }
+      }
+    }
+  ],
+  "textile": [
+    {
+      "label": "CPS baseline",
+      "status": "ok",
+      "scenario": "CPS",
+      "objective": 70569.55,
+      "summary": {
+        "total_cost_bn": 0.071,
+        "total_co2_cumulative_mt": 679.4,
+        "final_co2_intensity": 0.1224,
+        "final_year_demand": 61.0
+      },
+      "snapshot": {
+        "2024": {
+          "demand_mt": 8.4,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 27.9912,
+          "co2_intensity_tco2_per_t": 3.3323,
+          "co2_intensity": 3.3323,
+          "total_cost": 3092.9
+        },
+        "2030": {
+          "demand_mt": 14.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 22.0305,
+          "co2_intensity_tco2_per_t": 1.5736,
+          "co2_intensity": 1.5736,
+          "total_cost": 5212.1
+        },
+        "2050": {
+          "demand_mt": 53.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 15.1102,
+          "co2_intensity_tco2_per_t": 0.2851,
+          "co2_intensity": 0.2851,
+          "total_cost": 13562.0
+        },
+        "2070": {
+          "demand_mt": 61.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 7.4651,
+          "co2_intensity_tco2_per_t": 0.1224,
+          "co2_intensity": 0.1224,
+          "total_cost": 15267.3
+        }
+      }
+    },
+    {
+      "label": "NZS baseline",
+      "status": "ok",
+      "scenario": "NZS",
+      "objective": 57055.19,
+      "summary": {
+        "total_cost_bn": 0.057,
+        "total_co2_cumulative_mt": 404.0,
+        "final_co2_intensity": 0.0177,
+        "final_year_demand": 61.0
+      },
+      "snapshot": {
+        "2024": {
+          "demand_mt": 8.4,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 27.9912,
+          "co2_intensity_tco2_per_t": 3.3323,
+          "co2_intensity": 3.3323,
+          "total_cost": 3092.9
+        },
+        "2030": {
+          "demand_mt": 14.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 15.2998,
+          "co2_intensity_tco2_per_t": 1.0928,
+          "co2_intensity": 1.0928,
+          "total_cost": 4368.5
+        },
+        "2050": {
+          "demand_mt": 53.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 6.7756,
+          "co2_intensity_tco2_per_t": 0.1278,
+          "co2_intensity": 0.1278,
+          "total_cost": 8491.1
+        },
+        "2070": {
+          "demand_mt": 61.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 1.0768,
+          "co2_intensity_tco2_per_t": 0.0177,
+          "co2_intensity": 0.0177,
+          "total_cost": 5227.0
+        }
+      }
+    },
+    {
+      "label": "INT-03: CBAM-linked carbon price (GEI figure, through 2040)",
+      "status": "ok",
+      "scenario": "CPS",
+      "objective": 69329.75,
+      "summary": {
+        "total_cost_bn": 0.069,
+        "total_co2_cumulative_mt": 681.4,
+        "final_co2_intensity": 0.1224,
+        "final_year_demand": 61.0
+      },
+      "snapshot": {
+        "2024": {
+          "demand_mt": 8.4,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 27.9912,
+          "co2_intensity_tco2_per_t": 3.3323,
+          "co2_intensity": 3.3323,
+          "total_cost": 3092.9
+        },
+        "2030": {
+          "demand_mt": 14.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 22.0305,
+          "co2_intensity_tco2_per_t": 1.5736,
+          "co2_intensity": 1.5736,
+          "total_cost": 5066.6
+        },
+        "2050": {
+          "demand_mt": 53.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 15.1102,
+          "co2_intensity_tco2_per_t": 0.2851,
+          "co2_intensity": 0.2851,
+          "total_cost": 13108.7
+        },
+        "2070": {
+          "demand_mt": 61.0,
+          "unmet_demand_mt": 0.0,
+          "total_co2_mt": 7.4651,
+          "co2_intensity_tco2_per_t": 0.1224,
+          "co2_intensity": 0.1224,
+          "total_cost": 14744.8
+        }
+      }
+    }
+  ]
+}

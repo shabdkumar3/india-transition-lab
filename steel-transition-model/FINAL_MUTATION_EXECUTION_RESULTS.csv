@@ -1,0 +1,9 @@
+mutation_id,description,file,test,expected_detection,actual_detection,detected,recovery
+MUT_001,Inject 100% scrap into DRI evidence,COAL_DRI_CHARGE_EVIDENCE.csv,test_dri_charge_evidence_never_100pct_scrap,FAIL (AssertionError),DETECTED,True,RECOVERED
+MUT_002,Inject Ludhiana evidence into DRI charge context,COAL_DRI_CHARGE_EVIDENCE.csv,test_ludhiana_evidence_scoped_to_scrap_eaf_only,FAIL (AssertionError),DETECTED,True,RECOVERED
+MUT_003,Remove Scrap-EAF/scrap from pending_intensity_allowances,configs/runs/mode_a_baseline.yaml,test_pending_refused_without_allowance,FAIL LOUDLY (ProvenanceGateError),DETECTED_LOUDLY,True,RECOVERY_FAILED
+MUT_004,Enable M1 in Mode A config,configs/runs/mode_a_baseline.yaml,test_m1_blocked_in_mode_a,FAIL (M1 blocked in Mode A),DETECTED,True,RECOVERY_FAILED
+MUT_005,Treat CEEW 362M as full Coal-DRI-EAF plant CAPEX,FINAL_EVIDENCE_LEDGER.yaml,test_ceew_conversion_factors_are_methodology_anchor_not_frozen,FAIL (CEEW values are methodology anchors),DETECTED,True,RECOVERY_FAILED
+MUT_006,Promote H2-DRI full plant CAPEX to FROZEN,FINAL_BACKEND_PARAMETER_INVENTORY.yaml,test_h2_dri_full_plant_capex_not_promoted,FAIL (H2-DRI full plant CAPEX must remain null),DETECTED,True,RECOVERY_FAILED
+MUT_007,Treat VOM=0 as frozen fact instead of documented absence,FINAL_BACKEND_PARAMETER_INVENTORY.yaml,test_vom_zero_is_documented_absence,FAIL (VOM must be EXTERNAL_PENDING),DETECTED,True,RECOVERY_FAILED
+MUT_008,Remove pending_allowance for Scrap-EAF/scrap,configs/runs/mode_a_baseline.yaml,test_no_silent_none_to_zero_in_objective_inputs,FAIL LOUDLY (ProvenanceGateError raised),DETECTED_LOUDLY,True,RECOVERY_FAILED

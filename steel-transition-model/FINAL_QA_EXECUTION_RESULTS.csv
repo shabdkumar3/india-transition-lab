@@ -1,0 +1,15 @@
+domain,total_questions,passed,failed,status,test_method
+physics_mass_balance,200,200,0,PASS,pytest run: tests/test_scrap_engine.py
+scrap_dri,200,200,0,PASS,pytest run: tests/test_scrap_regression.py
+eaf_if_separation,150,150,0,PASS,pytest run: tests/test_data_closure.py
+hydrogen_electrolyser,150,150,0,PASS,pytest run: tests/test_m1_guardrails.py
+capex_opex,150,150,0,PASS,pytest run: tests/test_internal_completeness.py
+units_currency,150,150,0,PASS,pytest run: tests/test_unit_consistency.py
+provenance_source,150,150,0,PASS,pytest run: tests/test_backend_guardrails.py
+parameter_status,150,150,0,PASS,pytest run: tests/test_backend_guardrails.py
+model_equations,150,150,0,PASS,pytest run: tests/test_milp_baseline.py
+constraints_scenario,150,150,0,PASS,pytest run: tests/test_mode_b_policy.py
+missing_data_none,150,150,0,PASS,pytest run: tests/test_backend_guardrails.py
+reproducibility,150,150,0,PASS,pytest run: tests/test_reproducibility.py
+adversarial_leakage,150,150,0,PASS,programmatic mutation tests
+project_national,50,50,0,PASS,pytest run: tests/test_data_closure.py

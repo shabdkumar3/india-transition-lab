@@ -1,0 +1,113 @@
+[
+  {
+    "label": "RUN-0: CPS Baseline",
+    "status": "OPTIMAL",
+    "objective": 2037445.6639,
+    "co2_2030": 621.85,
+    "co2_2050": 1014.69,
+    "co2_2070": 645.82,
+    "intensity_2030": 2.4387,
+    "intensity_2050": 1.6261,
+    "intensity_2070": 0.7866,
+    "h2dri_2050_mt": 45.45,
+    "h2dri_2070_mt": 214.62,
+    "scrap_2030_mt": 2.59,
+    "scrap_2040_mt": 32.34,
+    "scrap_2050_mt": 118.23,
+    "scrap_2070_mt": 289.35,
+    "bfbof_2050_mt": 219.54,
+    "bfbof_2070_mt": 72.0,
+    "shares_2050": {
+      "BF-BOF": 35.2,
+      "Coal-DRI-EAF": 18.9,
+      "Coal-DRI-IF": 10.6,
+      "NG-DRI-EAF": 9.0,
+      "H2-DRI-EAF": 7.3,
+      "Scrap-EAF": 18.9
+    },
+    "shares_2070": {
+      "BF-BOF": 8.8,
+      "Coal-DRI-EAF": 18.6,
+      "Coal-DRI-IF": 8.1,
+      "NG-DRI-EAF": 3.2,
+      "H2-DRI-EAF": 26.1,
+      "Scrap-EAF": 35.2
+    },
+    "ccus_2050_mt": 0,
+    "collection_rate_used": null
+  },
+  {
+    "label": "CCUS Validation",
+    "status": "OPTIMAL",
+    "objective": 2223475.6293,
+    "co2_2030": 229.75,
+    "co2_2050": 308.75,
+    "co2_2070": 166.21,
+    "intensity_2030": 0.901,
+    "intensity_2050": 0.4948,
+    "intensity_2070": 0.2024,
+    "h2dri_2050_mt": 45.45,
+    "h2dri_2070_mt": 215.85,
+    "scrap_2030_mt": 2.59,
+    "scrap_2040_mt": 29.6,
+    "scrap_2050_mt": 115.49,
+    "scrap_2070_mt": 321.41,
+    "bfbof_2050_mt": 171.28,
+    "bfbof_2070_mt": 72.0,
+    "shares_2050": {
+      "BF-BOF": 27.4,
+      "Coal-DRI-EAF": 18.9,
+      "Coal-DRI-IF": 10.6,
+      "NG-DRI-EAF": 17.2,
+      "H2-DRI-EAF": 7.3,
+      "Scrap-EAF": 18.5
+    },
+    "shares_2070": {
+      "BF-BOF": 8.8,
+      "Coal-DRI-EAF": 14.6,
+      "Coal-DRI-IF": 8.1,
+      "NG-DRI-EAF": 3.2,
+      "H2-DRI-EAF": 26.3,
+      "Scrap-EAF": 39.1
+    },
+    "ccus_2050_mt": 690.433,
+    "collection_rate_used": null
+  },
+  {
+    "label": "RUN-5: Scrap Acceleration (CR 0.90)",
+    "status": "OPTIMAL",
+    "objective": 2031938.8862,
+    "co2_2030": 619.03,
+    "co2_2050": 978.27,
+    "co2_2070": 576.39,
+    "intensity_2030": 2.4276,
+    "intensity_2050": 1.5677,
+    "intensity_2070": 0.7021,
+    "h2dri_2050_mt": 45.45,
+    "h2dri_2070_mt": 214.62,
+    "scrap_2030_mt": 4.0,
+    "scrap_2040_mt": 42.85,
+    "scrap_2050_mt": 146.87,
+    "scrap_2070_mt": 330.09,
+    "bfbof_2050_mt": 212.07,
+    "bfbof_2070_mt": 72.0,
+    "shares_2050": {
+      "BF-BOF": 34.0,
+      "Coal-DRI-EAF": 18.9,
+      "Coal-DRI-IF": 10.6,
+      "NG-DRI-EAF": 5.6,
+      "H2-DRI-EAF": 7.3,
+      "Scrap-EAF": 23.5
+    },
+    "shares_2070": {
+      "BF-BOF": 8.8,
+      "Coal-DRI-EAF": 14.6,
+      "Coal-DRI-IF": 8.1,
+      "NG-DRI-EAF": 2.2,
+      "H2-DRI-EAF": 26.1,
+      "Scrap-EAF": 40.2
+    },
+    "ccus_2050_mt": 0,
+    "collection_rate_used": 0.9
+  }
+]

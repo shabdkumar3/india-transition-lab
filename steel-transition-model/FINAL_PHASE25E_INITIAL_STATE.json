@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-08-17T22:34:18",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "repository": "D:\\niti\\steel-transition-model"
+  },
+  "git": {
+    "status": "NOT_AVAILABLE",
+    "branch": "UNKNOWN",
+    "commit": "UNKNOWN"
+  },
+  "working_tree": {
+    "modified_files": [],
+    "untracked_files": [],
+    "clean": true
+  },
+  "artifacts": {
+    "FINAL_EVIDENCE_LEDGER.csv": {"exists": true, "lines": 82},
+    "FINAL_EVIDENCE_LEDGER.yaml": {"exists": true, "lines": 1240},
+    "FINAL_BACKEND_PARAMETER_INVENTORY.csv": {"exists": true, "lines": 105},
+    "FINAL_BACKEND_PARAMETER_INVENTORY.yaml": {"exists": true, "lines": 1693},
+    "FINAL_EXTERNAL_PARAMETER_FREEZE.csv": {"exists": true, "lines": 28},
+    "FINAL_EXTERNAL_PARAMETER_FREEZE.yaml": {"exists": true, "lines": 485},
+    "FINAL_2000_QA_MATRIX.csv": {"exists": true, "lines": 2101},
+    "FINAL_MUTATION_TEST_MATRIX.csv": {"exists": true, "lines": 9},
+    "FINAL_AUDIT_DELIVERABLE.md": {"exists": true},
+    "FINAL_FORENSIC_REAUDIT.md": {"exists": true},
+    "FINAL_RECONCILED_TABLE.md": {"exists": true},
+    "FINAL_SCRAP_MASS_BALANCE.md": {"exists": true},
+    "COAL_DRI_CHARGE_EVIDENCE.csv": {"exists": true},
+    "baseline.yaml": {"exists": true},
+    "steel_intensities.yaml": {"exists": true}
+  },
+  "tests": {
+    "backend_total": 521,
+    "backend_status": "PASS",
+    "frontend_total": 78,
+    "frontend_status": "PASS",
+    "test_files": {
+      "test_data_closure.py": {"tests": 30, "status": "PASS"},
+      "test_backend_guardrails.py": {"tests": 13, "status": "PASS"},
+      "test_m1_guardrails.py": {"tests": "UNKNOWN", "status": "UNKNOWN"}
+    }
+  },
+  "baseline": {
+    "objective": 506663.08615429624,
+    "unit": "M USD",
+    "status": "OPTIMAL",
+    "config": "configs/runs/mode_a_baseline.yaml",
+    "hash": "d8b92675"
+  },
+  "frontend": {
+    "framework": "Next.js 15",
+    "build_status": "PASS",
+    "routes": 23,
+    "test_framework": "Vitest"
+  },
+  "evidence_counts": {
+    "ledger_records": 81,
+    "ledger_yaml_lines": 1240,
+    "parameter_inventory": 99,
+    "external_freeze": 25,
+    "qa_questions_generated": 2100,
+    "qa_questions_unique": 2030
+  }
+}

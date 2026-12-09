@@ -1,0 +1,39 @@
+sector,parameter_id,label,default,min,max,unit,source,provenance,backend_field,equation_or_constraint,behavior_test,status
+steel,carbon_price,Carbon Price Trajectory,10/100/200,0,500,$/tCO2,NITI Vol.4/IEA,SCENARIO,"carbon_price.{year}",Adds carbon_cost = cp × CO2 to objective,PASS - higher CP → lower intensity,ACTIVE
+steel,h2_cost,H2 Cost 2030,4.0,0.5,10,$/kg,IRENA 2023,CANDIDATE,"h2_cost.2030",Sets hydrogen resource price in H2-DRI-EAF route cost,PASS - lower H2 cost → more H2-DRI,ACTIVE
+steel,h2_cost_2050,H2 Cost 2050,2.0,0.5,8,$/kg,IRENA 2023,CANDIDATE,"h2_cost.2050",Sets hydrogen resource price in H2-DRI-EAF route cost,PASS - lower H2 cost → more H2-DRI,ACTIVE
+steel,capex_multiplier,H2-DRI CAPEX Scale,1.0,0.5,2.0,multiplier,CEEW/IEA,CANDIDATE,economics.h2_dri_capex_scale,Scales H2-DRI-EAF CAPEX in annualized investment objective,PARTIAL - tested via API,ACTIVE
+steel,green_premium,Green Steel Premium,0,0,200,$/t steel,BloombergNEF,CANDIDATE,green_steel_premium,Adds revenue credit to qualifying routes (H2-DRI Scrap-EAF),NOT TESTED,ACTIVE
+steel,wacc,WACC,0,0,5,% adjustment,RBI,SCENARIO,wacc_premium.by_route,Scales WACC for H2-DRI and NG-DRI routes,NOT TESTED,ACTIVE
+steel,use_dynamic_scrap,Dynamic Scrap,true,false,true,boolean,SEAI/JPC,SCENARIO,use_dynamic_scrap,Enables vintage-tracking scrap availability model,NOT TESTED,ACTIVE
+steel,use_endogenous_learning,Learning Curves,true,false,true,boolean,IRENA,SCENARIO,use_endogenous_learning,Enables M1 electrolyser cost learning,NOT TESTED,ACTIVE
+cement,carbon_price,Carbon Price Trajectory,10/100/200,0,500,$/tCO2,NITI Vol.4,SCENARIO,"carbon_price.{year}","Adds cp × CO2_var to objective, penalizing high-carbon routes",PASS - higher CP → marginally lower intensity,ACTIVE
+cement,grid_ei_2070,Grid EI 2070,50,5,710,kgCO2/kWh,CEA 2022,SCENARIO,grid_ei_2070,"Linearly ramps grid_ei from 0.710 to target; affects elec_co2 = kwh × grid_ei",PASS - lower grid EI → lower intensity,ACTIVE
+cement,coal_price_adj,Coal Price Adjustment,0,-50,100,$/t,CIL/IEA,CANDIDATE,coal_price_adj,"p_coal = base + adj; affects coal combustion cost in route VOM",NON_MONOTONIC at saturation,ACTIVE
+cement,elec_price_adj,Electricity Price Adjustment,0,-20,50,$/MWh,CEA,CANDIDATE,elec_price_adj,p_elec = base + adj/1000; affects electricity cost in all routes,NOT TESTED,ACTIVE
+cement,wacc,WACC,12,6,20,%,RBI,SCENARIO,wacc,"crf(wacc, lifetime) × CAPEX in annualized investment cost",NON_MONOTONIC near optimum,ACTIVE
+cement,lc3_active,LC3 Route,true,false,true,boolean,IIT Delhi,CANDIDATE,lc3_active,Enables/disables Coal-LC3 route (NCAP bounded to 0 if disabled),NOT TESTED,ACTIVE
+cement,ccus_active,CCUS Route,false,false,true,boolean,IEA/IEAGHG,CANDIDATE,ccus_active,Enables/disables CCUS-Blended route; sets cap_rate=0 if false,NOT TESTED,ACTIVE
+cement,pli_active,PLI Scheme,true,false,true,boolean,NITI PLI,SCENARIO,pli_active,"Adds PLI subsidy credit to LC3/AltFuel route VOM (pli_val in $/t)",NOT TESTED,ACTIVE
+cement,alt_fuel_active,Alternative Fuels,true,false,true,boolean,BEE,CANDIDATE,alt_fuel_active,"Enables AltFuel-Blended route; disabled → NCAP,ACT = 0",NOT TESTED,ACTIVE
+cement,demand_anchors,Demand Anchors,395/700/850,200,1200,Mt,"NITI Vol.4, BEE",SCENARIO,"demand_anchors.{year}",Overrides scenario demand trajectory; directly sets LP demand constraint,NOT TESTED,ACTIVE
+aluminium,carbon_price,Carbon Price Trajectory,10/100/200,0,500,$/tCO2,NITI Vol.4,SCENARIO,"carbon_price.{year}","Adds cp × CO2_var to objective",PASS - flat at saturation,ACTIVE
+aluminium,grid_ei_2070,Grid EI 2070,50,5,710,kgCO2/kWh,CEA 2022,SCENARIO,grid_ei_2070,"Ramps grid_ei from 0.00071 to target/1000 tCO2/kWh; elec_co2 = kwh × grid_ei",PASS - 4.7→1.1 over range,ACTIVE
+aluminium,coal_price_adj,Coal Price Adj,0,-50,100,$/t,CIL,CANDIDATE,coal_price_adj,Adjusts captive coal power plant operating cost for Coal-CPP route,PASS - flat at saturation,ACTIVE
+aluminium,re_price_adj,RE Price Adjustment,0,-20,50,$/MWh,MNRE,CANDIDATE,re_price_adj,"p_re = base + adj/1000; affects RE-Electrolysis and Inert-Anode routes",NOT TESTED,ACTIVE
+aluminium,wacc,WACC,12,6,20,%,RBI,SCENARIO,wacc,crf(wacc) × CAPEX in annualized investment objective,NOT TESTED,ACTIVE
+aluminium,demand_anchors,Demand Anchors,4.1/12/20,2,40,Mt,NITI Vol.4,SCENARIO,"demand_anchors.{year}",Overrides demand trajectory,NOT TESTED,ACTIVE
+textile,carbon_price,Carbon Price Trajectory,10/100/200,0,500,$/tCO2,NITI Vol.4,SCENARIO,"carbon_price.{year}",Penalizes high-carbon routes in objective,PASS,ACTIVE
+textile,grid_ei_2070,Grid EI 2070,50,5,710,kgCO2/kWh,CEA 2022,SCENARIO,grid_ei_2070,Ramps grid_ei; affects electricity CO2 accounting,PASS - 1.3→0.19 over range,ACTIVE
+textile,coal_price_adj,Coal Price Adj,0,-30,80,$/t,CIL,CANDIDATE,coal_price_adj,"p_coal = base + adj; affects Coal-Processing route VOM",NOT TESTED,ACTIVE
+textile,gas_price_adj,Gas Price Adj,0,-2,5,$/GJ,GAIL,CANDIDATE,gas_price_adj,"p_gas = base + adj; affects Gas-Processing route VOM",NOT TESTED,ACTIVE
+textile,re_price_adj,RE Price Adj,0,-20,50,$/MWh,MNRE,CANDIDATE,re_price_adj,Affects RE-Processing route electricity cost,NOT TESTED,ACTIVE
+textile,biomass_price_adj,Biomass Price Adj,0,-20,50,$/t,MNRE,CANDIDATE,biomass_price_adj,Affects Biomass-Processing route fuel cost,NOT TESTED,ACTIVE
+textile,wacc,WACC,12,6,20,%,RBI,SCENARIO,wacc,crf(wacc) × CAPEX in annualized investment,NOT TESTED,ACTIVE
+fertiliser,carbon_price,Carbon Price Trajectory,10/100/200,0,500,$/tCO2,NITI Vol.4,SCENARIO,"carbon_price.{year}",Strong lever: pushes Green-H2 and Bio-Ammonia adoption,PASS - 0.047→0.012 over range,ACTIVE
+fertiliser,h2_cost,H2 Cost Trajectory,4/2/1.5,0.5,10,$/kg,IRENA 2023,CANDIDATE,"h2_cost.{year}",H2 price affects Green-H2 route cost via p_h2_kg × H2_PER_T_NH3,NOT TESTED,ACTIVE
+fertiliser,gas_price_adj,Gas Price Adj,0,-2,5,$/GJ,GAIL,CANDIDATE,gas_price_adj,"p_gas = base + adj; affects NG-SMR and Blue-NH3 route VOM",NOT TESTED,ACTIVE
+fertiliser,coal_price_adj,Coal Price Adj,0,-30,80,$/t,CIL,CANDIDATE,coal_price_adj,Affects Coal-Gasification route VOM,NOT TESTED,ACTIVE
+fertiliser,wacc,WACC,12,6,20,%,RBI,SCENARIO,wacc,crf(wacc) × CAPEX,NOT TESTED,ACTIVE
+fertiliser,ccus_active,CCS Toggle,false,false,true,boolean,IEA,CANDIDATE,ccus_active,"Enables NG-SMR-CCS route; if false, NCAP bounded to 0",NOT TESTED,ACTIVE
+fertiliser,demand_anchors,Demand Anchors,12/16/20,5,30,Mt NH3,NITI Vol.4,SCENARIO,"demand_anchors.{year}",Overrides demand trajectory,NOT TESTED,ACTIVE

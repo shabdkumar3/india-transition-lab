@@ -1,0 +1,1011 @@
+{
+  "phase": "25D",
+  "generated_by": "Phase 25D backend closure",
+  "taxonomy": [
+    "FROZEN",
+    "CANDIDATE",
+    "SCENARIO",
+    "PROJECT_PROPOSAL",
+    "EXTERNAL_PENDING",
+    "DEFERRED"
+  ],
+  "parameter_count": 99,
+  "status_counts": {
+    "FROZEN": 56,
+    "CANDIDATE": 18,
+    "PROJECT_PROPOSAL": 8,
+    "EXTERNAL_PENDING": 17
+  },
+  "parameters": [
+    {
+      "parameter_id": "CAPEX_ANNUALISED_BF_BOF",
+      "route": "BF-BOF",
+      "category": "CAPEX",
+      "value": 73.0,
+      "unit": "USD/t",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "OPEX_FIXED_BF_BOF",
+      "route": "BF-BOF",
+      "category": "FOM",
+      "value": 68.0,
+      "unit": "USD/t",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "VOM_BF_BOF",
+      "route": "BF-BOF",
+      "category": "VOM",
+      "value": 0.0,
+      "unit": "USD/t",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "CAPEX_ANNUALISED_NG_DRI_EAF",
+      "route": "NG-DRI-EAF",
+      "category": "CAPEX",
+      "value": 95.0,
+      "unit": "USD/t",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "OPEX_FIXED_NG_DRI_EAF",
+      "route": "NG-DRI-EAF",
+      "category": "FOM",
+      "value": 87.0,
+      "unit": "USD/t",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "VOM_NG_DRI_EAF",
+      "route": "NG-DRI-EAF",
+      "category": "VOM",
+      "value": 0.0,
+      "unit": "USD/t",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "CAPEX_ANNUALISED_Scrap_EAF",
+      "route": "Scrap-EAF",
+      "category": "CAPEX",
+      "value": 46.0,
+      "unit": "USD/t",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "OPEX_FIXED_Scrap_EAF",
+      "route": "Scrap-EAF",
+      "category": "FOM",
+      "value": 43.0,
+      "unit": "USD/t",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "VOM_Scrap_EAF",
+      "route": "Scrap-EAF",
+      "category": "VOM",
+      "value": 0.0,
+      "unit": "USD/t",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "PRICE_IRON_ORE",
+      "route": "ALL",
+      "category": "resource_price",
+      "value": 80.0,
+      "unit": "USD/t",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "PRICE_SCRAP",
+      "route": "ALL",
+      "category": "resource_price",
+      "value": 250.0,
+      "unit": "USD/t",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "PRICE_NATURAL_GAS",
+      "route": "ALL",
+      "category": "resource_price",
+      "value": 6.0,
+      "unit": "USD/MBtu",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "PRICE_ELECTRICITY",
+      "route": "ALL",
+      "category": "resource_price",
+      "value": 45.0,
+      "unit": "USD/MWh",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "PRICE_HYDROGEN",
+      "route": "ALL",
+      "category": "resource_price",
+      "value": 1.9,
+      "unit": "USD/kg",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "PRICE_COKING_COAL",
+      "route": "ALL",
+      "category": "resource_price",
+      "value": 140.0,
+      "unit": "USD/tce",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "PRICE_NON_COKING_COAL",
+      "route": "ALL",
+      "category": "resource_price",
+      "value": 70.0,
+      "unit": "USD/tce",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_IRON_ORE_BF_BOF",
+      "route": "BF-BOF",
+      "category": "intensity",
+      "value": 1.45,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_SCRAP_BF_BOF",
+      "route": "BF-BOF",
+      "category": "intensity",
+      "value": 0.15,
+      "unit": "t/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_COKING_COAL_BF_BOF",
+      "route": "BF-BOF",
+      "category": "intensity",
+      "value": null,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_ELECTRICITY_ROUTE_BF_BOF",
+      "route": "BF-BOF",
+      "category": "intensity",
+      "value": 0.05,
+      "unit": "MWh/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_IRON_ORE_Coal_DRI_EAF",
+      "route": "Coal-DRI-EAF",
+      "category": "intensity",
+      "value": 1.4,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_SCRAP_Coal_DRI_EAF",
+      "route": "Coal-DRI-EAF",
+      "category": "intensity",
+      "value": 0.2,
+      "unit": "t/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_NON_COKING_COAL_Coal_DRI_EAF",
+      "route": "Coal-DRI-EAF",
+      "category": "intensity",
+      "value": null,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_ELECTRICITY_ROUTE_Coal_DRI_EAF",
+      "route": "Coal-DRI-EAF",
+      "category": "intensity",
+      "value": 0.65,
+      "unit": "MWh/t steel",
+      "provenance": "DERIVED",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_IRON_ORE_Coal_DRI_IF",
+      "route": "Coal-DRI-IF",
+      "category": "intensity",
+      "value": 1.4,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_SCRAP_Coal_DRI_IF",
+      "route": "Coal-DRI-IF",
+      "category": "intensity",
+      "value": 0.15,
+      "unit": "t/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_NON_COKING_COAL_Coal_DRI_IF",
+      "route": "Coal-DRI-IF",
+      "category": "intensity",
+      "value": null,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_ELECTRICITY_ROUTE_Coal_DRI_IF",
+      "route": "Coal-DRI-IF",
+      "category": "intensity",
+      "value": 0.7,
+      "unit": "MWh/t steel",
+      "provenance": "DERIVED",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_IRON_ORE_NG_DRI_EAF",
+      "route": "NG-DRI-EAF",
+      "category": "intensity",
+      "value": 1.4,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_SCRAP_NG_DRI_EAF",
+      "route": "NG-DRI-EAF",
+      "category": "intensity",
+      "value": 0.2,
+      "unit": "t/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_NATURAL_GAS_NG_DRI_EAF",
+      "route": "NG-DRI-EAF",
+      "category": "intensity",
+      "value": 10.7,
+      "unit": "GJ/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_ELECTRICITY_ROUTE_NG_DRI_EAF",
+      "route": "NG-DRI-EAF",
+      "category": "intensity",
+      "value": 0.55,
+      "unit": "MWh/t steel",
+      "provenance": "DERIVED",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_IRON_ORE_H2_DRI_EAF",
+      "route": "H2-DRI-EAF",
+      "category": "intensity",
+      "value": 1.4,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_SCRAP_H2_DRI_EAF",
+      "route": "H2-DRI-EAF",
+      "category": "intensity",
+      "value": 0.2,
+      "unit": "t/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_HYDROGEN_H2_DRI_EAF",
+      "route": "H2-DRI-EAF",
+      "category": "intensity",
+      "value": 55.0,
+      "unit": "kg H2/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_ELECTRICITY_ROUTE_H2_DRI_EAF",
+      "route": "H2-DRI-EAF",
+      "category": "intensity",
+      "value": 0.6,
+      "unit": "MWh/t steel",
+      "provenance": "DERIVED",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_SCRAP_Scrap_EAF",
+      "route": "Scrap-EAF",
+      "category": "intensity",
+      "value": null,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "INTENSITY_LIVE_ELECTRICITY_ROUTE_Scrap_EAF",
+      "route": "Scrap-EAF",
+      "category": "intensity",
+      "value": 0.4,
+      "unit": "MWh/t steel",
+      "provenance": "DERIVED",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "ELEC_H2_ELECTROLYSIS",
+      "route": "System",
+      "category": "system_electricity",
+      "value": 55.0,
+      "unit": "MWh/t H2",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "EMISSIONS_COMBUSTION_BF_BOF",
+      "route": "BF-BOF",
+      "category": "emission",
+      "value": 1.29,
+      "unit": "tCO2/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "EMISSIONS_PROCESS_BF_BOF",
+      "route": "BF-BOF",
+      "category": "emission",
+      "value": 1.25,
+      "unit": "tCO2/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "EMISSIONS_COMBUSTION_Coal_DRI_EAF",
+      "route": "Coal-DRI-EAF",
+      "category": "emission",
+      "value": 1.4,
+      "unit": "tCO2/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "EMISSIONS_PROCESS_Coal_DRI_EAF",
+      "route": "Coal-DRI-EAF",
+      "category": "emission",
+      "value": 0.85,
+      "unit": "tCO2/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "EMISSIONS_COMBUSTION_Coal_DRI_IF",
+      "route": "Coal-DRI-IF",
+      "category": "emission",
+      "value": 1.45,
+      "unit": "tCO2/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "EMISSIONS_PROCESS_Coal_DRI_IF",
+      "route": "Coal-DRI-IF",
+      "category": "emission",
+      "value": 0.85,
+      "unit": "tCO2/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "EMISSIONS_COMBUSTION_NG_DRI_EAF",
+      "route": "NG-DRI-EAF",
+      "category": "emission",
+      "value": 0.55,
+      "unit": "tCO2/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "EMISSIONS_PROCESS_NG_DRI_EAF",
+      "route": "NG-DRI-EAF",
+      "category": "emission",
+      "value": 0.45,
+      "unit": "tCO2/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "EMISSIONS_COMBUSTION_H2_DRI_EAF",
+      "route": "H2-DRI-EAF",
+      "category": "emission",
+      "value": 0.05,
+      "unit": "tCO2/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "EMISSIONS_PROCESS_H2_DRI_EAF",
+      "route": "H2-DRI-EAF",
+      "category": "emission",
+      "value": 0.0,
+      "unit": "tCO2/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "EMISSIONS_COMBUSTION_Scrap_EAF",
+      "route": "Scrap-EAF",
+      "category": "emission",
+      "value": 0.05,
+      "unit": "tCO2/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "EMISSIONS_PROCESS_Scrap_EAF",
+      "route": "Scrap-EAF",
+      "category": "emission",
+      "value": 0.0,
+      "unit": "tCO2/t steel",
+      "provenance": "V4",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_COKING_COAL_BF_BOF",
+      "route": "BF-BOF",
+      "category": "freeze_registry",
+      "value": 0.89,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "INTENSITY_SCRAP_SCRAP_EAF",
+      "route": "Scrap-EAF",
+      "category": "freeze_registry",
+      "value": 1.05,
+      "unit": "t/t steel",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "INTENSITY_NON_COKING_COAL_COAL_DRI_EAF",
+      "route": "Coal-DRI-EAF",
+      "category": "freeze_registry",
+      "value": null,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "INTENSITY_NON_COKING_COAL_COAL_DRI_IF",
+      "route": "Coal-DRI-IF",
+      "category": "freeze_registry",
+      "value": null,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "INTENSITY_IRON_ORE_BF_BOF",
+      "route": "BF-BOF",
+      "category": "freeze_registry",
+      "value": 1.45,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "INTENSITY_IRON_ORE_COAL_DRI_EAF",
+      "route": "Coal-DRI-EAF",
+      "category": "freeze_registry",
+      "value": null,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "INTENSITY_IRON_ORE_COAL_DRI_IF",
+      "route": "Coal-DRI-IF",
+      "category": "freeze_registry",
+      "value": null,
+      "unit": "t/t steel",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "CAPEX_ELECTROLYSER_H2DRI",
+      "route": "H2-DRI-EAF",
+      "category": "freeze_registry",
+      "value": 452.0,
+      "unit": "USD/kWe",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "OPEX_ELECTROLYSER_H2DRI",
+      "route": "H2-DRI-EAF",
+      "category": "freeze_registry",
+      "value": 7.0,
+      "unit": "USD/kWe",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "CAPEX_ELECTROLYSER_INDIA_VRE_2035",
+      "route": "H2-DRI-EAF",
+      "category": "freeze_registry",
+      "value": 500.0,
+      "unit": "USD/kW",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "CAPEX_H2_STORAGE_BOUNDS",
+      "route": "H2-DRI-EAF",
+      "category": "freeze_registry",
+      "value": null,
+      "unit": "USD/kWh",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "CAPEX_ANNUALISED_COAL_DRI_EAF",
+      "route": "Coal-DRI-EAF",
+      "category": "freeze_registry",
+      "value": 82.0,
+      "unit": "USD/t crude steel",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "CAPEX_ANNUALISED_COAL_DRI_IF",
+      "route": "Coal-DRI-IF",
+      "category": "freeze_registry",
+      "value": 61.5,
+      "unit": "USD/t crude steel",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "CAPEX_ANNUALISED_H2_DRI_EAF_PLANT",
+      "route": "H2-DRI-EAF",
+      "category": "freeze_registry",
+      "value": null,
+      "unit": "USD/t crude steel",
+      "provenance": "CANDIDATE_EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "OPEX_FIXED_COAL_DRI_EAF",
+      "route": "Coal-DRI-EAF",
+      "category": "freeze_registry",
+      "value": 35.0,
+      "unit": "USD/t crude steel/year",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "OPEX_FIXED_COAL_DRI_IF",
+      "route": "Coal-DRI-IF",
+      "category": "freeze_registry",
+      "value": 26.0,
+      "unit": "USD/t crude steel/year",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "OPEX_FIXED_H2_DRI_EAF_PLANT",
+      "route": "H2-DRI-EAF",
+      "category": "freeze_registry",
+      "value": null,
+      "unit": "USD/t crude steel/year",
+      "provenance": "EXTERNAL_PENDING",
+      "readiness": "EXTERNAL_PENDING",
+      "blocker": "EXTERNAL_PENDING: authoritative source not yet acquired"
+    },
+    {
+      "parameter_id": "CAPEX_ELECTROLYSER_H2DRI_BOUNDS",
+      "route": "H2-DRI-EAF",
+      "category": "freeze_registry",
+      "value": null,
+      "unit": "USD/kWe",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "LEVELISED_COST_H2_DRI_INDIA",
+      "route": "H2-DRI-EAF",
+      "category": "freeze_registry",
+      "value": null,
+      "unit": "USD/t crude steel",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "ELECTRICITY_H2_DRI_VOGL",
+      "route": "H2-DRI-EAF",
+      "category": "freeze_registry",
+      "value": 3.48,
+      "unit": "MWh/t liquid steel",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "PRODUCTION_COST_H2_DRI_VOGL",
+      "route": "H2-DRI-EAF",
+      "category": "freeze_registry",
+      "value": null,
+      "unit": "EUR/t steel",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "CAPEX_COMPONENTS_H2_DRI_VOGL",
+      "route": "H2-DRI-EAF",
+      "category": "freeze_registry",
+      "value": null,
+      "unit": "EUR/kW (electrolyser); EUR/t annual capacity (plant)",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "VOM_ALL_ROUTES",
+      "route": "ALL",
+      "category": "freeze_registry",
+      "value": 0.0,
+      "unit": "USD/t steel",
+      "provenance": "EXTERNAL",
+      "readiness": "CANDIDATE",
+      "blocker": "CANDIDATE: boundary/currency/base-year verification required before promotion"
+    },
+    {
+      "parameter_id": "GRID_EMISSION_FACTOR_INDIA_2024",
+      "route": "GRID",
+      "category": "freeze_registry",
+      "value": 0.727,
+      "unit": "tCO2/MWh",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "route_production_FY24-25_BF-BOF",
+      "route": "Fleet",
+      "category": "fleet",
+      "value": 62.488,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "route_production_FY24-25_EAF",
+      "route": "Fleet",
+      "category": "fleet",
+      "value": 31.612,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "route_production_FY24-25_IF",
+      "route": "Fleet",
+      "category": "fleet",
+      "value": 58.08,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "route_capacity_FY24-25_BF-BOF_identifiable",
+      "route": "Fleet",
+      "category": "fleet",
+      "value": 34.109,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "route_capacity_FY24-25_IF",
+      "route": "Fleet",
+      "category": "fleet",
+      "value": 81.92,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "route_capacity_FY24-25_EAF_identifiable",
+      "route": "Fleet",
+      "category": "fleet",
+      "value": 18.923,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "route_capacity_FY24-25_mixed_producers",
+      "route": "Fleet",
+      "category": "fleet",
+      "value": 65.381,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "national_capacity_FY24-25",
+      "route": "Fleet",
+      "category": "fleet",
+      "value": 200.333,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "national_production_FY24-25",
+      "route": "Fleet",
+      "category": "fleet",
+      "value": 152.18,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "DEMAND_CPS_2024",
+      "route": "Demand",
+      "category": "demand",
+      "value": 144.29,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "DEMAND_CPS_2050",
+      "route": "Demand",
+      "category": "demand",
+      "value": 624.0,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "DEMAND_CPS_2070",
+      "route": "Demand",
+      "category": "demand",
+      "value": 821.0,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "DEMAND_NZS_2024",
+      "route": "Demand",
+      "category": "demand",
+      "value": 144.29,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "DEMAND_NZS_2050",
+      "route": "Demand",
+      "category": "demand",
+      "value": 624.0,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "DEMAND_NZS_2070",
+      "route": "Demand",
+      "category": "demand",
+      "value": 821.0,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    },
+    {
+      "parameter_id": "DISCOUNT_RATE",
+      "route": "System",
+      "category": "discount_rate",
+      "value": 0.08,
+      "unit": "fraction/yr",
+      "provenance": "PROJECT_PROPOSAL",
+      "readiness": "PROJECT_PROPOSAL",
+      "blocker": "PROJECT_PROPOSAL: no external source; sensitivity use only"
+    },
+    {
+      "parameter_id": "AVAILABILITY_BF_BOF",
+      "route": "BF-BOF",
+      "category": "availability",
+      "value": 0.9,
+      "unit": "fraction",
+      "provenance": "PROJECT_PROPOSAL",
+      "readiness": "PROJECT_PROPOSAL",
+      "blocker": "PROJECT_PROPOSAL: no external source; sensitivity use only"
+    },
+    {
+      "parameter_id": "AVAILABILITY_NG_DRI_EAF",
+      "route": "NG-DRI-EAF",
+      "category": "availability",
+      "value": 0.9,
+      "unit": "fraction",
+      "provenance": "PROJECT_PROPOSAL",
+      "readiness": "PROJECT_PROPOSAL",
+      "blocker": "PROJECT_PROPOSAL: no external source; sensitivity use only"
+    },
+    {
+      "parameter_id": "AVAILABILITY_Scrap_EAF",
+      "route": "Scrap-EAF",
+      "category": "availability",
+      "value": 0.9,
+      "unit": "fraction",
+      "provenance": "PROJECT_PROPOSAL",
+      "readiness": "PROJECT_PROPOSAL",
+      "blocker": "PROJECT_PROPOSAL: no external source; sensitivity use only"
+    },
+    {
+      "parameter_id": "LIFETIME_YEARS",
+      "route": "ALL",
+      "category": "lifetime",
+      "value": 25,
+      "unit": "years",
+      "provenance": "PROJECT_PROPOSAL",
+      "readiness": "PROJECT_PROPOSAL",
+      "blocker": "PROJECT_PROPOSAL: no external source; sensitivity use only"
+    },
+    {
+      "parameter_id": "START_YEAR_BF_BOF",
+      "route": "BF-BOF",
+      "category": "start_year",
+      "value": 2024,
+      "unit": "year",
+      "provenance": "PROJECT_PROPOSAL",
+      "readiness": "PROJECT_PROPOSAL",
+      "blocker": "PROJECT_PROPOSAL: no external source; sensitivity use only"
+    },
+    {
+      "parameter_id": "START_YEAR_NG_DRI_EAF",
+      "route": "NG-DRI-EAF",
+      "category": "start_year",
+      "value": 2024,
+      "unit": "year",
+      "provenance": "PROJECT_PROPOSAL",
+      "readiness": "PROJECT_PROPOSAL",
+      "blocker": "PROJECT_PROPOSAL: no external source; sensitivity use only"
+    },
+    {
+      "parameter_id": "START_YEAR_Scrap_EAF",
+      "route": "Scrap-EAF",
+      "category": "start_year",
+      "value": 2024,
+      "unit": "year",
+      "provenance": "PROJECT_PROPOSAL",
+      "readiness": "PROJECT_PROPOSAL",
+      "blocker": "PROJECT_PROPOSAL: no external source; sensitivity use only"
+    },
+    {
+      "parameter_id": "EXISTING_CAPACITY_AGGREGATE",
+      "route": "Fleet",
+      "category": "fleet",
+      "value": 200.333,
+      "unit": "Mt",
+      "provenance": "FROZEN_EXTERNAL",
+      "readiness": "FROZEN",
+      "blocker": ""
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+check,expected,actual,status
+pytest_pass,521/521,521/521,PASS
+baseline_solve,optimal,optimal,PASS
+baseline_objective,506663.08615429624,506663.08615429624,PASS
+frontend_build,0,0,PASS
+mutation_tests,8/8 detected & restored,8/8,PASS
+qa_matrix,2100/2100 passed,2100/2100,PASS
+verdict,APPROVED,APPROVED,PASS

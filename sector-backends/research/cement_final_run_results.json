@@ -1,0 +1,246 @@
+{
+  "RUN-0 CPS baseline": {
+    "status": "ok",
+    "objective": 446637.91,
+    "rows": {
+      "2024": {
+        "co2_mt": 268.4696,
+        "intensity": 0.6797,
+        "demand_mt": 395.0,
+        "cost": 21791.2
+      },
+      "2030": {
+        "co2_mt": 319.1355,
+        "intensity": 0.5802,
+        "demand_mt": 550.0,
+        "cost": 30715.0
+      },
+      "2050": {
+        "co2_mt": 571.4601,
+        "intensity": 0.3687,
+        "demand_mt": 1550.0,
+        "cost": 47893.1
+      },
+      "2070": {
+        "co2_mt": 614.6847,
+        "intensity": 0.3235,
+        "demand_mt": 1900.0,
+        "cost": 39145.7
+      }
+    }
+  },
+  "RUN-0 NZS baseline": {
+    "status": "ok",
+    "objective": 371018.11,
+    "rows": {
+      "2024": {
+        "co2_mt": 268.4383,
+        "intensity": 0.6796,
+        "demand_mt": 395.0,
+        "cost": 23894.5
+      },
+      "2030": {
+        "co2_mt": 290.6546,
+        "intensity": 0.5285,
+        "demand_mt": 550.0,
+        "cost": 35018.4
+      },
+      "2050": {
+        "co2_mt": 534.9813,
+        "intensity": 0.3451,
+        "demand_mt": 1550.0,
+        "cost": 18726.3
+      },
+      "2070": {
+        "co2_mt": 557.7336,
+        "intensity": 0.2935,
+        "demand_mt": 1900.0,
+        "cost": -64833.1
+      }
+    }
+  },
+  "INT-01 NITI central (4/20/50/100%)": {
+    "status": "ok",
+    "objective": 447172.86,
+    "rows": {
+      "2024": {
+        "co2_mt": 269.1552,
+        "intensity": 0.6814,
+        "demand_mt": 395.0,
+        "cost": 21939.1
+      },
+      "2030": {
+        "co2_mt": 319.3624,
+        "intensity": 0.5807,
+        "demand_mt": 550.0,
+        "cost": 30760.3
+      },
+      "2050": {
+        "co2_mt": 571.2063,
+        "intensity": 0.3685,
+        "demand_mt": 1550.0,
+        "cost": 47854.3
+      },
+      "2070": {
+        "co2_mt": 607.2963,
+        "intensity": 0.3196,
+        "demand_mt": 1900.0,
+        "cost": 39033.0
+      }
+    }
+  },
+  "INT-01 NITI conservative (4/15/35/70%)": {
+    "status": "ok",
+    "objective": 447429.31,
+    "rows": {
+      "2024": {
+        "co2_mt": 269.1552,
+        "intensity": 0.6814,
+        "demand_mt": 395.0,
+        "cost": 21939.1
+      },
+      "2030": {
+        "co2_mt": 319.4758,
+        "intensity": 0.5809,
+        "demand_mt": 550.0,
+        "cost": 30782.9
+      },
+      "2050": {
+        "co2_mt": 571.3967,
+        "intensity": 0.3686,
+        "demand_mt": 1550.0,
+        "cost": 47883.4
+      },
+      "2070": {
+        "co2_mt": 614.6847,
+        "intensity": 0.3235,
+        "demand_mt": 1900.0,
+        "cost": 39145.7
+      }
+    }
+  },
+  "INT-02 NITI EE levers (0/0/7.5/10%)": {
+    "status": "ok",
+    "objective": 443777.19,
+    "rows": {
+      "2024": {
+        "co2_mt": 268.4696,
+        "intensity": 0.6797,
+        "demand_mt": 395.0,
+        "cost": 21791.2
+      },
+      "2030": {
+        "co2_mt": 319.1355,
+        "intensity": 0.5802,
+        "demand_mt": 550.0,
+        "cost": 30715.0
+      },
+      "2050": {
+        "co2_mt": 557.5575,
+        "intensity": 0.3597,
+        "demand_mt": 1550.0,
+        "cost": 47062.3
+      },
+      "2070": {
+        "co2_mt": 594.8353,
+        "intensity": 0.3131,
+        "demand_mt": 1900.0,
+        "cost": 37805.3
+      }
+    }
+  },
+  "INT-02 IEA 2DS pace (0/0/-/10%@2050)": {
+    "status": "ok",
+    "objective": 441933.45,
+    "rows": {
+      "2024": {
+        "co2_mt": 268.4696,
+        "intensity": 0.6797,
+        "demand_mt": 395.0,
+        "cost": 21791.2
+      },
+      "2030": {
+        "co2_mt": 316.0173,
+        "intensity": 0.5746,
+        "demand_mt": 550.0,
+        "cost": 30569.1
+      },
+      "2050": {
+        "co2_mt": 553.092,
+        "intensity": 0.3568,
+        "demand_mt": 1550.0,
+        "cost": 46798.9
+      },
+      "2070": {
+        "co2_mt": 591.9252,
+        "intensity": 0.3115,
+        "demand_mt": 1900.0,
+        "cost": 37604.3
+      }
+    }
+  },
+  "INT-03 CCUS pilot-capped (0.67 Mt to 2035)": {
+    "status": "ok",
+    "objective": 447552.63,
+    "rows": {
+      "2024": {
+        "co2_mt": 268.4696,
+        "intensity": 0.6797,
+        "demand_mt": 395.0,
+        "cost": 21791.2
+      },
+      "2030": {
+        "co2_mt": 318.6275,
+        "intensity": 0.5793,
+        "demand_mt": 550.0,
+        "cost": 24100.2
+      },
+      "2050": {
+        "co2_mt": 581.1124,
+        "intensity": 0.3749,
+        "demand_mt": 1550.0,
+        "cost": 48869.5
+      },
+      "2070": {
+        "co2_mt": 618.0693,
+        "intensity": 0.3253,
+        "demand_mt": 1900.0,
+        "cost": 41050.1
+      }
+    }
+  },
+  "INT-04 price-proxy (weak CCTS)": {
+    "status": "ok",
+    "objective": 433366.53,
+    "rows": {
+      "2024": {
+        "co2_mt": 268.4696,
+        "intensity": 0.6797,
+        "demand_mt": 395.0,
+        "cost": 21522.7
+      },
+      "2030": {
+        "co2_mt": 319.1355,
+        "intensity": 0.5802,
+        "demand_mt": 550.0,
+        "cost": 29096.9
+      },
+      "2050": {
+        "co2_mt": 583.1435,
+        "intensity": 0.3762,
+        "demand_mt": 1550.0,
+        "cost": 42702.2
+      },
+      "2070": {
+        "co2_mt": 615.3079,
+        "intensity": 0.3238,
+        "demand_mt": 1900.0,
+        "cost": 24700.6
+      }
+    }
+  },
+  "INT-05 NITI 2026 roadmap demand (2100Mt@2070)": {
+    "status": "infeasible",
+    "message": "Demand constraint unmet by 46.89 Mt"
+  }
+}

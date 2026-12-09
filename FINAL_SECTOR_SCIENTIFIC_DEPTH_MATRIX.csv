@@ -1,0 +1,35 @@
+Dimension,Steel,Cement,Aluminium,Fertiliser,Textile,Priority_tier,Notes
+Physical model type,Pyomo MILP annual 2024-2070,scipy.milp LP annual 2024-2070,scipy.milp LP annual 2024-2070,scipy.milp LP annual 2024-2070,scipy.milp LP annual 2024-2070,T1,All sectors now annual LP resolution
+Number of routes,6,5,5,5,6,T1,Sector-specific route set; no generic routes
+Config-driven parameters,YES (YAML + provenance tags),YES (cement_config.yaml v3),YES (aluminium_config.yaml v3),YES (fertiliser_config.yaml v3),YES (textile_config.yaml v3),T1,All parameters traced to source
+Provenance tags on all params,YES (4-tier: FROZEN/EXT/PENDING/PP),YES,YES,YES,YES,T1,Scientific audit trail on every number
+Process CO2 vs combustion CO2,YES (separate variables),YES (calcination vs fuel CO2),N/A (electrolysis),YES (SMR process vs combustion),Partial (coal gj×EF combines both),T1,Cement/fertiliser have critical process CO2
+Supply constraint - primary feedstock,YES (scrap Mode A/B),YES (SCM supply cap fly ash+slag),YES (scrap supply cap),YES (biomass cap),YES (biomass + recycled cap),T1,KEY scientific insight per sector
+Route-specific emission factors,YES (coal/gas/H2 routes),YES (process_co2 per clinker_factor),YES (PFC + anode + elec by route),YES (SMR/gasif/green H2 different),YES (coal/gas/biomass/H2),T1,
+Demand trajectories (4),YES (niti/model/policy/intl),YES (niti/model/policy/intl),YES (niti/model/high_ev/eff),YES (niti/model/high_agri/nue),YES (niti/model/export/circular),T1,All sectors expose /api/demand-trajectories
+Demand model type,Logistic S-curve fitted to historical,Logistic fitted to historical,GDP-elasticity logistic,Crop-demand logistic,Income-elasticity logistic,T2,Each sector has appropriate demand driver
+Sensitivity endpoint,YES (/api/sensitivity),YES,YES,YES,YES,T2,OAT ±20% on key parameters
+Carbon price trajectory (CPS/NZS),YES,YES,YES,YES,YES,T1,
+Grid emission intensity trajectory,YES (CEA 2022 baseline),YES,YES,YES,YES,T1,CEA 2022 = 0.71 kgCO2/kWh
+PLI policy modelling,YES (per-route per-scenario),YES,YES,YES,YES,T2,
+Green premium (CBAM),YES,YES,YES,YES,YES,T2,
+Endogenous learning loop,YES (M1 module - Mode B),NOT_MODELLED,NOT_MODELLED,NOT_MODELLED,NOT_MODELLED,T3,Steel-specific; other sectors use exogenous cost curves
+Mode A vs Mode B,YES,N/A,N/A,N/A,N/A,T1,Steel only; cement/others don't have scrap Weibull
+Scrap/recycling Weibull model,YES (Mode B steel scrap),N/A,NOT_MODELLED (logistic approx),N/A,NOT_MODELLED,T3,Full Weibull EoL model steel-only
+PFC emission accounting,N/A,N/A,YES (tCO2e/t Al per route),N/A,N/A,T1,Aluminium-specific process emission
+Anode CO2 accounting,N/A,N/A,YES (t anode × C→CO2),N/A,N/A,T1,Aluminium Hall-Héroult specific
+Clinker-to-cement ratio,N/A,YES (explicit per route),N/A,N/A,N/A,T1,Key cement science; drives SCM demand
+Net CO2 accounting (urea seq),N/A,N/A,N/A,YES (0.733 tCO2/t urea),N/A,T1,Fertiliser specific; CO2 is urea feedstock
+CCUS modelling,NOT_MODELLED (steel no CCS),YES (90% capture CCUS-Blended),NOT_MODELLED,YES (NG-SMR-CCS),NOT_MODELLED,T2,Sector-specific CCUS routes
+H2 feedstock modelling,YES (H2-DRI-EAF route),NOT_MODELLED,NOT_MODELLED,YES (Green-H2 10500 kWh/t),YES (Green-H2-Steam 280 kg/t),T1,
+Green H2 electrolyser learning (M1),YES (M1 module - Mode B only),NOT_MODELLED,NOT_MODELLED,NOT_MODELLED,NOT_MODELLED,T3,M1 only affects electrolyser CAPEX component
+WACC premium by route,YES,YES,YES,YES,YES,T2,Technology risk in financing cost
+Lead time for construction,YES,YES,YES,YES,YES,T2,Delays new capacity deployment
+Fossil decline constraint (NZS),YES,YES,YES,YES,YES,T1,Monotonic production decline for fossil routes
+Annual LP resolution,YES (2024-2070 T=47),YES,YES,YES,YES,T1,All sectors upgraded from 5-year blocks
+Resource intensity registry (YAML),YES (steel_intensities.yaml),YES (cement_config.yaml),YES (aluminium_config.yaml),YES (fertiliser_config.yaml),YES (textile_config.yaml),T1,
+Backend port,8000,8001,8002,8004,8003,T1,
+Backend version,v3 (Pyomo/HiGHS),v3 (scipy.milp),v3 (scipy.milp),v3 (scipy.milp),v3 (scipy.milp),T1,
+Scientific maturity level,LEVEL 4,LEVEL 4,LEVEL 3-4,LEVEL 3-4,LEVEL 3,T1,Steel most mature; textile least (energy data gap)
+Data quality bottleneck,Mode B scrap Weibull infeasibility,SCM supply data (coal/BF-BOF decline),PFC measurement India-specific,Gas price trajectory; NUE model,Energy intensity by process (BEE data gaps),T2,
+Primary scientific insight implemented,Scrap supply Weibull EoL + 6-route MILP,Process CO2 (calcination) immutable; SCM supply binding constraint,PFC + anode CO2 separate from scope 2; scrap supply,Urea sequesters CO2 (feedstock not emission); stoichiometric constants,Biomass zero CO2; recycled supply constraint; multi-fuel disaggregation,T1,

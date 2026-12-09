@@ -1,0 +1,48 @@
+﻿Sector,Parameter_name,Value,Unit,Year,Provenance,Source,Route,Category,Notes
+Steel,scrap_intensity,1.08,t scrap/t steel,2024,EXTERNAL,World Steel 2022,Scrap-EAF,Resource intensity,Mode A cap 21 Mt/yr; Mode B Weibull dynamic
+Steel,coking_coal_intensity,0.89,t coal/t HM,2024,EXTERNAL,World Steel 2022,BF-BOF,Resource intensity,Accounts for coke making efficiency
+Steel,gas_intensity_ng_dri,10.5,GJ/t DRI,2024,EXTERNAL,Tenova Midrex 2022,NG-DRI-EAF,Resource intensity,LHV basis; shaft furnace MIDREX
+Steel,h2_intensity_h2_dri,65.0,kg H2/t DRI,2024,PROJECT_PROPOSAL,IEA 2022 Iron & Steel Roadmap,H2-DRI-EAF,Resource intensity,67% H2 reduction degree; 55 kWh/kg assumed
+Steel,grid_ei_2024,0.00071,tCO2/kWh,2024,EXTERNAL,CEA CO2 Baseline Database v17 2022,All EAF routes,Grid emission intensity,Grid EI declines CPS/NZS as per config
+Steel,capex_bfbof,73.0,USD/t/yr,2024,EXTERNAL,World Steel/IRENA 2022,BF-BOF,Economics,Annualised CAPEX; greenfield plant
+Steel,capex_h2dri_eaf,64.2,USD/t/yr,2024,PROJECT_PROPOSAL,IEA 2022 Iron and Steel Roadmap,H2-DRI-EAF,Economics,High uncertainty; PROJECT_PROPOSAL provenance
+Steel,wacc_baseline,0.10,fraction,2024,PROJECT_PROPOSAL,CEA/MoP India infrastructure 9-12% range,All routes,Economics,
+Steel,scrap_supply_mode_a,21.0,Mt/yr,2024,EXTERNAL,World Steel India 2022,Scrap-EAF,Supply constraint,Mode A fixed cap; Mode B Weibull dynamic
+Steel,baseline_objective,1726583.38,USD,2024,FROZEN_EXTERNAL,Pyomo/HiGHS solver run; provenance-gated,ALL,Model output,FROZEN baseline; must not change without cause tracing
+Cement,clinker_factor_opc,0.92,t clinker/t cement,2024,EXTERNAL,BIS IS 269; CMA India 2023,Coal-OPC,Process intensity,Clinker-to-cement ratio; drives process CO2
+Cement,clinker_factor_lc3,0.50,t clinker/t cement,2024,PROJECT_PROPOSAL,IIT Madras LC3 project 2022; NITI Vol.4,Coal-LC3,Process intensity,50% lower clinker → 50% lower process CO2
+Cement,process_co2_per_kg_clinker,0.525,tCO2/t clinker,2024,FROZEN_EXTERNAL,CaCO3→CaO+CO2; MW stoichiometry,All clinker routes,Emissions,IMMUTABLE: only CCUS can capture this
+Cement,thermal_sec_coal_opc,3.3,GJ/t clinker,2024,EXTERNAL,BEE PAT Cement Sector 2019,Coal-OPC,Resource intensity,Thermal specific energy consumption
+Cement,fly_ash_supply_cps,135.0,Mt/yr,2024,EXTERNAL,CEA Fly Ash Utilisation Report 2022,Coal-Blended/AltFuel-Blended,Supply constraint,DECLINES in NZS as coal power phases out
+Cement,slag_supply_cps,25.0,Mt/yr,2024,EXTERNAL,JSW/SAIL slag utilisation 2023,Coal-Blended/CCUS-Blended,Supply constraint,DECLINES in NZS as BF-BOF phases out
+Cement,ccus_capture_rate,0.90,fraction,2030,PROJECT_PROPOSAL,IEA Cement Roadmap 2023,CCUS-Blended,Abatement,90% of process+combustion CO2 captured
+Cement,coal_ef,2.42,tCO2/t coal,2024,FROZEN_EXTERNAL,IPCC 2006 Table 1.4 bituminous,All coal routes,Emissions,
+Cement,altfuel_ef,0.075,tCO2/GJ,2024,PROJECT_PROPOSAL,GIZ 2022 AFR substitution India,AltFuel-Blended,Emissions,Waste/biomass blend EF
+Aluminium,al2o3_per_t_al,1.93,t/t Al,2024,FROZEN_EXTERNAL,Hall-Héroult: 2Al2O3→4Al+3O2; MW stoichiometry,Primary routes,Chemistry,
+Aluminium,elec_kwh_coal_primary,14500,kWh/t Al,2024,EXTERNAL,IAI 2022 Global Aluminium Pathways App A,CoalPP-Primary,Resource intensity,Older Söderberg/prebake cells; captive PP
+Aluminium,elec_kwh_re_primary,13500,kWh/t Al,2024,EXTERNAL,IAI 2022; RE economics drives best cells,RE-Primary,Resource intensity,Modern prebake; RE adoption
+Aluminium,elec_kwh_inert_anode,13000,kWh/t Al,2035,PROJECT_PROPOSAL,Elysis 2022; theoretical 15% reduction,Inert-Anode,Resource intensity,Lower theoretical minimum without anode losses
+Aluminium,elec_kwh_secondary,700,kWh/t Al,2024,EXTERNAL,IAI 2022; European Aluminium 2022,Secondary-Al,Resource intensity,95% energy saving vs primary
+Aluminium,pfc_coal_primary,1.8,tCO2e/t Al,2024,EXTERNAL,IPCC 2006 Vol.3 Ch.4 Table 4.1,CoalPP-Primary,Emissions,CF4+C2F6 anode effects; GWP100 weighted
+Aluminium,pfc_inert_anode,0.0,tCO2e/t Al,2035,FROZEN_EXTERNAL,Inert anode → O2 product; no anode effects possible,Inert-Anode,Emissions,Physics: inert anode does not produce CF4
+Aluminium,anode_co2_conventional,1.55,tCO2/t Al,2024,FROZEN_EXTERNAL,~0.4t anode × C→CO2; MW stoichiometry,CoalPP-Primary/GridPP-Primary,Emissions,Carbon anode consumed during electrolysis
+Aluminium,scrap_supply_2024,0.85,Mt/yr,2024,EXTERNAL,IAI 2022; UNEP 2011 India scrap estimate,Secondary-Al,Supply constraint,EoL + post-industrial; grows as Al stock ages
+Aluminium,captive_coal_ei,0.00120,tCO2/kWh,2024,EXTERNAL,CEA 2022 sub-category coal power plants India,CoalPP-Primary,Emissions,Captive plant EI higher than national grid average
+Fertiliser,h2_per_t_nh3,176.5,kg H2/t NH3,2024,FROZEN_EXTERNAL,N2+3H2→2NH3; MW: 3×2/17×1000=353 kg/t,Green-H2,Chemistry,Corrected: N2+3H2->2NH3 gives 176.5 kg H2/t NH3 (not 353 which was 2x stoich error). FROZEN_EXTERNAL chemistry.
+Fertiliser,co2_seq_per_t_urea,0.733,tCO2/t urea,2024,FROZEN_EXTERNAL,CO2+2NH3→urea; MW: 44/60=0.733 tCO2/t,All urea producers,Chemistry,CO2 FEEDSTOCK absorbed into urea — net accounting
+Fertiliser,nh3_per_t_urea,0.567,t NH3/t urea,2024,FROZEN_EXTERNAL,2NH3→urea; MW: 2×17/60=0.567,All urea producers,Chemistry,
+Fertiliser,gas_gj_per_t_nh3,32.5,GJ/t NH3,2024,EXTERNAL,IEA 2022 Global Hydrogen Review Table A1,NG-SMR,Resource intensity,LHV basis; best practice 28-33 GJ/t
+Fertiliser,smr_process_co2,1.65,tCO2/t NH3,2024,EXTERNAL,IEA Ammonia Technology Roadmap 2021 Table 2,NG-SMR,Emissions,From SMR reaction CH4→CO2+H2
+Fertiliser,coal_gasif_total_co2,2.90,tCO2/t NH3,2024,EXTERNAL,IEA 2022 Appendix; range 2.5-3.2,Coal-Gasif,Emissions,Much higher than SMR due to coal C:H ratio
+Fertiliser,green_h2_elec_kwh,10500,kWh/t NH3,2024,EXTERNAL,IRENA 2022: 55 kWh/kgH2 × 353 kgH2 + HB,Green-H2,Resource intensity,Electrolysis + Haber-Bosch compression
+Fertiliser,urea_fraction_india,0.82,fraction,2024,EXTERNAL,FAO FAOSTAT India fertiliser 2022,All NH3 producers,Demand,82% of NH3 used for urea in India
+Fertiliser,n_fraction_nh3,0.823,t N/t NH3,2024,FROZEN_EXTERNAL,14/17=0.823,All routes,Chemistry,Converts NH3 tonnage to nutrient N
+Textile,coal_ef_per_gj,0.0942,tCO2/GJ,2024,FROZEN_EXTERNAL,IPCC 2006 Table 1.4 bituminous,Coal-Conventional,Emissions,Bituminous coal; fixed by stoichiometry
+Textile,gas_ef_per_gj,0.0561,tCO2/GJ,2024,FROZEN_EXTERNAL,IPCC 2006 Table 1.4 natural gas,Gas-Transition,Emissions,Natural gas CH4; fixed by stoichiometry
+Textile,biomass_ef,0.0,tCO2/GJ,2024,FROZEN_EXTERNAL,IPCC lifecycle: agri-residue biogenic CO2=0,Biomass-Cogen,Emissions,Biogenic carbon neutral on lifecycle basis
+Textile,coal_gj_per_t,16.0,GJ/t fibre,2024,EXTERNAL_PENDING,BEE India textile PAT data 2019; TERI 2020,Coal-Conventional,Resource intensity,Steam for dyeing+finishing dominant; 60-70% of energy
+Textile,elec_kwh_per_t_coal,2800,kWh/t fibre,2024,EXTERNAL_PENDING,BEE PAT data 2019; TERI 2020 textile audit,Coal-Conventional,Resource intensity,Spinning + weaving + auxiliaries
+Textile,elec_kwh_per_t_re,6500,kWh/t fibre,2026,EXTERNAL_PENDING,IEA 2023 industrial electrification; EU JRC 2023,RE-Electrified,Resource intensity,All heat from electricity; higher kWh but zero fuel
+Textile,h2_kg_per_t,280.0,kg H2/t fibre,2030,EXTERNAL_PENDING,Derived: 16 GJ coal ÷ 57.2 MJ/kg H2 = 280 kg,Green-H2-Steam,Resource intensity,H2 combustion replaces coal boiler steam
+Textile,recycled_supply_2024,0.30,Mt/yr,2024,EXTERNAL_PENDING,DPIIT 2023; EU Ecodesign study estimate,Circular-Fibre,Supply constraint,Collection + sorting needed
+Textile,recycling_yield,0.65,fraction,2024,EXTERNAL_PENDING,Renewlane/Carbios 2023; mechanical recycle typical,Circular-Fibre,Supply constraint,65% of collected waste becomes usable fibre

@@ -1,0 +1,242 @@
+{
+  "RUN-0 CPS baseline": {
+    "status": "ok",
+    "objective": 70569.55,
+    "rows": {
+      "2024": {
+        "co2_mt": 27.9912,
+        "intensity": 3.3323,
+        "demand_mt": 8.4,
+        "cost": 3092.9
+      },
+      "2030": {
+        "co2_mt": 22.0305,
+        "intensity": 1.5736,
+        "demand_mt": 14.0,
+        "cost": 5212.1
+      },
+      "2050": {
+        "co2_mt": 15.1102,
+        "intensity": 0.2851,
+        "demand_mt": 53.0,
+        "cost": 13562.0
+      },
+      "2070": {
+        "co2_mt": 7.4651,
+        "intensity": 0.1224,
+        "demand_mt": 61.0,
+        "cost": 15267.3
+      }
+    }
+  },
+  "RUN-0 NZS baseline": {
+    "status": "ok",
+    "objective": 57055.19,
+    "rows": {
+      "2024": {
+        "co2_mt": 27.9912,
+        "intensity": 3.3323,
+        "demand_mt": 8.4,
+        "cost": 3092.9
+      },
+      "2030": {
+        "co2_mt": 15.2998,
+        "intensity": 1.0928,
+        "demand_mt": 14.0,
+        "cost": 4368.5
+      },
+      "2050": {
+        "co2_mt": 6.7756,
+        "intensity": 0.1278,
+        "demand_mt": 53.0,
+        "cost": 8491.1
+      },
+      "2070": {
+        "co2_mt": 1.0768,
+        "intensity": 0.0177,
+        "demand_mt": 61.0,
+        "cost": 5227.0
+      }
+    }
+  },
+  "INT-02 GEI Baseline RE ramp (50/75/100% 2030/35/40)": {
+    "status": "ok",
+    "objective": 69792.08,
+    "rows": {
+      "2024": {
+        "co2_mt": 28.1888,
+        "intensity": 3.3558,
+        "demand_mt": 8.4,
+        "cost": 3086.6
+      },
+      "2030": {
+        "co2_mt": 31.3165,
+        "intensity": 2.2369,
+        "demand_mt": 14.0,
+        "cost": 5351.4
+      },
+      "2050": {
+        "co2_mt": 5.1067,
+        "intensity": 0.0964,
+        "demand_mt": 53.0,
+        "cost": 12961.8
+      },
+      "2070": {
+        "co2_mt": 3.5748,
+        "intensity": 0.0586,
+        "demand_mt": 61.0,
+        "cost": 14878.3
+      }
+    }
+  },
+  "INT-02b GEI Ambitious RE ramp (100% from 2030)": {
+    "status": "ok",
+    "objective": 68486.44,
+    "rows": {
+      "2024": {
+        "co2_mt": 28.1888,
+        "intensity": 3.3558,
+        "demand_mt": 8.4,
+        "cost": 3086.6
+      },
+      "2030": {
+        "co2_mt": 14.6889,
+        "intensity": 1.0492,
+        "demand_mt": 14.0,
+        "cost": 5150.3
+      },
+      "2050": {
+        "co2_mt": 5.1067,
+        "intensity": 0.0964,
+        "demand_mt": 53.0,
+        "cost": 12961.8
+      },
+      "2070": {
+        "co2_mt": 3.5748,
+        "intensity": 0.0586,
+        "demand_mt": 61.0,
+        "cost": 14878.3
+      }
+    }
+  },
+  "INT-03 CBAM proxy (GEI $10/20/30, flat-extrapolated beyond 2040)": {
+    "status": "ok",
+    "objective": 68926.33,
+    "rows": {
+      "2024": {
+        "co2_mt": 28.0277,
+        "intensity": 3.3366,
+        "demand_mt": 8.4,
+        "cost": 2945.6
+      },
+      "2030": {
+        "co2_mt": 22.0305,
+        "intensity": 1.5736,
+        "demand_mt": 14.0,
+        "cost": 5066.6
+      },
+      "2050": {
+        "co2_mt": 15.1102,
+        "intensity": 0.2851,
+        "demand_mt": 53.0,
+        "cost": 13108.7
+      },
+      "2070": {
+        "co2_mt": 7.4651,
+        "intensity": 0.1224,
+        "demand_mt": 61.0,
+        "cost": 14744.8
+      }
+    }
+  },
+  "INT-04 Vol4-corroborated SEC improvement (-20% by 2070, CPS)": {
+    "status": "ok",
+    "objective": 70512.78,
+    "rows": {
+      "2024": {
+        "co2_mt": 27.9912,
+        "intensity": 3.3323,
+        "demand_mt": 8.4,
+        "cost": 3092.9
+      },
+      "2030": {
+        "co2_mt": 21.7456,
+        "intensity": 1.5533,
+        "demand_mt": 14.0,
+        "cost": 5182.0
+      },
+      "2050": {
+        "co2_mt": 15.1102,
+        "intensity": 0.2851,
+        "demand_mt": 53.0,
+        "cost": 13562.0
+      },
+      "2070": {
+        "co2_mt": 7.4651,
+        "intensity": 0.1224,
+        "demand_mt": 61.0,
+        "cost": 15267.3
+      }
+    }
+  },
+  "INT-04b Vol4-corroborated SEC improvement (-27% by 2070, NZS magnitude applied to CPS)": {
+    "status": "ok",
+    "objective": 70489.87,
+    "rows": {
+      "2024": {
+        "co2_mt": 27.9912,
+        "intensity": 3.3323,
+        "demand_mt": 8.4,
+        "cost": 3092.9
+      },
+      "2030": {
+        "co2_mt": 21.6317,
+        "intensity": 1.5451,
+        "demand_mt": 14.0,
+        "cost": 5177.0
+      },
+      "2050": {
+        "co2_mt": 15.1102,
+        "intensity": 0.2851,
+        "demand_mt": 53.0,
+        "cost": 13562.0
+      },
+      "2070": {
+        "co2_mt": 7.4651,
+        "intensity": 0.1224,
+        "demand_mt": 61.0,
+        "cost": 15267.3
+      }
+    }
+  },
+  "INT-05 GEI-aligned NZS biomass phase-out": {
+    "status": "ok",
+    "objective": 58251.27,
+    "rows": {
+      "2024": {
+        "co2_mt": 27.9912,
+        "intensity": 3.3323,
+        "demand_mt": 8.4,
+        "cost": 3092.9
+      },
+      "2030": {
+        "co2_mt": 17.3979,
+        "intensity": 1.2427,
+        "demand_mt": 14.0,
+        "cost": 4772.4
+      },
+      "2050": {
+        "co2_mt": 6.761,
+        "intensity": 0.1276,
+        "demand_mt": 53.0,
+        "cost": 8845.7
+      },
+      "2070": {
+        "co2_mt": 1.0875,
+        "intensity": 0.0178,
+        "demand_mt": 61.0,
+        "cost": 8032.7
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+Sector,Route_ID,CO2_scope,CO2_type,EF_value,EF_unit,EF_year,Provenance,Source,Notes
+Steel,BF-BOF,Scope1,Combustion CO2 - coking coal,2.42,tCO2/t coal,2024,FROZEN_EXTERNAL,IPCC 2006 Table 1.4,Coking coal 25.8 GJ/t × 93.8 kgCO2/GJ
+Steel,BF-BOF,Scope1,Process CO2 - flux calcination,0.045,tCO2/t HM,2024,EXTERNAL,World Steel 2022,Minor relative to coal combustion
+Steel,Coal-DRI-EAF,Scope1,Combustion CO2,2.42,tCO2/t coal,2024,FROZEN_EXTERNAL,IPCC 2006 Table 1.4,Coal-DRI uses 1.06 t/t → 2.57 tCO2/t steel
+Steel,H2-DRI-EAF,Scope1,Process CO2 - H2 combustion,0.0,tCO2/kg H2,2024,FROZEN_EXTERNAL,Green H2 has zero combustion CO2,H2 feedstock CO2 from production (upstream)
+Steel,H2-DRI-EAF,Scope2,Electricity,varies,tCO2/kWh,2024,EXTERNAL,CEA 2022,Grid EI trajectory applied
+Steel,Scrap-EAF,Scope2,Electricity,varies,tCO2/kWh,2024,EXTERNAL,CEA 2022,Scrap-EAF 90% electricity CO2
+Steel,ALL,Scope1,Grid CO2 baseline,0.00071,tCO2/kWh,2024,EXTERNAL,CEA CO2 Baseline Database v17 2022,Declining with RE rollout
+Cement,Coal-OPC,Scope1,Process CO2 - calcination,0.525,tCO2/kg clinker,2024,FROZEN_EXTERNAL,CaCO3→CaO+CO2; MW 44/100=0.44×stoich,Cannot be avoided by fuel switching; CCUS only
+Cement,Coal-OPC,Scope1,Combustion CO2 - coal,0.0942,tCO2/GJ,2024,FROZEN_EXTERNAL,IPCC 2006 Table 1.4 bituminous,Thermal SEC 3.3 GJ/t clinker baseline
+Cement,Coal-LC3,Scope1,Process CO2 - calcination (reduced),0.263,tCO2/t cement,2024,PROJECT_PROPOSAL,0.50 clinker factor × 0.525,LC3 has 45% lower clinker factor than OPC
+Cement,CCUS-Blended,Scope1,Post-capture residual CO2,0.0525,tCO2/t cement,2030,PROJECT_PROPOSAL,10% slip on 0.525 process CO2,Capture rate 90%; residual process CO2
+Cement,ALL,Scope2,Grid electricity,0.00071,tCO2/kWh,2024,EXTERNAL,CEA 2022,~80-100 kWh/t cement; minor vs process CO2
+Cement,ALL,Scope1,SCM impact (fly ash/slag),0.0,tCO2/t SCM,2024,FROZEN_EXTERNAL,Fly ash and slag = zero process CO2 (by-products),SCM reduces clinker share → lower process CO2
+Aluminium,CoalPP-Primary,Scope1,Captive coal power,0.00120,tCO2/kWh,2024,EXTERNAL,CEA 2022 sub-category coal PP,14500 kWh/t → 17.4 tCO2/t Al
+Aluminium,GridPP-Primary,Scope2,Grid electricity,0.00071,tCO2/kWh,2024,EXTERNAL,CEA 2022,14000 kWh/t → 9.9 tCO2/t Al (2024)
+Aluminium,RE-Primary,Scope2,Dedicated RE,0.0,tCO2/kWh,2027+,FROZEN_EXTERNAL,Zero-carbon electricity by design,13500 kWh/t → 0 scope 2 CO2
+Aluminium,ALL,Scope1,PFC emissions - CF4 (GWP100),6630,GWP,2024,FROZEN_EXTERNAL,IPCC AR5 CF4 GWP100=6630,Anode effect duration × frequency × CF4 EF
+Aluminium,CoalPP-Primary,Scope1,PFC tCO2e per t Al,1.8,tCO2e/t Al,2024,EXTERNAL,IPCC 2006 Vol.3 Ch.4 Table 4.1,Söderberg/older prebake
+Aluminium,GridPP-Primary,Scope1,PFC tCO2e per t Al,0.8,tCO2e/t Al,2024,EXTERNAL,IPCC 2006; better anode control,Better technology than Söderberg
+Aluminium,Inert-Anode,Scope1,PFC - zero (no anode effects),0.0,tCO2e/t Al,2035+,FROZEN_EXTERNAL,Inert anode → O2 product not CO2,Eliminates anode effects entirely
+Aluminium,ALL,Scope1,Anode carbon CO2,0.0942,tCO2/GJ carbon,2024,FROZEN_EXTERNAL,C → CO2; anode ~0.4 t/t Al,Conventional: 1.5-1.6 tCO2/t Al from anode
+Fertiliser,NG-SMR,Scope1,Process CO2 - SMR reaction,1.65,tCO2/t NH3,2024,EXTERNAL,IEA Ammonia Technology Roadmap 2021,CH4 + H2O → CO + 3H2; CO2 from WGS
+Fertiliser,NG-SMR,Scope1,Combustion CO2 - reformer heating,0.25,tCO2/t NH3,2024,EXTERNAL,IEA 2022; split per Roadmap,Total SMR 1.9 t/t; process 1.65 + comb 0.25
+Fertiliser,Coal-Gasif,Scope1,Total CO2 - gasification,2.90,tCO2/t NH3,2024,EXTERNAL,IEA 2022; coal C:H ratio penalty,Coal → syngas higher CO2 than CH4 SMR
+Fertiliser,Green-H2,Scope1,Process CO2 - zero carbon feedstock,0.0,tCO2/t NH3,2027+,FROZEN_EXTERNAL,H2 from electrolysis has no carbon,Scope 3 depends on RE EI
+Fertiliser,ALL,Scope1_credit,Urea CO2 sequestration,0.733,tCO2/t urea,2024,FROZEN_EXTERNAL,CO2+2NH3→urea; MW 44/60=0.733,CO2 is FEEDSTOCK for urea; net credit on emissions
+Fertiliser,ALL,Scope1,N fraction NH3,0.823,t N / t NH3,2024,FROZEN_EXTERNAL,14/17=0.823,Converts NH3 to nutrient N for demand matching
+Textile,Coal-Conventional,Scope1,Coal combustion steam,0.0942,tCO2/GJ,2024,FROZEN_EXTERNAL,IPCC 2006 Table 1.4 bituminous,16 GJ/t × 0.0942 = 1.51 tCO2/t fibre
+Textile,Gas-Transition,Scope1,Gas combustion steam,0.0561,tCO2/GJ,2024,FROZEN_EXTERNAL,IPCC 2006 Table 1.4 natural gas,14.5 GJ/t × 0.0561 = 0.81 tCO2/t fibre
+Textile,Biomass-Cogen,Scope1,Biomass combustion,0.0,tCO2/GJ,2024,FROZEN_EXTERNAL,IPCC lifecycle: agri-residue biogenic CO2=0,Biogenic CO2 neutral (released CO2 was fixed by crop)
+Textile,RE-Electrified,Scope2,Blended RE+grid electricity,varies,tCO2/kWh,2026+,PROJECT_PROPOSAL,80% RE + 20% grid blend assumed,Grid fraction declines as RE share grows
+Textile,Green-H2-Steam,Scope1,H2 combustion,0.0,tCO2/kg H2,2030+,FROZEN_EXTERNAL,Green H2 combustion CO2=0 (no carbon),H2+0.5O2→H2O; zero carbon combustion products

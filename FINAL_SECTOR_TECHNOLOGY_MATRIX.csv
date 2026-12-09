@@ -1,0 +1,28 @@
+Sector,Route_ID,Route_Label,Existing_Mt_yr,Capex_USD_per_t,FOM_USD_per_t_yr,VOM_USD_per_t,Availability,Lifetime_yr,Lead_years,Start_year,WACC_premium,Max_ramp_Mt_yr,Fossil_decline,Capex_Provenance,Notes
+Steel,BF-BOF,Blast Furnace Basic Oxygen Furnace,80.0,73.0,68.0,130.0,0.90,30,4,2024,0.0,5.0,False,EXTERNAL,Dominant route 2024; coking coal 0.89 t/t
+Steel,Coal-DRI-EAF,Coal DRI Electric Arc Furnace,14.0,68.0,63.0,125.0,0.90,25,3,2024,0.0,5.0,False,EXTERNAL,Corex/Finex type; coal 1.06 t/t
+Steel,Coal-DRI-IF,Coal DRI Induction Furnace,78.0,50.0,45.0,110.0,0.90,20,2,2024,0.0,5.0,False,PROJECT_PROPOSAL,India-specific; lowest CAPEX
+Steel,NG-DRI-EAF,Natural Gas DRI Electric Arc Furnace,12.0,75.0,70.0,120.0,0.90,25,3,2024,0.0,3.0,False,EXTERNAL,MIDREX type; gas 10.5 GJ/t
+Steel,H2-DRI-EAF,Hydrogen DRI Electric Arc Furnace,0.0,64.2,60.0,115.0,0.85,25,4,2027,0.02,2.0,False,PROJECT_PROPOSAL,Green H2 feedstock; CAPEX highly uncertain
+Steel,Scrap-EAF,Scrap Electric Arc Furnace,24.0,89.0,85.0,140.0,0.92,20,2,2024,-0.01,3.0,False,EXTERNAL,Scrap intensity 1.08 t/t; supply constrained
+Cement,Coal-OPC,Coal Ordinary Portland Cement,280.0,85.0,12.0,30.0,0.90,30,1,2024,0.0,0.0,True,EXTERNAL,Clinker factor 0.92; baseline India
+Cement,Coal-Blended,Coal Blended Cement (fly ash/slag),60.0,88.0,13.0,30.0,0.90,30,1,2024,0.0,5.0,False,EXTERNAL,Clinker factor 0.70; SCM supply constrained
+Cement,Coal-LC3,Limestone Calcined Clay Cement,5.0,105.0,15.0,35.0,0.90,25,2,2026,0.005,3.0,False,PROJECT_PROPOSAL,Clinker factor 0.50; lowest CO2 non-CCUS
+Cement,AltFuel-Blended,Alternative Fuel Blended Cement,15.0,95.0,14.0,32.0,0.88,25,2,2024,0.0,3.0,False,EXTERNAL,Alt fuel fraction 0.30 (waste/biomass)
+Cement,CCUS-Blended,CCUS Blended Cement,0.0,250.0,30.0,50.0,0.85,25,4,2030,0.01,2.0,False,PROJECT_PROPOSAL,90% capture rate; process CO2 captured
+Aluminium,CoalPP-Primary,Captive Coal Power Primary,3.2,2800.0,280.0,85.0,0.90,30,4,2024,0.0,0.0,True,EXTERNAL,14500 kWh/t Al; EI 1.20 kgCO2/kWh
+Aluminium,GridPP-Primary,Grid Power Primary,0.9,2600.0,260.0,85.0,0.90,30,4,2024,0.0,0.3,False,EXTERNAL,14000 kWh/t Al; grid EI declines
+Aluminium,RE-Primary,Renewable Power Primary,0.0,3400.0,320.0,90.0,0.85,25,4,2027,0.01,0.3,False,PROJECT_PROPOSAL,13500 kWh/t Al; zero scope 2 CO2
+Aluminium,Inert-Anode,Inert Anode Primary,0.0,4200.0,380.0,95.0,0.80,25,5,2035,0.02,0.15,False,PROJECT_PROPOSAL,Zero anode CO2; commercial 2035+
+Aluminium,Secondary-Al,Secondary Aluminium Scrap,0.8,380.0,45.0,60.0,0.92,20,1,2024,-0.01,0.5,False,EXTERNAL,700 kWh/t Al; scrap supply constrained
+Fertiliser,NG-SMR,Natural Gas SMR,8.5,650.0,65.0,30.0,0.92,25,3,2024,0.0,0.3,False,EXTERNAL,Gas 32.5 GJ/t NH3; process CO2 1.65 t/t
+Fertiliser,Coal-Gasif,Coal Gasification,4.2,900.0,90.0,40.0,0.88,25,4,2024,0.0,0.0,True,EXTERNAL,Coal 1.45 t/t NH3; CO2 2.9 t/t (retire)
+Fertiliser,NG-SMR-CCS,SMR with CCS,0.0,780.0,80.0,40.0,0.90,25,4,2028,0.005,0.4,False,PROJECT_PROPOSAL,90% capture; net CO2 0.43 t/t NH3
+Fertiliser,Green-H2,Green Hydrogen Ammonia,0.02,1600.0,150.0,50.0,0.85,20,3,2027,0.02,0.5,False,PROJECT_PROPOSAL,10500 kWh/t NH3; near-zero process CO2
+Fertiliser,Biomass-Reform,Biomass Reforming,0.0,1100.0,110.0,60.0,0.80,20,3,2030,0.015,0.3,False,EXTERNAL_PENDING,Biomass supply constrained
+Textile,Coal-Conventional,Coal Boiler Conventional,8.0,120.0,18.0,40.0,0.90,20,1,2024,0.0,0.0,True,EXTERNAL_PENDING,16 GJ coal/t; 2800 kWh/t fibre
+Textile,Gas-Transition,Natural Gas Boiler,0.8,140.0,20.0,45.0,0.92,20,1,2024,0.0,0.5,False,EXTERNAL_PENDING,14.5 GJ gas/t fibre
+Textile,Biomass-Cogen,Biomass Cogeneration,0.3,200.0,28.0,55.0,0.85,20,2,2024,0.005,0.4,False,EXTERNAL_PENDING,18 GJ biomass/t; biogenic CO2=0
+Textile,RE-Electrified,RE + Electric Heat,0.1,350.0,35.0,50.0,0.90,20,2,2026,0.005,0.5,False,EXTERNAL_PENDING,6500 kWh/t fibre all-electric
+Textile,Green-H2-Steam,Green H2 Industrial Steam,0.0,450.0,45.0,60.0,0.88,20,3,2030,0.015,0.3,False,PROJECT_PROPOSAL,280 kg H2/t fibre for steam
+Textile,Circular-Fibre,Recycled Fibre Circular,0.2,280.0,30.0,70.0,0.88,20,2,2024,0.01,0.3,False,EXTERNAL_PENDING,3200 kWh/t; recycled supply constrained

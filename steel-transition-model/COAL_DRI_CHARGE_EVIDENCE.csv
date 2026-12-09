@@ -1,0 +1,2 @@
+evidence_id,population,route,value_dri_share,value_scrap_share,other_shares,unit,year,scope,source,source_org,page_or_table,provenance,confidence,notes
+CDRI_GSI_IF_national,national standalone IF,Coal-DRI-IF,0.59,0.41,0,share of metallic charge,2023-24,"Standalone IF units, national; ~90% of coal-DRI output + 68% of scrap consumed by IFs","MoS 'Greening the Steel Sector in India' (2025) p.30, Fig 1.9 + Table 1.2(b)",Ministry of Steel,Table 1.2(b) p.30-31,FROZEN_EXTERNAL,HIGH,Official national route-level reference (SC-16)

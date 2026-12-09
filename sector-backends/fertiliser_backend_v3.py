@@ -204,6 +204,13 @@ def build_lp(sc: str, overrides: Dict[str, Any]) -> Tuple[np.ndarray, lil_matrix
     biomass_cap_mult   = float(overrides.get("biomass_cap_mult", 1.0))
     h2_cost_ov         = overrides.get("h2_cost")
     pli_active         = bool(overrides.get("pli_active", True))
+    # ── Research extension (four-sector research phase, 2026-10-26) ──
+    # h2_supply_cap_mt_nh3: {year_str: Mt NH3} cumulative installed-capacity
+    # ceiling on the Green-H2 route only, distinct from the generic
+    # max_ramp_mt_yr build-rate limit every route already has. Mirrors
+    # steel's h2_supply_cap mechanism. Default: None (no ceiling, unchanged
+    # behaviour — Green-H2 remains constrained only by max_ramp_mt_yr).
+    h2_supply_cap_traj = overrides.get("h2_supply_cap_mt_nh3")
 
     c   = np.zeros(NV)
     lb  = np.zeros(NV)
@@ -336,6 +343,9 @@ def build_lp(sc: str, overrides: Dict[str, Any]) -> Tuple[np.ndarray, lil_matrix
             cutoff = rc.get(f"cutoff_year_{sc.lower()}", None)
             if cutoff and y >= cutoff:
                 ub[_NCAP(ri, ti)] = 0.0
+            if rid == "Green-H2" and h2_supply_cap_traj:
+                cap_val = interp({str(k): float(v) for k, v in h2_supply_cap_traj.items()}, y)
+                ub[_CAP(ri, ti)] = min(ub[_CAP(ri, ti)], cap_val)
 
         if ti > 0:
             for ri, rid in enumerate(ROUTE_IDS):

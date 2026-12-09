@@ -1,0 +1,240 @@
+{
+  "RUN-0 CPS baseline": {
+    "status": "ok",
+    "objective": 115361.0,
+    "rows": {
+      "2024": {
+        "co2_mt": 40.6355,
+        "intensity": 2.3489,
+        "demand_mt": 17.3,
+        "cost": 6927.9,
+        "green_h2_mt": 0.0
+      },
+      "2030": {
+        "co2_mt": 39.5525,
+        "intensity": 1.9287,
+        "demand_mt": 20.51,
+        "cost": 9106.2,
+        "green_h2_mt": 0.0119
+      },
+      "2050": {
+        "co2_mt": 8.5442,
+        "intensity": 0.2739,
+        "demand_mt": 31.2,
+        "cost": 12830.8,
+        "green_h2_mt": 16.677
+      },
+      "2070": {
+        "co2_mt": 4.5356,
+        "intensity": 0.1142,
+        "demand_mt": 39.7,
+        "cost": 12198.0,
+        "green_h2_mt": 24.225
+      }
+    }
+  },
+  "RUN-0 NZS baseline": {
+    "status": "ok",
+    "objective": 108727.22,
+    "rows": {
+      "2024": {
+        "co2_mt": 40.6355,
+        "intensity": 2.3489,
+        "demand_mt": 17.3,
+        "cost": 6927.9,
+        "green_h2_mt": 0.0
+      },
+      "2030": {
+        "co2_mt": 35.8458,
+        "intensity": 1.7479,
+        "demand_mt": 20.51,
+        "cost": 9563.9,
+        "green_h2_mt": 1.7237
+      },
+      "2050": {
+        "co2_mt": 1.7974,
+        "intensity": 0.0576,
+        "demand_mt": 31.2,
+        "cost": 7303.9,
+        "green_h2_mt": 20.2666
+      },
+      "2070": {
+        "co2_mt": 2.9636,
+        "intensity": 0.0746,
+        "demand_mt": 39.7,
+        "cost": 4897.7,
+        "green_h2_mt": 24.225
+      }
+    }
+  },
+  "INT-02 IEA/CEEW-aligned (all-gas existing fleet)": {
+    "status": "ok",
+    "objective": 117695.49,
+    "rows": {
+      "2024": {
+        "co2_mt": 34.7125,
+        "intensity": 2.0065,
+        "demand_mt": 17.3,
+        "cost": 7317.9,
+        "green_h2_mt": 0.0
+      },
+      "2030": {
+        "co2_mt": 35.0857,
+        "intensity": 1.7109,
+        "demand_mt": 20.51,
+        "cost": 9520.5,
+        "green_h2_mt": 0.0119
+      },
+      "2050": {
+        "co2_mt": 8.5466,
+        "intensity": 0.2739,
+        "demand_mt": 31.2,
+        "cost": 12815.8,
+        "green_h2_mt": 16.7539
+      },
+      "2070": {
+        "co2_mt": 4.5356,
+        "intensity": 0.1142,
+        "demand_mt": 39.7,
+        "cost": 12198.0,
+        "green_h2_mt": 24.225
+      }
+    }
+  },
+  "INT-02b Partial-coal (conservative)": {
+    "status": "ok",
+    "objective": 117012.39,
+    "rows": {
+      "2024": {
+        "co2_mt": 36.4438,
+        "intensity": 2.1066,
+        "demand_mt": 17.3,
+        "cost": 7203.9,
+        "green_h2_mt": 0.0
+      },
+      "2030": {
+        "co2_mt": 36.3914,
+        "intensity": 1.7745,
+        "demand_mt": 20.51,
+        "cost": 9399.4,
+        "green_h2_mt": 0.0119
+      },
+      "2050": {
+        "co2_mt": 8.5248,
+        "intensity": 0.2732,
+        "demand_mt": 31.2,
+        "cost": 12819.2,
+        "green_h2_mt": 16.7327
+      },
+      "2070": {
+        "co2_mt": 4.5356,
+        "intensity": 0.1142,
+        "demand_mt": 39.7,
+        "cost": 12198.0,
+        "green_h2_mt": 24.225
+      }
+    }
+  },
+  "INT-03 H2 supply ceiling (IEA 25GW-implied, ~10.4 Mt by 2050)": {
+    "status": "ok",
+    "objective": 116812.78,
+    "rows": {
+      "2024": {
+        "co2_mt": 40.6355,
+        "intensity": 2.3489,
+        "demand_mt": 17.3,
+        "cost": 6927.9,
+        "green_h2_mt": 0.0
+      },
+      "2030": {
+        "co2_mt": 39.5525,
+        "intensity": 1.9287,
+        "demand_mt": 20.51,
+        "cost": 9106.2,
+        "green_h2_mt": 0.0119
+      },
+      "2050": {
+        "co2_mt": 12.0328,
+        "intensity": 0.3857,
+        "demand_mt": 31.2,
+        "cost": 12897.4,
+        "green_h2_mt": 8.84
+      },
+      "2070": {
+        "co2_mt": 13.3366,
+        "intensity": 0.3359,
+        "demand_mt": 39.7,
+        "cost": 17267.1,
+        "green_h2_mt": 8.84
+      }
+    }
+  },
+  "INT-03b H2 supply ceiling (IEA 30GW-implied, ~12.5 Mt by 2050)": {
+    "status": "ok",
+    "objective": 116571.26,
+    "rows": {
+      "2024": {
+        "co2_mt": 40.6355,
+        "intensity": 2.3489,
+        "demand_mt": 17.3,
+        "cost": 6927.9,
+        "green_h2_mt": 0.0
+      },
+      "2030": {
+        "co2_mt": 39.5525,
+        "intensity": 1.9287,
+        "demand_mt": 20.51,
+        "cost": 9106.2,
+        "green_h2_mt": 0.0119
+      },
+      "2050": {
+        "co2_mt": 11.2277,
+        "intensity": 0.3599,
+        "demand_mt": 31.2,
+        "cost": 12517.4,
+        "green_h2_mt": 10.625
+      },
+      "2070": {
+        "co2_mt": 11.8372,
+        "intensity": 0.2982,
+        "demand_mt": 39.7,
+        "cost": 16640.4,
+        "green_h2_mt": 10.625
+      }
+    }
+  },
+  "INT-05 No-CCTS-coverage ($0 throughout)": {
+    "status": "ok",
+    "objective": 108186.95,
+    "rows": {
+      "2024": {
+        "co2_mt": 40.6355,
+        "intensity": 2.3489,
+        "demand_mt": 17.3,
+        "cost": 6724.7,
+        "green_h2_mt": 0.0
+      },
+      "2030": {
+        "co2_mt": 39.5525,
+        "intensity": 1.9287,
+        "demand_mt": 20.51,
+        "cost": 8512.9,
+        "green_h2_mt": 0.0119
+      },
+      "2050": {
+        "co2_mt": 30.8213,
+        "intensity": 0.9879,
+        "demand_mt": 31.2,
+        "cost": 12929.0,
+        "green_h2_mt": 6.7874
+      },
+      "2070": {
+        "co2_mt": 20.023,
+        "intensity": 0.5044,
+        "demand_mt": 39.7,
+        "cost": 12101.4,
+        "green_h2_mt": 21.1984
+      }
+    }
+  }
+}

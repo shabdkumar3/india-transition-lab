@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Transition Lab — Technical Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* ── Reset & tokens ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #080B12;
+  --bg2:       #0F1320;
+  --bg3:       #141926;
+  --border:    #1A2035;
+  --border2:   rgba(255,255,255,.06);
+  --text:      #DCE4F2;
+  --muted:     rgba(220,228,242,.48);
+  --muted2:    rgba(220,228,242,.28);
+  --accent:    #3B6FE8;
+  --accent-lo: rgba(59,111,232,.1);
+  --accent-b:  rgba(59,111,232,.22);
+  --green:     #0EA472;
+  --green-lo:  rgba(14,164,114,.1);
+  --amber:     #F59E0B;
+  --amber-lo:  rgba(245,158,11,.1);
+  --orange:    #F97316;
+  --orange-lo: rgba(249,115,22,.1);
+  --red:       #EF4444;
+  --red-lo:    rgba(239,68,68,.1);
+  --purple:    #8B5CF6;
+  --purple-lo: rgba(139,92,246,.1);
+  --cyan:      #06B6D4;
+  --cyan-lo:   rgba(6,182,212,.1);
+
+  --c-steel:     #3B6FE8;
+  --c-cement:    #F59E0B;
+  --c-aluminium: #06B6D4;
+  --c-textile:   #8B5CF6;
+  --c-fertiliser:#0EA472;
+
+  --sidebar-w: 232px;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  display: flex;
+}
+
+/* ═══ SIDEBAR ═══ */
+#sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  z-index: 50; overflow-y: auto;
+  padding: 28px 0 40px;
+}
+.sb-logo {
+  padding: 0 22px 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.sb-logo-name {
+  font-family: var(--font-display);
+  font-size: 13px; font-weight: 800;
+  letter-spacing: .02em; color: var(--text);
+  line-height: 1.3;
+}
+.sb-logo-sub {
+  font-size: 10.5px; color: var(--muted);
+  margin-top: 3px; letter-spacing: .03em;
+}
+.sb-section-label {
+  font-size: 9.5px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted2);
+  padding: 0 22px 10px;
+}
+.sb-link {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 7px 22px;
+  font-size: 12px; color: var(--muted);
+  text-decoration: none; line-height: 1.4;
+  transition: color .15s, background .15s;
+  border-left: 2px solid transparent;
+  position: relative;
+}
+.sb-link:hover { color: var(--text); background: rgba(255,255,255,.03); }
+.sb-link.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-lo); }
+.sb-link .sn {
+  font-family: var(--font-mono); font-size: 9.5px;
+  color: var(--muted2); min-width: 20px; padding-top: 1px;
+}
+.sb-divider { height: 1px; background: var(--border); margin: 16px 0; }
+.sb-meta {
+  padding: 0 22px;
+  font-size: 10.5px; color: var(--muted2); line-height: 1.8;
+}
+.sb-meta strong { color: var(--muted); }
+
+/* ═══ MAIN ═══ */
+#main {
+  margin-left: var(--sidebar-w);
+  flex: 1; min-width: 0;
+  padding: 0 0 80px;
+}
+
+/* ── Top bar ── */
+#topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(8,11,18,.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.tb-title { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.tb-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge {
+  font-size: 10px; font-weight: 600; letter-spacing: .05em;
+  padding: 2px 9px; border-radius: 99px;
+  white-space: nowrap;
+}
+.badge-blue   { background: var(--accent-lo); color: var(--accent); border: 1px solid var(--accent-b); }
+.badge-green  { background: var(--green-lo);  color: var(--green);  border: 1px solid rgba(14,164,114,.25); }
+.badge-amber  { background: var(--amber-lo);  color: var(--amber);  border: 1px solid rgba(245,158,11,.25); }
+.badge-purple { background: var(--purple-lo); color: var(--purple); border: 1px solid rgba(139,92,246,.25); }
+.badge-gray   { background: rgba(255,255,255,.05); color: var(--muted); border: 1px solid var(--border2); }
+
+/* ── Section wrapper ── */
+.section {
+  padding: 72px 52px 60px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.section:last-of-type { border-bottom: none; }
+
+/* Big background number */
+.section::before {
+  content: attr(data-n);
+  position: absolute; top: 48px; right: 48px;
+  font-family: var(--font-display); font-size: 120px; font-weight: 800;
+  color: rgba(255,255,255,.025); line-height: 1;
+  user-select: none; pointer-events: none;
+  z-index: 0;
+}
+
+.section-inner { position: relative; z-index: 1; max-width: 860px; }
+
+.eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 10px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 800; line-height: 1.1;
+  text-wrap: balance; margin-bottom: 10px;
+  color: var(--text);
+}
+.section-subtitle {
+  font-size: 14px; color: var(--muted); line-height: 1.75;
+  max-width: 680px; margin-bottom: 36px;
+}
+.rule { width: 40px; height: 2px; background: var(--accent); border-radius: 1px; margin: 14px 0 32px; }
+
+/* ── Grid layouts ── */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.grid-wide { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; }
+@media(max-width: 900px) {
+  .grid2, .grid3, .grid4, .grid5, .grid-wide { grid-template-columns: 1fr; }
+  #sidebar { display: none; }
+  #main { margin-left: 0; }
+  .section { padding: 48px 24px 40px; }
+  #topbar { padding: 12px 24px; }
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px;
+  position: relative; overflow: hidden;
+}
+.card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--card-top, var(--accent));
+}
+.card-title { font-weight: 600; font-size: 13px; margin-bottom: 8px; }
+.card-body { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.card-num {
+  font-family: var(--font-mono); font-size: 30px; font-weight: 500;
+  color: var(--card-top, var(--accent)); line-height: 1;
+  margin-bottom: 4px;
+}
+.card-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 10px; }
+
+/* ── Stat card ── */
+.stat-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+.stat {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 18px 24px;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.stat-num {
+  font-family: var(--font-mono); font-size: 34px; font-weight: 500;
+  color: var(--accent); line-height: 1;
+}
+.stat-label { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+
+/* ── Math / equation block ── */
+.eq-block {
+  background: #050810; border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  font-family: var(--font-mono); font-size: 12.5px;
+  line-height: 2; color: #A8C4F8;
+  overflow-x: auto;
+  margin: 20px 0;
+}
+.eq-block .comment { color: #4A5568; }
+.eq-block .var     { color: #7DD3FC; }
+.eq-block .kw      { color: #F472B6; }
+.eq-block .num     { color: #86EFAC; }
+.eq-block .op      { color: #FCA5A5; }
+.eq-block .greek   { color: #C4B5FD; }
+.eq-caption {
+  font-size: 11.5px; color: var(--muted); margin-top: -14px; margin-bottom: 20px;
+  padding-left: 4px; font-style: italic;
+}
+
+/* ── Tables ── */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+thead tr { background: var(--bg3); }
+th {
+  text-align: left; padding: 10px 14px;
+  font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted);
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.03); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,.015); }
+.mono { font-family: var(--font-mono); font-size: 11.5px; color: var(--cyan); }
+
+/* ── Callout boxes ── */
+.callout {
+  border-radius: 8px; padding: 16px 20px; margin: 20px 0;
+  font-size: 13px; line-height: 1.7;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.callout.info   { background: var(--accent-lo); border: 1px solid var(--accent-b); }
+.callout.warn   { background: var(--orange-lo); border: 1px solid rgba(249,115,22,.25); }
+.callout.success{ background: var(--green-lo);  border: 1px solid rgba(14,164,114,.25); }
+.callout-icon   { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.callout-title  { font-weight: 600; margin-bottom: 4px; }
+.callout.info   .callout-title { color: var(--accent); }
+.callout.warn   .callout-title { color: var(--orange); }
+.callout.success .callout-title { color: var(--green); }
+.callout-body   { color: var(--muted); font-size: 12.5px; }
+
+/* ── Route cards ── */
+.route-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 20px 0; }
+.route-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px;
+  position: relative;
+  border-left: 3px solid var(--rc-color, var(--border));
+}
+.route-name { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+.route-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.6; }
+.route-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.route-tag {
+  font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px;
+  background: rgba(255,255,255,.05); color: var(--muted);
+  font-family: var(--font-mono);
+}
+.route-tag.hi { background: rgba(239,68,68,.1); color: #FCA5A5; }
+.route-tag.lo { background: rgba(14,164,114,.1); color: #6EE7B7; }
+.route-tag.mid{ background: rgba(245,158,11,.1); color: #FCD34D; }
+
+/* ── Scenario compare ── */
+.scenario-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+.scenario-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+}
+.sc-header {
+  padding: 14px 20px;
+  font-family: var(--font-display); font-weight: 800; font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+.sc-header.cps { background: rgba(59,111,232,.08); color: var(--accent); }
+.sc-header.nzs { background: rgba(14,164,114,.08); color: var(--green); }
+.sc-body { padding: 16px 20px; }
+.sc-row { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.03); font-size: 12.5px; }
+.sc-row:last-child { border-bottom: none; }
+.sc-key { color: var(--muted); }
+.sc-val { font-family: var(--font-mono); font-size: 12px; font-weight: 500; }
+.sc-val.cps-v { color: var(--accent); }
+.sc-val.nzs-v { color: var(--green); }
+
+/* ── Demand bar chart ── */
+.demand-chart { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+.dc-row { display: flex; align-items: center; gap: 12px; }
+.dc-label { font-size: 12px; color: var(--muted); width: 140px; flex-shrink: 0; text-align: right; }
+.dc-bar-wrap { flex: 1; height: 22px; background: rgba(255,255,255,.04); border-radius: 3px; overflow: hidden; position: relative; }
+.dc-bar { height: 100%; border-radius: 3px; display: flex; align-items: center; padding: 0 8px; transition: width .6s ease; }
+.dc-bar-val { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; white-space: nowrap; }
+.dc-pct { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted2); width: 48px; flex-shrink: 0; }
+
+/* ── Constraint table ── */
+.constraint-list { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+.constraint-row {
+  display: grid; grid-template-columns: 56px 1fr;
+  gap: 0; background: var(--bg2);
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+.constraint-id {
+  background: var(--accent-lo); border-right: 1px solid var(--accent-b);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+  color: var(--accent); padding: 14px 0;
+}
+.constraint-body { padding: 14px 18px; }
+.constraint-name { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.constraint-eq {
+  font-family: var(--font-mono); font-size: 11.5px; color: #A8C4F8;
+  background: rgba(0,0,0,.3); padding: 4px 8px; border-radius: 4px;
+  display: inline-block; margin: 4px 0 6px;
+}
+.constraint-why { font-size: 12px; color: var(--muted); }
+
+/* ── Source ref ── */
+.source-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin: 20px 0; }
+.source-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px 16px;
+}
+.source-tag {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+  color: var(--cyan); margin-bottom: 6px; display: block;
+}
+.source-title { font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+.source-desc { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
+/* ── Hero section ── */
+#hero {
+  padding: 80px 52px 64px;
+  background: radial-gradient(ellipse 100% 70% at 60% 0%, rgba(59,111,232,.07) 0%, transparent 65%),
+              radial-gradient(ellipse 60% 50% at 0% 100%, rgba(14,164,114,.04) 0%, transparent 60%),
+              var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 22px;
+}
+.hero-kicker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blink 2s ease infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.5vw, 54px);
+  font-weight: 800; line-height: 1.07; text-wrap: balance;
+  margin-bottom: 16px;
+  background: linear-gradient(145deg, #DCE4F2 40%, #7AA2F7);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-sub {
+  font-size: 15px; font-weight: 300; color: var(--muted);
+  max-width: 640px; line-height: 1.75; margin-bottom: 40px;
+}
+.hero-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 44px; }
+.hero-chip {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 14px;
+  font-size: 12px; font-weight: 500; color: var(--muted);
+}
+.hero-chip-icon { font-size: 14px; }
+.hero-big-stats { display: flex; gap: 0; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.hbs {
+  flex: 1; min-width: 120px;
+  padding: 20px 24px; border-right: 1px solid var(--border);
+  background: var(--bg2);
+}
+.hbs:last-child { border-right: none; }
+.hbs-num {
+  font-family: var(--font-mono); font-size: 38px; font-weight: 500;
+  color: var(--accent); line-height: 1;
+}
+.hbs-label { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+
+/* ── Sector tag ── */
+.sector-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 6px;
+  font-size: 12px; font-weight: 600;
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+/* ── Flow diagram ── */
+.flow { display: flex; align-items: center; gap: 0; flex-wrap: wrap; margin: 24px 0; }
+.flow-box {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 16px;
+  font-size: 12px; font-weight: 500; text-align: center;
+  flex-shrink: 0;
+}
+.flow-box .fb-top { font-size: 10px; color: var(--accent); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
+.flow-arrow {
+  padding: 0 8px; color: var(--muted2); font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* ── Caveats ── */
+.caveat-list { display: flex; flex-direction: column; gap: 14px; margin: 20px 0; }
+.caveat {
+  display: flex; gap: 16px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 20px;
+}
+.caveat-num {
+  font-family: var(--font-display); font-size: 22px; font-weight: 800;
+  color: var(--orange); flex-shrink: 0; line-height: 1; padding-top: 2px;
+  min-width: 24px;
+}
+.caveat-title { font-weight: 600; font-size: 13px; margin-bottom: 5px; }
+.caveat-body { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+/* ── Footer ── */
+#footer {
+  margin-left: var(--sidebar-w);
+  background: var(--bg2); border-top: 1px solid var(--border);
+  padding: 28px 52px;
+  font-size: 11.5px; color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  justify-content: space-between;
+}
+#footer strong { color: var(--text); }
+@media(max-width:900px){ #footer { margin-left: 0; padding: 24px; } }
+
+/* Inline code */
+code { font-family: var(--font-mono); font-size: 11.5px; background: rgba(255,255,255,.06); padding: 1px 6px; border-radius: 4px; color: var(--cyan); }
+
+/* pull-quote */
+.pull {
+  border-left: 3px solid var(--accent);
+  padding: 10px 20px; margin: 24px 0;
+  font-size: 14px; font-style: italic; color: var(--muted);
+  line-height: 1.8;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+<nav id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-name">India Transition Lab</div>
+    <div class="sb-logo-sub">Technical Briefing · September 2026</div>
+  </div>
+  <div class="sb-section-label">Contents</div>
+  <a class="sb-link active" href="#s0"><span class="sn">00</span> Overview</a>
+  <a class="sb-link" href="#s1"><span class="sn">§1</span> Project Overview</a>
+  <a class="sb-link" href="#s2"><span class="sn">§2</span> Model Architecture</a>
+  <a class="sb-link" href="#s3"><span class="sn">§3</span> Decision Variables</a>
+  <a class="sb-link" href="#s4"><span class="sn">§4</span> Objective Function</a>
+  <a class="sb-link" href="#s5"><span class="sn">§5</span> Key Constraints</a>
+  <a class="sb-link" href="#s6"><span class="sn">§6</span> Five Sectors & Routes</a>
+  <a class="sb-link" href="#s7"><span class="sn">§7</span> Techno-Economic Params</a>
+  <a class="sb-link" href="#s8"><span class="sn">§8</span> CPS vs NZS Scenarios</a>
+  <a class="sb-link" href="#s9"><span class="sn">§9</span> Demand Trajectories</a>
+  <a class="sb-link" href="#s10"><span class="sn">§10</span> Key Results</a>
+  <a class="sb-link" href="#s11"><span class="sn">§11</span> Data Sources</a>
+  <a class="sb-link" href="#s12"><span class="sn">§12</span> Limitations</a>
+  <div class="sb-divider"></div>
+  <div class="sb-meta">
+    <strong>Solver</strong> HiGHS 1.7.1 MILP<br>
+    <strong>Horizon</strong> 2024–2070<br>
+    <strong>Sectors</strong> 5 · Routes 26<br>
+    <strong>Frontend</strong> localhost:3010<br>
+    <strong>Reference</strong> NITI Vol.4 (2026)
+  </div>
+</nav>
+
+<!-- ═══════════════════════ MAIN ═══════════════════════ -->
+<div id="main">
+
+<!-- ── Top bar ── -->
+<div id="topbar">
+  <div class="tb-title">Technical Briefing &nbsp;·&nbsp; September 2026 &nbsp;·&nbsp; India Transition Lab — Complete Methodology</div>
+  <div class="tb-badges">
+    <span class="badge badge-blue">HiGHS 1.7.1</span>
+    <span class="badge badge-green">5 Sectors</span>
+    <span class="badge badge-amber">26 Routes</span>
+    <span class="badge badge-purple">2024–2070</span>
+    <span class="badge badge-gray">NITI Vol.4 (2026)</span>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="s0">
+<div id="hero">
+  <div class="hero-kicker"><span class="hero-kicker-dot"></span> Technical Briefing · September 2026</div>
+  <h1 class="hero-title">India Transition Lab —<br>Complete Methodology</h1>
+  <p class="hero-sub">A capacity-expansion LP/MILP model for India's industrial decarbonisation across 5 heavy-industry sectors, calibrated to NITI Aayog Sectoral Insights: Industry (Vol.&nbsp;4), <em>Scenarios Towards Viksit Bharat and Net Zero</em>, February 2026.</p>
+  <div class="hero-chips">
+    <div class="hero-chip"><span class="hero-chip-icon">⚙️</span> HiGHS 1.7.1 MILP Solver</div>
+    <div class="hero-chip"><span class="hero-chip-icon">🏭</span> 5 Sectors · 26 Routes</div>
+    <div class="hero-chip"><span class="hero-chip-icon">📅</span> 2024–2070 · Annual LP</div>
+    <div class="hero-chip"><span class="hero-chip-icon">🔀</span> CPS + NZS Scenarios</div>
+    <div class="hero-chip"><span class="hero-chip-icon">📄</span> NITI Aayog Vol.4 (2026)</div>
+  </div>
+  <div class="hero-big-stats">
+    <div class="hbs"><div class="hbs-num">5</div><div class="hbs-label">Industrial Sectors Modelled</div></div>
+    <div class="hbs"><div class="hbs-num">26</div><div class="hbs-label">Production Routes Total</div></div>
+    <div class="hbs"><div class="hbs-num">47</div><div class="hbs-label">Annual Time Steps (2024–2070)</div></div>
+    <div class="hbs"><div class="hbs-num">2</div><div class="hbs-label">Policy Scenarios (CPS &amp; NZS)</div></div>
+    <div class="hbs"><div class="hbs-num">4</div><div class="hbs-label">Demand Trajectories / Sector</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ §1 Project Overview ═══ -->
+<section class="section" id="s1" data-n="1">
+<div class="section-inner">
+  <div class="eyebrow">Section 1</div>
+  <h2 class="section-title">§1 &nbsp; Project Overview</h2>
+  <div class="rule"></div>
+  <p class="section-subtitle">India Transition Lab is an open-source techno-economic modelling tool that simulates how India's five most carbon-intensive industrial sectors can decarbonise between 2024 and 2070. The model is a Mixed-Integer Linear Program (MILP) — it chooses which production technologies to build, operate, and retire each year to minimise total system cost while meeting demand and (in the Net Zero Scenario) a CO₂ ceiling.</p>
+
+  <div class="callout info">
+    <div class="callout-icon">📄</div>
+    <div>
+      <div class="callout-title">Primary Reference</div>
+      <div class="callout-body">NITI Aayog (2026). <em>Sectoral Insights: Industry (Vol. 4). Scenarios Towards Viksit Bharat and Net Zero.</em> February 2026. Government of India, New Delhi. Provides sector-level demand projections, emission intensity pathways, and policy trajectories for CPS and NZS.</div>
+    </div>
+  </div>
+
+  <div class="grid5" style="margin: 28px 0;">
+    <div class="card" style="--card-top:var(--c-steel)">
+      <div class="card-num" style="font-size:22px;">⚙️</div>
+      <div class="card-title">Steel</div>
+      <div class="card-body">6 routes · Base 2024: 144 Mt/yr</div>
+    </div>
+    <div class="card" style="--card-top:var(--c-cement)">
+      <div class="card-num" style="font-size:22px;">🧱</div>
+      <div class="card-title">Cement</div>
+      <div class="card-body">5 routes · Base 2024: 395 Mt/yr</div>
+    </div>
+    <div class="card" style="--card-top:var(--c-aluminium)">
+      <div class="card-num" style="font-size:22px;">⚡</div>
+      <div class="card-title">Aluminium</div>
+      <div class="card-body">5 routes · Base 2024: 4.5 Mt/yr</div>
+    </div>
+    <div class="card" style="--card-top:var(--c-textile)">
+      <div class="card-num" style="font-size:22px;">🧵</div>
+      <div class="card-title">Textile</div>
+      <div class="card-body">5 routes · Base 2024: 19 Mt/yr</div>
+    </div>
+    <div class="card" style="--card-top:var(--c-fertiliser)">
+      <div class="card-num" style="font-size:22px;">🌿</div>
+      <div class="card-title">Fertiliser</div>
+      <div class="card-body">5 routes · Base 2024: 30.5 Mt urea</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ §2 Model Architecture ═══ -->
+<section class="section" id="s2" data-n="2">
+<div class="section-inner">
+  <div class="eyebrow">Section 2</div>
+  <h2 class="section-title">§2 &nbsp; Model Architecture</h2>
+  <div class="rule"></div>
+  <p class="section-subtitle">Each sector runs as an independent annual LP solved by the open-source HiGHS 1.7.1 MILP solver via Python/FastAPI backends. The five backends expose REST APIs consumed by a Next.js 16 frontend at port 3010.</p>
+
+  <div class="flow" style="flex-wrap:wrap; gap: 8px;">
+    <div class="flow-box"><div class="fb-top">Input</div>Demand (Mt/yr)<br>by year</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><div class="fb-top">LP Core</div>Capacity Expansion<br>NCAP · CAP · ACT</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><div class="fb-top">Solver</div>HiGHS 1.7.1<br>MILP · scipy</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><div class="fb-top">Output</div>Production Mix<br>by route, by year</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><div class="fb-top">Derived</div>CO₂ Trajectory<br>MtCO₂/yr + intensity</div>
+  </div>
+
+  <div class="callout info" style="margin-top:24px">
+    <div class="callout-icon">ℹ️</div>
+    <div>
+      <div class="callout-title">What "annual LP" means</div>
+      <div class="callout-body">The model runs a separate LP for every year from 2024 to 2070. Each year's LP receives the installed capacity from the previous year as a fixed input, then decides how much new capacity to add (NCAP) and how much to produce (ACT) on each route. This lets the model capture path-dependency — a coal plant built in 2028 is still there and generating returns in 2040.</div>
+    </div>
+  </div>
+
+  <div class="callout warn" style="margin-top:12px">
+    <div class="callout-icon">⚠️</div>
+    <div>
+      <div class="callout-title">Sector decoupling</div>
+      <div class="callout-body">The model is sector-decoupled — sectors do not compete for shared resources (electricity, H₂) within the LP. Shared resource prices are exogenous price trajectories. This is a deliberate scope boundary; real scarcity effects are captured through price sensitivity via the Lab interface.</div>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-top:28px">
+    <div class="card" style="--card-top:var(--accent)">
+      <div class="card-title">Python / FastAPI Backends</div>
+      <div class="card-body">One backend per sector. Each exposes <code>/api/run</code>, <code>/api/lab</code>, <code>/api/demand-trajectories</code>, <code>/health</code>. Config-driven via YAML with provenance tags on every parameter.</div>
+    </div>
+    <div class="card" style="--card-top:var(--green)">
+      <div class="card-title">HiGHS 1.7.1 MILP Solver</div>
+      <div class="card-body">Open-source LP/MILP solver. Accessed via <code>scipy.optimize.milp</code> or <code>highspy</code>. Solves each annual LP in &lt;1 second. Integer variables used for NCAP cutoff enforcement.</div>
+    </div>
+    <div class="card" style="--card-top:var(--purple)">
+      <div class="card-title">Next.js 16 Frontend</div>
+      <div class="card-body">Unified 5-sector app at port 3010. 11 pages: Home, Explorer, Lab, Demand, Technologies, Evidence, Compare, Health, Methodology. Tailwind v4 CSS.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ §3 Decision Variables ═══ -->
+<section class="section" id="s3" data-n="3">
+<div class="section-inner">
+  <div class="eyebrow">Section 3</div>
+  <h2 class="section-title">§3 &nbsp; Decision Variables</h2>
+  <div class="rule"></div>
+  <p class="section-subtitle">For each route <em>r</em> and time period <em>t</em>, the model solves for three sets of decision variables:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>Notation</th><th>Unit</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>New Capacity</strong></td>
+          <td class="mono">NCAP[r, t]</td>
+          <td>Mt/yr</td>
+          <td>New production capacity added on route <em>r</em> in year <em>t</em>. Continuous ≥ 0.</td>
+        </tr>
+        <tr>
+          <td><strong>Installed Capacity</strong></td>
+          <td class="mono">CAP[r, t]</td>
+          <td>Mt/yr</td>
+          <td>Total operational capacity on route <em>r</em> at end of year <em>t</em>. Derived from NCAP minus retirements.</td>
+        </tr>
+        <tr>
+          <td><strong>Activity / Production</strong></td>
+          <td class="mono">ACT[r, t]</td>
+          <td>Mt/yr</td>
+          <td>Actual production on route <em>r</em> in year <em>t</em>. Bounded: <code>0 ≤ ACT ≤ CAP × utilisation</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="eq-block">
+<span class="comment">── Capacity balance (stock accounting) ──────────────────────────────</span>
+<span class="var">CAP</span>[r,t] <span class="op">=</span> <span class="var">CAP</span>[r,t<span class="op">−</span><span class="num">1</span>] <span class="op">+</span> <span class="var">NCAP</span>[r,t<span class="op">−</span>lead_time[r]] <span class="op">−</span> <span class="var">retire</span>[r,t]
+
+<span class="comment">── Retirement schedule ──────────────────────────────────────────────</span>
+<span class="var">retire</span>[r,t] <span class="op">=</span> capacity reaching end-of-life at period t
+             (exogenous schedule based on plant vintage + lifetime)
+
+<span class="comment">── Initial conditions ───────────────────────────────────────────────</span>
+<span class="var">CAP</span>[r,<span class="num">0</span>] <span class="op">=</span> initial installed capacity in 2024
+           (calibrated to NITI 2026 + JPC/IAI/CMA base-year data)
+  </div>
+  <div class="eq-caption">Lead time modelling: NCAP added in year t only becomes operational in year t + lead_time (3–5 years). This prevents the LP from deploying green technology overnight.</div>
+</div>
+</section>
+
+<!-- ═══ §4 Objective Function ═══ -->
+<section class="section" id="s4" data-n="4">
+<div class="section-inner">
+  <div class="eyebrow">Section 4</div>
+  <h2 class="section-title">§4 &nbsp; Objective Function — Minimise Total System Cost</h2>
+  <div class="rule"></div>
+  <p class="section-subtitle">The model minimises the net present value of total system cost across all routes and all years, capturing capital expenditure, variable operations, and carbon cost.</p>
+
+  <div class="eq-block">
+<span class="kw">minimise</span>  <span class="greek">Σ</span>_t <span class="greek">Σ</span>_r  <span class="var">discount</span>(t) <span class="op">×</span> [
+
+    <span class="var">CAPEX</span>[r]          <span class="op">×</span> <span class="var">NCAP</span>[r,t]            <span class="comment">← annualised capital cost (CRF applied)</span>
+  <span class="op">+</span> <span class="var">VOM</span>[r,t]           <span class="op">×</span> <span class="var">ACT</span>[r,t]             <span class="comment">← variable operating &amp; maintenance cost</span>
+  <span class="op">+</span> <span class="var">carbon_price</span>[t]   <span class="op">×</span> <span class="var">ef</span>[r,t]  <span class="op">×</span> <span class="var">ACT</span>[r,t]  <span class="comment">← CO₂ cost: price × intensity</span>
+  <span class="op">+</span> <span class="num">10_000_000</span>         <span class="op">×</span> <span class="var">slack</span>[t]             <span class="comment">← unmet demand penalty ($10M/t)</span>
+
+]
+
+<span class="comment">── Discount factor ──────────────────────────────────────────────────</span>
+<span class="var">discount</span>(t)  <span class="op">=</span>  <span class="num">1</span> / (<span class="num">1</span> <span class="op">+</span> <span class="var">WACC</span>)^(t <span class="op">−</span> <span class="num">2024</span>)
+<span class="var">WACC</span>         <span class="op">=</span>  <span class="num">0.08</span>  (India infrastructure financing: MoF 9–12% range, midpoint)
+
+<span class="comment">── Emission factor ──────────────────────────────────────────────────</span>
+<span class="var">ef</span>[r,t]      <span class="op">=</span>  <span class="var">ef_process</span>[r] <span class="op">+</span> <span class="var">ef_elec</span>[r] <span class="op">×</span> <span class="var">GEI</span>(t)
+             where  <span class="var">GEI</span>(t) = grid emission intensity [tCO₂/kWh], interpolated
+  </div>
+
+  <div class="grid2" style="margin-top:4px">
+    <div class="card" style="--card-top:var(--accent)">
+      <div class="card-title">CAPEX — Capital Expenditure</div>
+      <div class="card-body">One-time cost to build 1 Mt/yr of new capacity. Annualised over plant lifetime using a capital recovery factor (CRF). Typical ranges: ₹800–6,000 Cr per Mt/yr. Conventional BF-BOF is cheaper; green H₂ routes are 4–6× more expensive at today's costs but decline on learning curves.</div>
+    </div>
+    <div class="card" style="--card-top:var(--green)">
+      <div class="card-title">VOM — Variable O&amp;M Cost</div>
+      <div class="card-body">Per-tonne production cost: raw materials, energy, labour, maintenance. Dominated by fuel for fossil routes, electricity for electric routes, H₂ for green routes. Varies with resource price trajectories — iron ore, coking coal, natural gas, green H₂, grid electricity.</div>
+    </div>
+    <div class="card" style="--card-top:var(--orange)">
+      <div class="card-title">Carbon Price</div>
+      <div class="card-body">Penalises every tonne of CO₂ produced, making high-emission routes progressively more expensive. CPS: $5→$40/tCO₂ (PAT/NCEF trajectory). NZS: $10→$280/tCO₂ (IPCC SR1.5 NDC-compatible). Expressed in 2024 USD.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ §5 Key Constraints ═══ -->
+<section class="section" id="s5" data-n="5">
+<div class="section-inner">
+  <div class="eyebrow">Section 5</div>
+  <h2 class="section-title">§5 &nbsp; Key Constraints</h2>
+  <div class="rule"></div>
+  <p class="section-subtitle">Six constraint families bound the LP solution space. Together they enforce physical feasibility, policy compliance, and realistic deployment rates.</p>
+
+  <div class="constraint-list">
+    <div class="constraint-row">
+      <div class="constraint-id">C1</div>
+      <div class="constraint-body">
+        <div class="constraint-name">Demand balance</div>
+        <div class="constraint-eq">Σ_r ACT[r,t] + slack[t] ≥ demand[t]</div>
+        <div class="constraint-why">India's demand must be met every year. Shortfall is allowed at a $10M/t penalty — effectively never chosen but prevents infeasibility when ramp constraints bind in early years.</div>
+      </div>
+    </div>
+    <div class="constraint-row">
+      <div class="constraint-id">C2</div>
+      <div class="constraint-body">
+        <div class="constraint-name">Capacity utilisation</div>
+        <div class="constraint-eq">ACT[r,t] ≤ CAP[r,t] × util[r]</div>
+        <div class="constraint-why">Plants cannot produce more than installed capacity × utilisation rate (0.80–0.95 depending on route). Reflects planned maintenance downtime and operational flexibility.</div>
+      </div>
+    </div>
+    <div class="constraint-row">
+      <div class="constraint-id">C3</div>
+      <div class="constraint-body">
+        <div class="constraint-name">Ramp rate</div>
+        <div class="constraint-eq">NCAP[r,t] ≤ max_ramp[r]</div>
+        <div class="constraint-why">New capacity addition is bounded by construction rate. H₂-DRI can only scale 0.3 Mt/yr per year — you cannot build 50 Mt overnight. Derived from project pipeline data, EPC contractor capacity, and equipment supply chains.</div>
+      </div>
+    </div>
+    <div class="constraint-row">
+      <div class="constraint-id">C4</div>
+      <div class="constraint-body">
+        <div class="constraint-name">CO₂ ceiling — NZS only</div>
+        <div class="constraint-eq">Σ_r ef[r,t] × ACT[r,t] ≤ CO₂_ceiling[t]</div>
+        <div class="constraint-why">In NZS, total sector emissions cannot exceed NITI 2026's net-zero pathway ceiling at 2069. This is an inequality — the model may do better (lower emissions), not worse. Ceiling is binding only when cost-optimal would otherwise exceed it.</div>
+      </div>
+    </div>
+    <div class="constraint-row">
+      <div class="constraint-id">C5</div>
+      <div class="constraint-body">
+        <div class="constraint-name">Fossil decline (monotonic production)</div>
+        <div class="constraint-eq">ACT[r,t] ≤ ACT[r,t−1]  ∀ r with fossil_decline:true</div>
+        <div class="constraint-why">Once fossil production starts declining, it cannot re-emerge. Prevents the LP from cycling fossil routes back up when clean alternatives are temporarily ramp-limited. Enforces physically realistic, one-directional transition pathways.</div>
+      </div>
+    </div>
+    <div class="constraint-row">
+      <div class="constraint-id">C6</div>
+      <div class="constraint-body">
+        <div class="constraint-name">NCAP cutoff — no new fossil builds</div>
+        <div class="constraint-eq">NCAP[r,t] = 0  for t ≥ cutoff_year[r]</div>
+        <div class="constraint-why">New fossil capacity additions are blocked after a policy cutoff year (e.g., no new BF-BOF plants after 2024 in NZS; Coal-Gasif fertiliser after 2028 in NZS / 2030 in CPS). Prevents lock-in of stranded assets with 25-year lifetimes.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warn" style="margin-top:24px">
+    <div class="callout-icon">⚠️</div>
+    <div>
+      <div class="callout-title">Why the fossil-decline constraint (C5) is essential</div>
+      <div class="callout-body">Without C5, the LP can exploit a mathematical artefact: when clean alternatives are ramp-limited in a high-demand year, the solver may rebuild fossil capacity that had been phased down, then phase it down again later — BF-BOF cycling was observed and resolved this way. The monotonic constraint closes this loophole and ensures physically realistic pathways.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ §6 Five Sectors & Routes ═══ -->
+<section class="section" id="s6" data-n="6">
+<div class="section-inner">
+  <div class="eyebrow">Section 6</div>
+  <h2 class="section-title">§6 &nbsp; Five Sectors &amp; Their Production Routes</h2>
+  <div class="rule"></div>
+
+  <!-- STEEL -->
+  <div style="margin-bottom:36px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div class="sector-tag" style="background:rgba(59,111,232,.1);color:var(--c-steel);border-color:rgba(59,111,232,.2)">⚙️ Steel — 6 Routes</div>
+      <span style="font-size:12.5px;color:var(--muted)">Base 2024: 144 Mt/yr · avg 2.54 tCO₂/t · BF-BOF ≈ 70% share (JPC 2024)</span>
+    </div>
+    <div class="route-grid">
+      <div class="route-card" style="--rc-color:var(--red)">
+        <div class="route-name">BF-BOF</div>
+        <div class="route-desc">Blast Furnace → Basic Oxygen Furnace. Coking coal + iron ore. ~70% of India's steel in 2024.</div>
+        <div class="route-tags"><span class="route-tag hi">CO₂: 2.54 t/t</span><span class="route-tag">NCAP cutoff: 2024</span><span class="route-tag">fossil</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--cyan)">
+        <div class="route-name">Scrap-EAF</div>
+        <div class="route-desc">Electric Arc Furnace using scrap steel. Grid electricity. Low emissions if grid is clean. Scrap-limited.</div>
+        <div class="route-tags"><span class="route-tag mid">CO₂: 0.4–0.9 t/t</span><span class="route-tag">scrap cap applied</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--red)">
+        <div class="route-name">Coal-DRI-EAF</div>
+        <div class="route-desc">Coal-based Direct Reduced Iron → EAF. Transition route. High process emissions.</div>
+        <div class="route-tags"><span class="route-tag hi">CO₂: ~2.5 t/t</span><span class="route-tag">fossil_decline</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--amber)">
+        <div class="route-name">NG-DRI-EAF</div>
+        <div class="route-desc">Natural Gas DRI → EAF. Cleaner than coal-DRI. MIDREX / HYL process. Bridge technology.</div>
+        <div class="route-tags"><span class="route-tag mid">CO₂: ~1.4 t/t</span><span class="route-tag">fossil_decline</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--green)">
+        <div class="route-name">H₂-DRI-EAF</div>
+        <div class="route-desc">Green Hydrogen DRI → EAF. Near-zero CO₂ at scale. High CAPEX today; learning curve steep.</div>
+        <div class="route-tags"><span class="route-tag lo">CO₂: 0.05 t/t</span><span class="route-tag">ramp: 0.3 Mt/yr</span><span class="route-tag">start: 2027</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--purple)">
+        <div class="route-name">BF-BOF-CCS</div>
+        <div class="route-desc">BF-BOF with 85–90% carbon capture and storage. Bridge technology for existing assets.</div>
+        <div class="route-tags"><span class="route-tag lo">CO₂: ~0.35 t/t</span><span class="route-tag">+30% CAPEX</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CEMENT -->
+  <div style="margin-bottom:36px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div class="sector-tag" style="background:rgba(245,158,11,.1);color:var(--c-cement);border-color:rgba(245,158,11,.2)">🧱 Cement — 5 Routes</div>
+      <span style="font-size:12.5px;color:var(--muted)">Base 2024: 395 Mt/yr · avg 0.62 tCO₂/t · Blended (PPC/PSC) ≈ 70%+ share</span>
+    </div>
+    <div class="route-grid">
+      <div class="route-card" style="--rc-color:var(--red)">
+        <div class="route-name">OPC (Ordinary Portland)</div>
+        <div class="route-desc">Standard clinker. Highest CO₂. Being phased out by blended cements across India.</div>
+        <div class="route-tags"><span class="route-tag hi">CO₂: ~0.85 t/t</span><span class="route-tag">fossil</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--amber)">
+        <div class="route-name">Blended (PPC / PSC)</div>
+        <div class="route-desc">Portland Pozzolana / Slag Cement. 70%+ of India's production. Lower clinker ratio (0.7–0.75).</div>
+        <div class="route-tags"><span class="route-tag mid">CO₂: ~0.62 t/t</span><span class="route-tag">dominant</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--amber)">
+        <div class="route-name">Alt-Fuel Kiln</div>
+        <div class="route-desc">Conventional kiln with waste/biomass fuel substitution. Reduces fuel CO₂. TSR 30–60%.</div>
+        <div class="route-tags"><span class="route-tag mid">CO₂: ~0.55 t/t</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--purple)">
+        <div class="route-name">Oxy-Fuel + CCS</div>
+        <div class="route-desc">Oxygen combustion enables pure CO₂ stream for capture. Captures process + fuel CO₂ (&gt;90%).</div>
+        <div class="route-tags"><span class="route-tag lo">CO₂: ~0.10 t/t</span><span class="route-tag">start: 2030</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--green)">
+        <div class="route-name">Geopolymer</div>
+        <div class="route-desc">No clinker — uses fly ash / slag + alkali activators. Near-zero process CO₂. Early commercial.</div>
+        <div class="route-tags"><span class="route-tag lo">CO₂: ~0.15 t/t</span><span class="route-tag">ramp limited</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALUMINIUM -->
+  <div style="margin-bottom:36px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div class="sector-tag" style="background:rgba(6,182,212,.1);color:var(--c-aluminium);border-color:rgba(6,182,212,.2)">⚡ Aluminium — 5 Routes</div>
+      <span style="font-size:12.5px;color:var(--muted)">Base 2024: 4.5 Mt/yr · avg 23.5 tCO₂/t (coal CPP) · NITI 2026 Vol.4; IAI 2024</span>
+    </div>
+    <div class="route-grid">
+      <div class="route-card" style="--rc-color:var(--red)">
+        <div class="route-name">Primary + Coal CPP</div>
+        <div class="route-desc">Hall-Héroult smelting + captive coal power plant. ~80% of India's production today.</div>
+        <div class="route-tags"><span class="route-tag hi">CO₂: 23.5 t/t</span><span class="route-tag">fossil_decline</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--amber)">
+        <div class="route-name">Primary + Grid</div>
+        <div class="route-desc">Smelting on grid electricity. Emissions track India's grid decarbonisation GEI(t) trajectory.</div>
+        <div class="route-tags"><span class="route-tag mid">CO₂: GEI-dependent</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--cyan)">
+        <div class="route-name">Primary + RE</div>
+        <div class="route-desc">Dedicated renewable energy PPA (solar/wind). Lowest primary-route CO₂. 24×7 supply challenge.</div>
+        <div class="route-tags"><span class="route-tag lo">CO₂: ~1.5 t/t</span><span class="route-tag">ramp: 0.6 Mt/yr</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--green)">
+        <div class="route-name">Secondary (Recycling)</div>
+        <div class="route-desc">Re-melting scrap aluminium. Uses 95% less energy than primary. Scrap-supply constrained.</div>
+        <div class="route-tags"><span class="route-tag lo">CO₂: ~0.5 t/t</span><span class="route-tag">scrap cap</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--purple)">
+        <div class="route-name">Inert Anode + RE</div>
+        <div class="route-desc">Novel inert anode eliminates anode CO₂ reactions. Commercialisation 2035+. Elysis technology.</div>
+        <div class="route-tags"><span class="route-tag lo">CO₂: ~0.2 t/t</span><span class="route-tag">start: 2035</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEXTILE -->
+  <div style="margin-bottom:36px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div class="sector-tag" style="background:rgba(139,92,246,.1);color:var(--c-textile);border-color:rgba(139,92,246,.2)">🧵 Textile — 5 Routes</div>
+      <span style="font-size:12.5px;color:var(--muted)">Base 2024: 19 Mt/yr · avg 3.8 tCO₂/t · Coal steam 65% energy share (TERI 2022)</span>
+    </div>
+    <div class="route-grid">
+      <div class="route-card" style="--rc-color:var(--red)">
+        <div class="route-name">Coal-Steam</div>
+        <div class="route-desc">Coal-fired steam + heat for processing. ~65% of India's textile energy today.</div>
+        <div class="route-tags"><span class="route-tag hi">CO₂: ~4.8 t/t</span><span class="route-tag">fossil_decline</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--amber)">
+        <div class="route-name">Gas-Transition</div>
+        <div class="route-desc">Natural gas replacing coal. Cleaner bridge but still fossil. Coal-to-gas fuel switch.</div>
+        <div class="route-tags"><span class="route-tag mid">CO₂: ~2.8 t/t</span><span class="route-tag">fossil_decline</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--amber)">
+        <div class="route-name">Grid-Electric</div>
+        <div class="route-desc">Electric heat pumps + motors on grid. Emissions fall with India's grid decarbonisation.</div>
+        <div class="route-tags"><span class="route-tag mid">CO₂: GEI-dependent</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--cyan)">
+        <div class="route-name">RE-Electric</div>
+        <div class="route-desc">Dedicated solar/wind electricity for textile processing. Near-zero direct emissions.</div>
+        <div class="route-tags"><span class="route-tag lo">CO₂: ~0.3 t/t</span><span class="route-tag">start: 2027</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--green)">
+        <div class="route-name">H₂-Thermal</div>
+        <div class="route-desc">Green hydrogen for high-temperature process heat. Replaces coal/gas boilers directly.</div>
+        <div class="route-tags"><span class="route-tag lo">CO₂: ~0.1 t/t</span><span class="route-tag">start: 2030</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FERTILISER -->
+  <div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div class="sector-tag" style="background:rgba(14,164,114,.1);color:var(--c-fertiliser);border-color:rgba(14,164,114,.2)">🌿 Fertiliser (Urea) — 5 Routes</div>
+      <span style="font-size:12.5px;color:var(--muted)">Base 2024: 30.5 Mt urea (= 17.3 Mt NH₃) · avg 2.5 tCO₂/t urea · Coal gasif. 60%, NG-SMR 40%</span>
+    </div>
+    <div class="callout info" style="margin-bottom:16px">
+      <div class="callout-icon">ℹ️</div>
+      <div>
+        <div class="callout-title">Unit note</div>
+        <div class="callout-body">Backend models in Mt NH₃/yr. Frontend displays Mt urea. Conversion: Mt NH₃ = Mt urea × 0.567 (stoichiometry: 2×17/60). All backend YAML anchors are in Mt NH₃.</div>
+      </div>
+    </div>
+    <div class="route-grid">
+      <div class="route-card" style="--rc-color:var(--red)">
+        <div class="route-name">Coal Gasification</div>
+        <div class="route-desc">Coal → syngas → ammonia → urea. ~60% of India's urea. Dominant in older plants.</div>
+        <div class="route-tags"><span class="route-tag hi">CO₂: 2.9 t/t NH₃</span><span class="route-tag">cutoff: 2028–2030</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--amber)">
+        <div class="route-name">NG-SMR</div>
+        <div class="route-desc">Natural gas Steam Methane Reforming → ammonia → urea. ~40% of India's urea (existing cap: 10.5 Mt NH₃).</div>
+        <div class="route-tags"><span class="route-tag mid">CO₂: 1.65 t/t NH₃</span><span class="route-tag">ramp: 0.8</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--purple)">
+        <div class="route-name">NG-SMR + CCS</div>
+        <div class="route-desc">NG-SMR with 90% carbon capture. Blue ammonia. Process CO₂ captured; combustion CO₂ not.</div>
+        <div class="route-tags"><span class="route-tag lo">CO₂: 0.41 t/t NH₃</span><span class="route-tag">start: 2028</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--cyan)">
+        <div class="route-name">Grid Electrolysis</div>
+        <div class="route-desc">Water electrolysis (grid) → green ammonia → urea. Emissions fall with grid EI over time.</div>
+        <div class="route-tags"><span class="route-tag mid">CO₂: GEI-dependent</span></div>
+      </div>
+      <div class="route-card" style="--rc-color:var(--green)">
+        <div class="route-name">Green-H₂-Urea</div>
+        <div class="route-desc">RE-powered electrolysis → green ammonia → urea synthesis (CO₂ fixed in product). Net CO₂ sink in NZS.</div>
+        <div class="route-tags"><span class="route-tag lo">CO₂: ≈ 0 (negative)</span><span class="route-tag">start: 2027</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ §7 Techno-Economic Parameters ═══ -->
+<section class="section" id="s7" data-n="7">
+<div class="section-inner">
+  <div class="eyebrow">Section 7</div>
+  <h2 class="section-title">§7 &nbsp; Key Techno-Economic Parameters</h2>
+  <div class="rule"></div>
+  <p class="section-subtitle">Every route is characterised by four parameter classes. All values are sourced from peer-reviewed literature and calibrated to Indian conditions. Parameters are stored in YAML configs with provenance tags on every field.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Symbol</th><th>Unit</th><th>Example Range</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Capital Expenditure</strong></td><td class="mono">CAPEX</td><td>₹ Cr / (Mt/yr)</td><td>800–6,000</td><td>IEA roadmaps; IEEFA; project data</td></tr>
+        <tr><td><strong>Variable O&amp;M</strong></td><td class="mono">VOM</td><td>₹/t product</td><td>4,000–18,000</td><td>NITI 2026; CEA; sector associations</td></tr>
+        <tr><td><strong>CO₂ Emission Factor</strong></td><td class="mono">ef[r,t]</td><td>tCO₂ / t product</td><td>0.05 – 23.5</td><td>worldsteel; IAI 2024; NITI 2026 Vol.4; GNR; IEA</td></tr>
+        <tr><td><strong>Plant Lifetime</strong></td><td class="mono">lifetime</td><td>years</td><td>20–35</td><td>Industry standard; IEA ETP</td></tr>
+        <tr><td><strong>Utilisation Rate</strong></td><td class="mono">util</td><td>fraction</td><td>0.80–0.92</td><td>CMA; JPC; worldsteel</td></tr>
+        <tr><td><strong>Max Ramp Rate</strong></td><td class="mono">max_ramp</td><td>Mt/yr per year</td><td>0.2–3.0</td><td>Construction pipelines; IEA NZE</td></tr>
+        <tr><td><strong>Lead Time</strong></td><td class="mono">lead_time</td><td>years</td><td>2–5</td><td>Industry project timelines; IEA</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="eq-block" style="margin-top:24px">
+<span class="comment">── Emission factor evolution (grid-connected routes) ─────────────────</span>
+<span class="var">ef</span>[r,t] <span class="op">=</span> <span class="var">ef_process</span>[r]  <span class="op">+</span>  <span class="var">ef_elec</span>[r] <span class="op">×</span> <span class="var">GEI</span>(t)
+
+<span class="comment">── Grid Emission Intensity trajectory ────────────────────────────────</span>
+<span class="var">GEI</span>(<span class="num">2024</span>) <span class="op">=</span> <span class="num">0.00071</span> tCO₂/kWh  (CEA National Electricity Plan 2023)
+<span class="var">GEI</span>(<span class="num">2070</span>) <span class="op">=</span> <span class="num">0.00001</span> tCO₂/kWh  (NZS — APS/RE-dominated trajectory)
+<span class="var">GEI</span>(<span class="num">2070</span>) <span class="op">=</span> <span class="num">0.00007</span> tCO₂/kWh  (CPS — STEPS trajectory)
+           Intermediate years: geometric interpolation between anchors
+  </div>
+
+  <div class="grid3" style="margin-top:8px">
+    <div class="card" style="--card-top:var(--accent)">
+      <div class="card-title">WACC — Cost of Capital</div>
+      <div class="card-body">8% applied to discount future costs to present value. Reflects India's infrastructure financing. Higher WACC penalises high-CAPEX green technologies more than fossil routes — making decarbonisation steeper in NPV terms than in undiscounted terms.</div>
+    </div>
+    <div class="card" style="--card-top:var(--green)">
+      <div class="card-title">PLI — Production-Linked Incentive</div>
+      <div class="card-body">Government PLI subsidies (NITI Green H₂ Mission, MNRE) modelled as CAPEX reduction of 15–25% for eligible routes in CPS and NZS from 2025 onward. Routes flagged <code>pli_eligible:true</code> receive the incentive.</div>
+    </div>
+    <div class="card" style="--card-top:var(--amber)">
+      <div class="card-title">Green Premium</div>
+      <div class="card-body">Revenue premium for low-carbon products (green steel, blue ammonia). Entered as a VOM credit for routes with <code>green_premium_eligible:true</code>. Rises from $0 (2024) to $150–250/t in NZS 2070 as EU CBAM and export markets price carbon.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ §8 CPS vs NZS Scenarios ═══ -->
+<section class="section" id="s8" data-n="8">
+<div class="section-inner">
+  <div class="eyebrow">Section 8</div>
+  <h2 class="section-title">§8 &nbsp; Two Policy Scenarios — CPS vs NZS</h2>
+  <div class="rule"></div>
+  <p class="section-subtitle">The model runs two scenarios defined by NITI Aayog (2026). The same LP structure runs both; only policy parameter values change. The difference in outcomes quantifies the policy gap.</p>
+
+  <div class="scenario-compare">
+    <div class="scenario-card">
+      <div class="sc-header cps">Scenario A &nbsp;·&nbsp; CPS &nbsp;·&nbsp; Current Policies Scenario</div>
+      <div class="sc-body">
+        <div class="sc-row"><span class="sc-key">CO₂ ceiling</span><span class="sc-val cps-v">Inactive</span></div>
+        <div class="sc-row"><span class="sc-key">Carbon price 2024</span><span class="sc-val cps-v">$5 / tCO₂</span></div>
+        <div class="sc-row"><span class="sc-key">Carbon price 2030</span><span class="sc-val cps-v">$15 / tCO₂</span></div>
+        <div class="sc-row"><span class="sc-key">Carbon price 2050</span><span class="sc-val cps-v">$65 / tCO₂</span></div>
+        <div class="sc-row"><span class="sc-key">Carbon price 2070</span><span class="sc-val cps-v">$110 / tCO₂</span></div>
+        <div class="sc-row"><span class="sc-key">Grid EI 2070</span><span class="sc-val cps-v">0.07 gCO₂/kWh</span></div>
+        <div class="sc-row"><span class="sc-key">NCAP fossil cutoff</span><span class="sc-val cps-v">Sector-specific</span></div>
+        <div class="sc-row"><span class="sc-key">H₂ price trajectory</span><span class="sc-val cps-v">$5 → $3 / kgH₂</span></div>
+        <div class="sc-row"><span class="sc-key">Fossil decline rule</span><span class="sc-val cps-v">Applied (C5)</span></div>
+        <div class="sc-row"><span class="sc-key">Green premium 2070</span><span class="sc-val cps-v">$150/t</span></div>
+      </div>
+    </div>
+    <div class="scenario-card">
+      <div class="sc-header nzs">Scenario B &nbsp;·&nbsp; NZS &nbsp;·&nbsp; Net Zero Scenario</div>
+      <div class="sc-body">
+        <div class="sc-row"><span class="sc-key">CO₂ ceiling</span><span class="sc-val nzs-v">Active at 2069</span></div>
+        <div class="sc-row"><span class="sc-key">Carbon price 2024</span><span class="sc-val nzs-v">$5 / tCO₂</span></div>
+        <div class="sc-row"><span class="sc-key">Carbon price 2030</span><span class="sc-val nzs-v">$30 / tCO₂</span></div>
+        <div class="sc-row"><span class="sc-key">Carbon price 2050</span><span class="sc-val nzs-v">$120 / tCO₂</span></div>
+        <div class="sc-row"><span class="sc-key">Carbon price 2070</span><span class="sc-val nzs-v">$185 / tCO₂</span></div>
+        <div class="sc-row"><span class="sc-key">Grid EI 2070</span><span class="sc-val nzs-v">0.01 gCO₂/kWh</span></div>
+        <div class="sc-row"><span class="sc-key">NCAP fossil cutoff</span><span class="sc-val nzs-v">Earlier cutoffs</span></div>
+        <div class="sc-row"><span class="sc-key">H₂ price trajectory</span><span class="sc-val nzs-v">$5 → $1 / kgH₂</span></div>
+        <div class="sc-row"><span class="sc-key">Fossil decline rule</span><span class="sc-val nzs-v">Applied (C5)</span></div>
+        <div class="sc-row"><span class="sc-key">Green premium 2070</span><span class="sc-val nzs-v">$250/t</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout info" style="margin-top:20px">
+    <div class="callout-icon">ℹ️</div>
+    <div>
+      <div class="callout-title">Carbon price source</div>
+      <div class="callout-body">CPS trajectory: PAT/NCEF scheme extended to 2070 (India's current carbon market). NZS trajectory: IPCC SR1.5 NDC-compatible pathway. Both in 2024 USD. The carbon cost enters the objective function as a penalty on every tonne of CO₂, making high-emission routes progressively more expensive and incentivising the LP to switch to clean alternatives as the carbon price rises.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ §9 Demand Trajectories ═══ -->
+<section class="section" id="s9" data-n="9">
+<div class="section-inner">
+  <div class="eyebrow">Section 9</div>
+  <h2 class="section-title">§9 &nbsp; Demand Trajectories — Four Scenarios per Sector</h2>
+  <div class="rule"></div>
+  <p class="section-subtitle">Demand is exogenous (not optimised). Four trajectories are provided per sector, representing different views of India's industrial growth to 2070. The model satisfies whichever is selected; the Lab interface allows real-time switching.</p>
+
+  <div class="table-wrap" style="margin-bottom:28px">
+    <table>
+      <thead><tr><th>Trajectory</th><th>Method</th><th>Steel 2070</th><th>Cement 2070</th><th>Aluminium 2070</th><th>Textile 2070</th><th>Fertiliser 2070</th><th>Credibility</th></tr></thead>
+      <tbody>
+        <tr><td><strong>NITI Vol.4</strong></td><td>Piecewise-linear between published anchors</td><td class="mono">821 Mt</td><td class="mono">1,985 Mt</td><td class="mono">38 Mt</td><td class="mono">61 Mt</td><td class="mono">70 Mt urea</td><td><span class="badge badge-green">Govt. primary</span></td></tr>
+        <tr><td><strong>Model-Fitted</strong></td><td>Historical CAGR with decade deceleration</td><td class="mono">669 Mt</td><td class="mono">960 Mt</td><td class="mono">31 Mt</td><td class="mono">57 Mt</td><td class="mono">60 Mt urea</td><td><span class="badge badge-blue">Data-driven</span></td></tr>
+        <tr><td><strong>India Policy</strong></td><td>NBS/PLI/food-security targets</td><td class="mono">750 Mt</td><td class="mono">1,100 Mt</td><td class="mono">34 Mt</td><td class="mono">58 Mt</td><td class="mono">60 Mt urea</td><td><span class="badge badge-amber">Policy-aligned</span></td></tr>
+        <tr><td><strong>International</strong></td><td>IFA/IEA/FAO conservative baseline</td><td class="mono">600 Mt</td><td class="mono">750 Mt</td><td class="mono">28 Mt</td><td class="mono">52 Mt</td><td class="mono">48 Mt urea</td><td><span class="badge badge-gray">Conservative</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="eq-block">
+<span class="comment">── Logistic S-curve (model-fitted, steel + others) ───────────────────</span>
+<span class="var">Q</span>(t) <span class="op">=</span> <span class="var">L</span> / (<span class="num">1</span> <span class="op">+</span> exp(<span class="op">−</span><span class="var">k</span> <span class="op">×</span> (t <span class="op">−</span> <span class="var">t₀</span>)))
+
+where:
+  <span class="var">L</span>   <span class="op">=</span> saturation level (upper asymptote, Mt/yr)
+  <span class="var">k</span>   <span class="op">=</span> growth rate (steepness of the S-curve)
+  <span class="var">t₀</span>  <span class="op">=</span> inflection year (midpoint of rapid growth phase)
+
+<span class="comment">── Steel example ─────────────────────────────────────────────────────</span>
+  <span class="var">L</span>   <span class="op">=</span> <span class="num">900</span> Mt/yr  (saturation ceiling)
+  <span class="var">k</span>   <span class="op">=</span> <span class="num">0.059</span>      (fitted to 1990–2024 historical data)
+  <span class="var">t₀</span>  <span class="op">=</span> <span class="num">2052</span>       (inflection: peak annual growth rate)
+  </div>
+
+  <!-- Visual bar chart for demand spread -->
+  <p style="font-size:12px;color:var(--muted);margin-bottom:12px;font-style:italic">Demand spread across sectors — 2070 NITI vs Model-fitted. Bars normalised to Cement (1,985 Mt).</p>
+  <div class="demand-chart">
+    <div class="dc-row">
+      <div class="dc-label">Steel NITI</div>
+      <div class="dc-bar-wrap"><div class="dc-bar" style="width:41.4%;background:rgba(59,111,232,.7)"><span class="dc-bar-val" style="color:#fff">821 Mt</span></div></div>
+      <div class="dc-pct" style="color:var(--c-steel)">41%</div>
+    </div>
+    <div class="dc-row">
+      <div class="dc-label">Steel fitted</div>
+      <div class="dc-bar-wrap"><div class="dc-bar" style="width:33.7%;background:rgba(59,111,232,.35)"><span class="dc-bar-val" style="color:var(--c-steel)">669 Mt</span></div></div>
+      <div class="dc-pct" style="color:var(--muted)">34%</div>
+    </div>
+    <div class="dc-row">
+      <div class="dc-label">Cement NITI</div>
+      <div class="dc-bar-wrap"><div class="dc-bar" style="width:100%;background:rgba(245,158,11,.7)"><span class="dc-bar-val" style="color:#fff">1,985 Mt</span></div></div>
+      <div class="dc-pct" style="color:var(--c-cement)">100%</div>
+    </div>
+    <div class="dc-row">
+      <div class="dc-label">Fertiliser NITI</div>
+      <div class="dc-bar-wrap"><div class="dc-bar" style="width:3.5%;background:rgba(14,164,114,.7)"><span class="dc-bar-val" style="color:#fff"></span></div><span style="margin-left:6px;font-family:var(--font-mono);font-size:10.5px;color:var(--c-fertiliser)">70 Mt</span></div>
+      <div class="dc-pct" style="color:var(--c-fertiliser)">3.5%</div>
+    </div>
+    <div class="dc-row">
+      <div class="dc-label">Textile NITI</div>
+      <div class="dc-bar-wrap"><div class="dc-bar" style="width:3.1%;background:rgba(139,92,246,.7)"></div><span style="margin-left:6px;font-family:var(--font-mono);font-size:10.5px;color:var(--c-textile)">61 Mt</span></div>
+      <div class="dc-pct" style="color:var(--c-textile)">3.1%</div>
+    </div>
+    <div class="dc-row">
+      <div class="dc-label">Aluminium NITI</div>
+      <div class="dc-bar-wrap"><div class="dc-bar" style="width:1.9%;background:rgba(6,182,212,.7)"></div><span style="margin-left:6px;font-family:var(--font-mono);font-size:10.5px;color:var(--c-aluminium)">38 Mt</span></div>
+      <div class="dc-pct" style="color:var(--c-aluminium)">1.9%</div>
+    </div>
+  </div>
+
+  <div class="pull" style="margin-top:24px">The gap between NITI (821 Mt) and model-fitted (669 Mt) steel demand in 2070 represents the largest single source of outcome uncertainty — a ~22% demand difference leads to ~35–40% difference in cumulative CO₂ over the modelling horizon.</div>
+</div>
+</section>
+
+<!-- ═══ §10 Key Results ═══ -->
+<section class="section" id="s10" data-n="10">
+<div class="section-inner">
+  <div class="eyebrow">Section 10</div>
+  <h2 class="section-title">§10 &nbsp; Key Model Results</h2>
+  <div class="rule"></div>
+
+  <div class="table-wrap" style="margin-bottom:24px">
+    <table>
+      <thead><tr><th>Sector</th><th>Demand 2024</th><th>Demand 2070 (NITI)</th><th>CO₂ Intensity 2024</th><th>CO₂ Intensity NZS 2070</th><th>Dominant 2070 route (NZS)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--c-steel)">⚙️ Steel</strong></td>
+          <td class="mono">144 Mt</td><td class="mono">821 Mt</td>
+          <td class="mono">2.54 tCO₂/t</td><td class="mono" style="color:var(--green)">0.35 tCO₂/t</td>
+          <td>H₂-DRI-EAF (50%) + Scrap-EAF (40%)</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--c-cement)">🧱 Cement</strong></td>
+          <td class="mono">395 Mt</td><td class="mono">1,985 Mt</td>
+          <td class="mono">0.62 tCO₂/t</td><td class="mono" style="color:var(--green)">0.10 tCO₂/t</td>
+          <td>Oxy-fuel CCS + Geopolymer</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--c-aluminium)">⚡ Aluminium</strong></td>
+          <td class="mono">4.5 Mt</td><td class="mono">38 Mt</td>
+          <td class="mono">23.5 tCO₂/t</td><td class="mono" style="color:var(--green)">1.2 tCO₂/t</td>
+          <td>RE-Primary (45%) + Secondary (55%)</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--c-textile)">🧵 Textile</strong></td>
+          <td class="mono">19 Mt</td><td class="mono">61 Mt</td>
+          <td class="mono">3.8 tCO₂/t</td><td class="mono" style="color:var(--green)">0.30 tCO₂/t</td>
+          <td>RE-Electric (60%) + H₂-Thermal (25%)</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--c-fertiliser)">🌿 Fertiliser</strong></td>
+          <td class="mono">30.5 Mt</td><td class="mono">70 Mt urea</td>
+          <td class="mono">2.5 tCO₂/t</td><td class="mono" style="color:var(--green)">−0.2 tCO₂/t</td>
+          <td>Green-H₂-Urea (net carbon sink)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-icon">🌿</div>
+    <div>
+      <div class="callout-title">Fertiliser negative CO₂ — chemically real</div>
+      <div class="callout-body">Green-H₂-Urea fixes atmospheric CO₂ into the urea molecule (CO(NH₂)₂). In NZS at high penetration, the CO₂ fixed in urea product exceeds the small residual process + electricity emissions, making the sector a net carbon sink. This is not a modelling artefact — urea synthesis requires 0.733 tCO₂ per t urea (stoichiometry: CO₂ + 2NH₃ → urea + H₂O).</div>
+    </div>
+  </div>
+
+  <div class="callout info" style="margin-top:12px">
+    <div class="callout-icon">ℹ️</div>
+    <div>
+      <div class="callout-title">LP optimises cost, not intensity</div>
+      <div class="callout-body">NZS results may show CO₂ intensity below the NITI 2026 ceiling — this is correct and expected. The model finds the minimum-cost path that stays under the ceiling. Lower intensity simply means the cheapest feasible path happens to be cleaner than the ceiling requires. The ceiling is an upper bound, not a fixed target.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ §11 Data Sources ═══ -->
+<section class="section" id="s11" data-n="11">
+<div class="section-inner">
+  <div class="eyebrow">Section 11</div>
+  <h2 class="section-title">§11 &nbsp; Data Sources &amp; Calibration</h2>
+  <div class="rule"></div>
+
+  <div class="source-grid" style="margin-bottom:28px">
+    <div class="source-card"><span class="source-tag">[NITI26]</span><div class="source-title">NITI Aayog (2026) — Vol.4 Sectoral Insights</div><div class="source-desc">Primary reference. Demand projections, emission pathways, scenario definitions for CPS/NZS.</div></div>
+    <div class="source-card"><span class="source-tag">[IEA-NZE]</span><div class="source-title">IEA Net Zero by 2050 (2021)</div><div class="source-desc">CAPEX trajectories for H₂-DRI, green aluminium, green ammonia. Technology learning rates.</div></div>
+    <div class="source-card"><span class="source-tag">[IEA-WEO23]</span><div class="source-title">IEA World Energy Outlook 2023</div><div class="source-desc">STEPS/APS grid decarbonisation trajectories, H₂ price scenarios by region.</div></div>
+    <div class="source-card"><span class="source-tag">[WS23]</span><div class="source-title">worldsteel Statistical Yearbook 2023</div><div class="source-desc">BF-BOF CO₂ intensity = 2.54 tCO₂/t (India). Historical production + route share data.</div></div>
+    <div class="source-card"><span class="source-tag">[WS24]</span><div class="source-title">worldsteel CO₂ Data Collection Guide v7</div><div class="source-desc">Emission factor methodology for all steel routes. Scope 1+2 boundary definitions.</div></div>
+    <div class="source-card"><span class="source-tag">[IAI24]</span><div class="source-title">International Aluminium Institute (2024)</div><div class="source-desc">Global Aluminium Cycle 2022. India avg 23.5 tCO₂/t (coal CPP). Route-level intensities.</div></div>
+    <div class="source-card"><span class="source-tag">[GNR23]</span><div class="source-title">Getting the Numbers Right (2023)</div><div class="source-desc">Cement CO₂ intensities. India blended cement share 70%+ PPC/PSC. GNR CSI database.</div></div>
+    <div class="source-card"><span class="source-tag">[JPC24]</span><div class="source-title">Joint Plant Committee — MoS (2024)</div><div class="source-desc">Annual Report 2023–24. Steel base-year calibration. Route shares, capacity register.</div></div>
+    <div class="source-card"><span class="source-tag">[MNRE]</span><div class="source-title">MNRE — National Green Hydrogen Mission</div><div class="source-desc">H₂ production targets and PLI structure for green hydrogen ammonia (2022).</div></div>
+    <div class="source-card"><span class="source-tag">[CEA23]</span><div class="source-title">CEA — National Electricity Plan (2023)</div><div class="source-desc">Grid emission intensity 2024 = 0.65 kgCO₂/kWh. STEPS/APS long-run trajectories.</div></div>
+    <div class="source-card"><span class="source-tag">[IPCC-AR6]</span><div class="source-title">IPCC AR6 WG III (2022)</div><div class="source-desc">NZS carbon price pathway ($10→$80→$280/tCO₂) from SR1.5 NDC-compatible scenarios.</div></div>
+    <div class="source-card"><span class="source-tag">[IFA23]</span><div class="source-title">IFA World Fertilizer Outlook 2023–2027</div><div class="source-desc">Fertiliser VOM and demand anchor. International baseline trajectory source.</div></div>
+    <div class="source-card"><span class="source-tag">[TERI22]</span><div class="source-title">TERI — Energy Efficiency in Textile (2022)</div><div class="source-desc">Base-year textile energy mix (coal steam 65%). Route-level intensities for India.</div></div>
+    <div class="source-card"><span class="source-tag">[HiGHS]</span><div class="source-title">Huangfu &amp; Hall (2018) — HiGHS Solver</div><div class="source-desc">Parallelizing the Dual Revised Simplex Method. Math. Prog. Computation 10(1). LP/MILP solver used throughout.</div></div>
+  </div>
+
+  <p style="font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px">Calibration — Model vs NITI 2026 Base Year (2024)</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Sector</th><th>Routes</th><th>Key calibration point</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Steel</strong></td><td>6</td><td>BF-BOF CO₂ = 2.54 tCO₂/t; BF-BOF share ≈ 70%; total capacity 144 Mt</td><td>worldsteel 2023; JPC 2024</td></tr>
+        <tr><td><strong>Cement</strong></td><td>5</td><td>Avg 0.62 tCO₂/t; blended cement 70%+ share; 395 Mt base</td><td>GNR CSI 2023; CMA India 2024</td></tr>
+        <tr><td><strong>Aluminium</strong></td><td>5</td><td>Avg 23.5 tCO₂/t (coal CPP dominant); NITI 2026 Vol.4 confirmed</td><td>NITI 2026 Vol.4; IAI 2024; MoM Annual Report</td></tr>
+        <tr><td><strong>Textile</strong></td><td>5</td><td>Avg 3.8 tCO₂/t; coal steam 65% energy share; 19 Mt base</td><td>TERI 2022; MoT 2024</td></tr>
+        <tr><td><strong>Fertiliser</strong></td><td>5</td><td>Base 17.3 Mt NH₃ (= 30.5 Mt urea × 0.567); coal gasif. 60%, NG-SMR 40%</td><td>FAI Annual 2024; DoF NBS Scheme</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ═══ §12 Limitations ═══ -->
+<section class="section" id="s12" data-n="12">
+<div class="section-inner">
+  <div class="eyebrow">Section 12</div>
+  <h2 class="section-title">§12 &nbsp; Limitations &amp; Caveats</h2>
+  <div class="rule"></div>
+  <p class="section-subtitle">These caveats are material to interpretation. The model is designed for scenario analysis and policy sensitivity testing — not point forecasts or investment recommendations.</p>
+
+  <div class="caveat-list">
+    <div class="caveat">
+      <div class="caveat-num">1</div>
+      <div>
+        <div class="caveat-title">Demand trajectories are scenarios, not forecasts</div>
+        <div class="caveat-body">The ±22% spread between NITI (821 Mt) and model-fitted (669 Mt) steel demand in 2070 is the largest source of uncertainty. Actual demand will deviate from all four trajectories. The S-curve reflects urbanisation patterns that may differ significantly from historical analogues. Sensitivity: a ±20% demand shock changes NZS cumulative CO₂ by roughly ±18–25%.</div>
+      </div>
+    </div>
+    <div class="caveat">
+      <div class="caveat-num">2</div>
+      <div>
+        <div class="caveat-title">No stranded asset or retrofit costs</div>
+        <div class="caveat-body">The model assumes greenfield capacity replacement at end-of-life. Real-world transition costs — retooling existing BF-BOF furnaces, stranded capital on early closures, worker retraining, community impacts — are not captured. Transition costs are therefore structurally underestimated. The model finds a technically optimal path, not a socially feasible one.</div>
+      </div>
+    </div>
+    <div class="caveat">
+      <div class="caveat-num">3</div>
+      <div>
+        <div class="caveat-title">CAPEX uncertainty ±30–50% for emerging routes</div>
+        <div class="caveat-body">H₂-DRI-EAF, CCUS, Inert-Anode, Green-H₂-Urea all carry large capital cost uncertainty (2024 literature). A ±1σ sensitivity analysis suggests NZS cumulative CO₂ changes by ±8–15% under CAPEX uncertainty. The Lab interface lets users explore this sensitivity by adjusting CAPEX sliders in real time.</div>
+      </div>
+    </div>
+    <div class="caveat">
+      <div class="caveat-num">4</div>
+      <div>
+        <div class="caveat-title">Sectors are decoupled — no shared resource competition</div>
+        <div class="caveat-body">All five sectors drawing on green H₂, RE electricity, or scarce biomass simultaneously in NZS is handled through exogenous price trajectories, not within-model supply constraints. Real scarcity effects may delay deployment of green routes if supply chains cannot serve multiple sectors at once. This is the most significant structural limitation for NZS cross-sector analysis.</div>
+      </div>
+    </div>
+    <div class="caveat">
+      <div class="caveat-num">5</div>
+      <div>
+        <div class="caveat-title">Results are for analytical purposes, not investment decisions</div>
+        <div class="caveat-body">The model is a research prototype identifying cost-optimal technology pathways subject to simplified constraints. It cannot forecast geopolitical risks, supply chain disruptions, regulatory uncertainty, or firm-level strategic behaviour. The Lab is designed for exploring "what-if" scenarios and stress-testing assumptions — treat outputs as scenario bounds, not predictions.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+</div><!-- /#main -->
+
+<!-- ── Footer ── -->
+<footer id="footer">
+  <span>India Transition Lab &nbsp;·&nbsp; Calibrated to NITI Aayog (2026) Sectoral Insights: Industry (Vol. 4)</span>
+  <span>Solver: <strong>HiGHS 1.7.1</strong> &nbsp;·&nbsp; Python 3.11 FastAPI &nbsp;·&nbsp; Next.js 16 &nbsp;·&nbsp; September 2026</span>
+</footer>
+
+<script>
+// Sidebar active-link tracking
+const links = document.querySelectorAll('.sb-link');
+const sections = document.querySelectorAll('section[id]');
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.sb-link[href="#${e.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>

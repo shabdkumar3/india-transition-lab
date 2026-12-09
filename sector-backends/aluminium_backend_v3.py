@@ -111,13 +111,25 @@ DEMAND_SHORTFALL_PENALTY_USD_PER_T = 10_000.0  # $/t Al: exceeds any production 
 
 # ── CO2 intensity per route (tCO2/t Al) at a given year ───────────────────────
 
-def route_co2_intensity(rid: str, sc: str, y: int, grid_ei_override=None) -> float:
+def route_co2_intensity(rid: str, sc: str, y: int, grid_ei_override=None,
+                         pfc_reduction_frac: float = 0.0,
+                         ccus_capture_frac: float = 0.0, ccus_entry_year=None) -> float:
     """
     Total CO2 intensity (tCO2e/t Al) for route rid in year y under scenario sc.
     Includes:
       (a) electricity-related CO2 (scope 2)
       (b) PFC emissions (scope 1, process-specific)
       (c) anode carbon CO2 (scope 1)
+
+    Research extensions (four-sector research phase, 2026-10-26):
+      pfc_reduction_frac: year-specific fractional reduction applied to the
+        route's static PFC term (INT-01, within-route PFC/anode-effect lever).
+        Default 0.0 (unchanged behaviour).
+      ccus_capture_frac / ccus_entry_year: reduces CoalPP-Primary's electricity
+        CO2 term by this fraction from ccus_entry_year onward (INT-03, CCUS on
+        captive coal power — electricity-CO2 only, not PFC/anode process CO2,
+        per the research note's physical/mechanistic reasoning). Default: no
+        capture (ccus_entry_year=None or y < entry year leaves elec_co2 unchanged).
     """
     rc  = _route(rid)
     kwh = rc["elec_kwh_per_t_al"]
@@ -133,9 +145,11 @@ def route_co2_intensity(rid: str, sc: str, y: int, grid_ei_override=None) -> flo
         ei = interp_sc(CFG["electricity"]["grid_ei_tco2_per_kwh"], sc, y)
 
     elec_co2 = kwh * ei  # tCO2/t Al
+    if rid == "CoalPP-Primary" and ccus_entry_year is not None and y >= int(ccus_entry_year):
+        elec_co2 *= (1.0 - ccus_capture_frac)
 
     # (b) PFC emissions (tCO2e/t Al — GWP already applied in config)
-    pfc_co2 = rc.get("pfc_tco2e_per_t_al", 0.0)
+    pfc_co2 = rc.get("pfc_tco2e_per_t_al", 0.0) * (1.0 - pfc_reduction_frac)
 
     # (c) Anode carbon CO2
     anode_co2 = rc.get("anode_co2_t_per_t_al", 0.0)
@@ -175,6 +189,15 @@ def build_lp(sc: str, overrides: Dict[str, Any]) -> Tuple[np.ndarray, lil_matrix
     inert_anode_active = bool(overrides.get("inert_anode_active", True))
     secondary_cap_pct  = overrides.get("secondary_cap_pct")       # fraction of demand
     scrap_cap_mult     = float(overrides.get("scrap_cap_mult", 1.0))
+    # ── Research extensions (four-sector research phase, 2026-10-26) ──
+    pfc_reduction_traj = overrides.get("pfc_reduction_trajectory")  # {year_str: fraction}
+    ccus_capture_frac  = float(overrides.get("ccus_capture_fraction", 0.0))
+    ccus_entry_year    = overrides.get("ccus_entry_year")
+
+    def _pfc_frac(y: int) -> float:
+        if not pfc_reduction_traj:
+            return 0.0
+        return interp({str(k): float(v) for k, v in pfc_reduction_traj.items()}, y)
 
     c   = np.zeros(NV)
     lb  = np.zeros(NV)
@@ -241,16 +264,19 @@ def build_lp(sc: str, overrides: Dict[str, Any]) -> Tuple[np.ndarray, lil_matrix
 
             kwh = rc["elec_kwh_per_t_al"]
             # CO2 intensity: pass grid_ei override to route_co2_intensity if applicable
+            _pfc_f = _pfc_frac(y)
             if grid_ei_y is not None and rid in ("GridPP-Primary", "Secondary-Al"):
                 # Override grid EI for these routes
                 from types import SimpleNamespace
-                co2_int = route_co2_intensity(rid, sc, y)  # baseline; grid EI correction below
+                co2_int = route_co2_intensity(rid, sc, y, pfc_reduction_frac=_pfc_f,
+                                               ccus_capture_frac=ccus_capture_frac, ccus_entry_year=ccus_entry_year)  # baseline; grid EI correction below
                 # Correct for grid EI change
                 cfg_ei = interp_sc(CFG["electricity"]["grid_ei_tco2_per_kwh"], sc, y)
                 if cfg_ei > 0:
                     co2_int = co2_int * grid_ei_y / cfg_ei
             else:
-                co2_int = route_co2_intensity(rid, sc, y)
+                co2_int = route_co2_intensity(rid, sc, y, pfc_reduction_frac=_pfc_f,
+                                               ccus_capture_frac=ccus_capture_frac, ccus_entry_year=ccus_entry_year)
 
             ann_capex = crf(wacc_r, lifetime) * capex
             c[_CAP(ri, ti)] += dfy * (ann_capex + fom)
@@ -309,8 +335,10 @@ def build_lp(sc: str, overrides: Dict[str, Any]) -> Tuple[np.ndarray, lil_matrix
 
         # CO2 tracking (use grid_ei_y override if provided)
         row = {_CO2(ti): -1.0}
+        _pfc_f2 = _pfc_frac(y)
         for ri, rid in enumerate(ROUTE_IDS):
-            co2_i = route_co2_intensity(rid, sc, y)
+            co2_i = route_co2_intensity(rid, sc, y, pfc_reduction_frac=_pfc_f2,
+                                         ccus_capture_frac=ccus_capture_frac, ccus_entry_year=ccus_entry_year)
             if grid_ei_y is not None and rid in ("GridPP-Primary", "Secondary-Al"):
                 cfg_ei = interp_sc(CFG["electricity"]["grid_ei_tco2_per_kwh"], sc, y)
                 if cfg_ei > 0:
@@ -386,6 +414,14 @@ def _solve(sc: str, overrides: Dict[str, Any]) -> Dict[str, Any]:
     green_prem_ov     = float(overrides.get("green_premium", 0.0))
     pli_active        = bool(overrides.get("pli_active", True))
     grid_ei_2070_ov   = overrides.get("grid_ei_2070")
+    pfc_reduction_traj = overrides.get("pfc_reduction_trajectory")
+    ccus_capture_frac  = float(overrides.get("ccus_capture_fraction", 0.0))
+    ccus_entry_year    = overrides.get("ccus_entry_year")
+
+    def _pfc_frac_s(y: int) -> float:
+        if not pfc_reduction_traj:
+            return 0.0
+        return interp({str(k): float(v) for k, v in pfc_reduction_traj.items()}, y)
 
     for ti, y in enumerate(YEARS):
         prod_r, cap_r, ncap_r, co2_r, inv_r = {}, {}, {}, {}, {}
@@ -403,7 +439,9 @@ def _solve(sc: str, overrides: Dict[str, Any]) -> Dict[str, Any]:
                 _grid_ei_r = (_ei_base_kg + (_ei_70_kg - _ei_base_kg) * _frac) / 1000.0
             else:
                 _grid_ei_r = None
-            co2  = route_co2_intensity(rid, sc, y, grid_ei_override=_grid_ei_r) * act
+            co2  = route_co2_intensity(rid, sc, y, grid_ei_override=_grid_ei_r,
+                                        pfc_reduction_frac=_pfc_frac_s(y),
+                                        ccus_capture_frac=ccus_capture_frac, ccus_entry_year=ccus_entry_year) * act
             capex_r = rc["capex_usd_per_t"] * float(capex_by_route.get(rid, 1.0))
             fom_r   = rc["fom_usd_per_t_yr"]
             vom_r   = rc["vom_residual_usd_per_t"]

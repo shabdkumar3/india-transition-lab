@@ -1,0 +1,610 @@
+================================================================================
+INDIA TRANSITION LAB — REFERENCE DATA WORKFLOW
+RIGOROUS AUDIT REPORT OF ACTUAL DELIVERABLES
+================================================================================
+Audit date        : 2026-09-27
+Auditor           : phase1-agent (automated audit; all quoted values below were
+                    re-extracted from the actual files during this audit)
+Folder audited    : D:\niti\reference_data_workflow
+Report location   : D:\niti\reference_data_workflow\AUDIT_REPORT.txt
+Scope rule        : all changes were made ONLY inside reference_data_workflow/.
+                    Existing D:\niti project files were inspected READ-ONLY
+                    (Vol.4 PDF, PROJECT_STATE.md, unified-frontend/lib/sectors.ts).
+Constraints honoured : no repo file outside the folder was modified; no values
+                    were averaged or reconciled; no missing metadata was
+                    fabricated; no citation was invented.
+
+--------------------------------------------------------------------------------
+0. HOW TO READ THIS REPORT
+--------------------------------------------------------------------------------
+Tiers of inspection used below (in increasing strength):
+
+  [M]  metadata checked   — URL/title/publisher/date verified at registration
+                            or by opening the first page of the local file.
+  [D]  file downloaded    — bytes on disk under sources/; page count + first
+                            page text re-verified by pypdf in THIS audit.
+  [O]  file opened        — document opened and specific pages/sections read.
+  [R]  content reviewed   — the cited section actually read and understood;
+                            claims could be quoted from it.
+  [X]  data extracted     — values transcribed into the workbooks with
+                            page/table references.
+
+No source may be reported as "reviewed" on the strength of [D] alone. The
+per-source table (Section 4) uses these tiers explicitly.
+
+================================================================================
+1. WHAT WAS INSPECTED (EXACT PATHS)
+================================================================================
+
+Workbooks (regenerated and re-inspected this audit):
+  D:\niti\reference_data_workflow\source_register.xlsx          (sheet: references)
+  D:\niti\reference_data_workflow\scenario_register.xlsx        (sheet: scenarios)
+  D:\niti\reference_data_workflow\data_extraction.xlsx          (sheets:
+      quant_observations, qual_observations, assumptions, evidence,
+      model_mapping)
+  D:\niti\reference_data_workflow\assumption_comparison.xlsx    (sheet:
+      assumption_comparison)
+  D:\niti\reference_data_workflow\gap_register.xlsx             (sheet: gap_register)
+  D:\niti\reference_data_workflow\research_matrix.xlsx          (sheet: research_matrix)
+
+Generated output:
+  D:\niti\reference_data_workflow\outputs\generated_matrices.xlsx
+      (sheets: matrix_indicator_by_scen, matrix_assumptions_by_ref,
+       matrix_coverage_missingness, matrix_comparability)
+
+Scripts (read in full, then modified, see Section 6):
+  D:\niti\reference_data_workflow\scripts\build_workbooks.py
+  D:\niti\reference_data_workflow\scripts\validate_workbook.py
+  D:\niti\reference_data_workflow\scripts\build_matrices.py
+
+Docs:
+  D:\niti\reference_data_workflow\USAGE.txt                       (updated, Section 6)
+  D:\niti\reference_data_workflow\sources\**                      (all 21 files listed)
+
+Repo files inspected READ-ONLY (evidence, not modified):
+  D:\niti\pdf soyrces\Scenarios-Towards-Viksit-Bharat-and-Net-Zero-Sectoral-Insights-Industry (1).pdf
+      (NITI Aayog Vol.4 Industry; 192 PDF pages; text extracted with pypdf)
+  D:\niti\PROJECT_STATE.md                                        (section 8)
+  D:\niti\unified-frontend\lib\sectors.ts                          (CEMENT / STEEL blocks)
+
+All 18 downloaded PDFs in sources/ were re-opened with pypdf in this audit:
+page counts and first-page title text were verified for each (per-source detail
+in Section 4). The two mock text files
+  sources\illustrative\MOCK_IRGA_2025.txt
+  sources\illustrative\MOCK_IRGB_2026.txt
+exist on disk and are cited by the evidence rows.
+
+================================================================================
+2. CORRECTED INVENTORY — RECONCILED COUNTS
+================================================================================
+
+2.1 SOURCE REGISTER (references sheet) — 25 rows, all re-dumped this audit
+    ---------------------------------------------------------------------
+    Real external references      REF-001..REF-020          20
+    Internal provenance refs      REF-021, REF-022, REF-023  3   (NEW, see 6.3)
+    Mock illustrative references  REF-MOCK-A, REF-MOCK-B     2
+    ---------------------------------------------------------------------
+    TOTAL registered rows                                    25
+
+2.2 WHERE THE OLD "19 vs 20" MISMATCH CAME FROM
+    The 20 real references resolve cleanly as:
+      REF-001..REF-020 counted individually = 20 rows.
+    Earlier sector inventory summaries counted the two NITI Aayog series
+    volumes (REF-001 Vol.1 overview, REF-004 Vol.4 Industry) as ONE series
+    entry and separately omitted REF-015 (GEI/Aii textiles, a multi-country
+    source catalogued under Textiles), producing 19. That was a COUNTING/
+    PRESENTATION error in the earlier chat summary, not a missing file or a
+    duplicate row: the register itself has always contained 20 distinct real
+    references, no duplicate IDs (validator enforces uniqueness), and every
+    Downloaded row resolves to an existing local file.
+    Corrected statement: 20 real sources + 3 internal provenance refs + 2 mock
+    references = 25 register rows.
+
+2.3 DOWNLOAD / ACCESS STATUS (verified against disk this audit)
+    Downloaded (file on disk)      16 register rows -> 19 files
+        (15 single-PDF rows + REF-011, a 4-file IAI bundle: report brief 3pp,
+         exec summary 2pp, data calculation 2pp, dataset .xlsx)
+    Link-only (NOT obtained)        2 : REF-017 (IEA CCUS in Clean Energy
+                                        Transitions 2020; blob asset URL not
+                                        confirmed), REF-018 (IRENA Green
+                                        Hydrogen Cost Reduction 2020; HTTP 403)
+    Internal (repo file, no download) 5 : REF-004 (Vol.4 PDF in repo),
+                                        REF-020 (ITL data reference workbooks),
+                                        REF-021 (PROJECT_STATE.md), REF-022
+                                        (sectors.ts), REF-023 (Table E1 extract
+                                        of REF-004)
+    Download failed / Not yet checked / Access restricted   0
+    Mock demo files (on disk, not sources)   2 : MOCK_IRGA_2025.txt,
+                                        MOCK_IRGB_2026.txt
+    Constraint check: 16 + 2 + 5 = 23 real+internal register rows;
+    +2 mock register rows = 25. Files on disk: 19 real + 2 mock = 21 (matches
+    the sources/ inventory in Section 1). OK.
+
+2.4 LOCAL FILE RESOLUTION (validator check 16, re-run this audit)
+    All 16 "Downloaded" register paths resolve to existing files (validator
+    enforces this); on disk they correspond to 19 real files because the IAI
+    bundle row covers 4 files. With the 2 mock .txt files the sources/ folder
+    holds 21 files, matching the inventory in Section 1. Link-only rows
+    correctly carry no Local_File_Path. Folder size ~156 MB unchanged.
+
+================================================================================
+3. FORMATS AND VALIDATION FEATURES (workbook structure)
+================================================================================
+Sheet/header/formula/DV inspection results (openpyxl dump, this audit):
+  - 10 data sheets across 6 workbooks; frozen header row 1; auto-filter on
+    row 1; bold white-on-navy headers; wrapped header text; per-column widths.
+  - Data-validation dropdowns (controlled vocabularies) confirmed present:
+    source_register 6; scenario_register 4; quant 3; qual 2; assumptions 3;
+    evidence 3; model_mapping 2; assumption_comparison 1; gap_register 2;
+    research_matrix 2.  (28 dropdown ranges total)
+  - No formulas are used by design (values are literal; provenance lives in
+    columns, not formulas) — confirmed no stray formulas this audit.
+  - IDs unique across every sheet; FK chains REF->SC->OBS/AS->EV->MM and
+    REF->SC->OBS->MX all validated (363 checks, Section 7).
+  - Mock styling: rows whose ID contains "MOCK" get red font + peach fill.
+    REAL rows added this audit are NOT styled as mock (verified cell fill
+    00FDE9D9 on mock rows vs 00000000 on REAL rows).
+
+================================================================================
+4. SOURCE-BY-SOURCE REVIEW-STATUS TABLE  (the honest tier table)
+================================================================================
+Legend: [M] metadata  [D] downloaded  [O] opened  [R] reviewed  [X] extracted
+"Keyword-scan" = PDF text searched for scenario names; that is NOT a content
+review. Review_Status column is the register's current value (unchanged by
+audit except where noted; the register deliberately keeps "Needs review" for
+everything that has not had a real content review).
+
+ID | Title (short) | Local file | Tiers achieved | Pages/sections actually inspected | What was actually verified | Review_Status
+---+---------------+------------+----------------+-----------------------------------+----------------------------+--------------
+REF-001 | NITI Vol.1 Scenarios Overview | sources/national/NITI_2026_Scenarios_Viksit_Bharat_NetZero_Overview_Vol1.pdf (256 pp) | M D O R X | Exec Summary pp.31-34; p.72 table | CPS/NZS series-wide definitions; grid EF 0.72->0-0.23 kgCO2/kWh; investment USD 14.7tn/22.7tn | Partial review (Reviewed)
+REF-002 | IEA India Energy Outlook 2021 | sources/national/IEA_2021_India_Energy_Outlook.pdf (251 pp) | M D O* | p.60 keyword hit (STEPS "India Vision") only | title page + scenario-name occurrence; NO content review | Needs review
+REF-003 | CEA CO2 Baseline DB User Guide v21.0 | sources/national/CEA_CO2_Baseline_Database_UserGuide_v21.pdf (36 pp) | M D O* | title page ("User Guide Version 21.0, November 2025") | title/version authenticity; NO content review. Companion Excel NOT downloaded (documented) | Needs review
+REF-004 | NITI Vol.4 Sectoral Insights: Industry | repo: pdf soyrces/Scenarios-...-Industry (1).pdf (192 pp) | M O R X | title pages, abbreviations p.18-19, Exec Summary pp.xxi-xxiii incl. Table E1 (PDF p.25) re-extracted verbatim this audit | Table E1 full row set (steel 624/821; cement 1592/1985; aluminium 28/38; clinker ratio 0.65/0.60 CPS vs 0.62/0.55 NZS; scrap; energy 980/1150 vs 890/980 Mtoe; fossil 700/72%->700/61% CPS vs 460/52%->250/26% NZS; H2 8.5/24 vs 22/42; CCUS Nil/Low vs ~1000; investment 4.5/6.1 USDtn) | Partial review (Reviewed)
+REF-005 | IEA Iron & Steel Technology Roadmap 2020 | sources/steel/IEA_2020_Iron_and_Steel_Technology_Roadmap.pdf (190 pp) | M D O* | pp.54-57 keyword hits (STEPS/SDS) | scenario-name occurrence; NO content review | Needs review
+REF-006 | MoS/CEEW Greening Steel 2024 | sources/steel/MoS_CEEW_2024_Greening_the_Steel_Sector_in_India.pdf (436 pp) | M D | title page only | authenticity (title/authors/size); NOT opened beyond p.1 | Needs review
+REF-007 | CEEW SME Steel Clusters 2026 | sources/steel/CEEW_2026_Advancing_India_Green_Steel_Transition_SME_Clusters.pdf (106 pp) | M D O* | title page (authors Shetty et al.) | title/authors; NO content review | Needs review
+REF-008 | IEA/WBCSD Cement Roadmap 2018 | sources/cement/IEA_WBCSD_2018_Technology_Roadmap_LowCarbon_Cement.pdf (66 pp) | M D O* | pp.11,18-22 keyword hits (RTS/2DS/B2DS) | scenario-name occurrence; NO content review | Needs review
+REF-009 | NITI Cement Roadmap 2026 | sources/cement/NITI_2026_Roadmap_Cement_Sector_Decarbonisation.pdf (116 pp) | M D O* | pp.15-25,37,48 keyword hits (BAU/MACC) | scenario-name occurrence; NO content review | Needs review
+REF-010 | CEEW Aluminium MACC 2024 | sources/aluminium/CEEW_2024_Evaluating_Net_Zero_Indian_Aluminium_Industry.pdf (30 pp) | M D O | title page (Sripathy, Nitturu, Yadav, Mallya; April 2024); ALSO corroborated this audit by Vol.4's own reference list (PDF p.186, entry 328) | title/authors/date | Needs review
+REF-011 | IAI 1.5DS Pathways bundle | sources/aluminium/IAI_2021_* (4 files) | M D O* | first page of each of the 4 bundle files | bundle contents CORRECTED this audit (see 6.1 h / M2): 3pp report brief + 2pp exec summary + 2pp data calc + xlsx dataset; NO "Pathway 1-3" PDFs exist on disk | Needs review
+REF-012 | NITI Aluminium Roadmap 2026 | sources/aluminium/NITI_2026_Roadmap_Aluminium_Sector_Decarbonisation.pdf (96 pp) | M D O* | pp.16,19,50-51 keyword hits (MACC); title page | scenario-name occurrence; NO content review | Needs review
+REF-013 | IEA Ammonia Technology Roadmap 2021 | sources/fertiliser/IEA_2021_Ammonia_Technology_Roadmap.pdf (168 pp) | M D O* | pp.12-14 keyword hits (STEPS/SDS) | scenario-name occurrence; NO content review | Needs review
+REF-014 | CEEW Green Ammonia Feasibility 2024 | sources/fertiliser/CEEW_2024_Economic_Feasibility_Green_Ammonia_India_Fertiliser.pdf (38 pp) | M D O | title page (Kothadiya, Mallya, Yadav) | title/authors; NO content review | Needs review
+REF-015 | GEI/Aii Textile Thermal Roadmap 2025 | sources/textiles/GEI_Aii_2025_Low_Carbon_Thermal_Roadmap_Textile_Industry.pdf (108 pp) | M D O | title page (Hasanbeigi, Springer, Wei) | title/authors; NO content review. NOTE: covers China/India/Vietnam/Bangladesh/Indonesia — country split NOT yet extracted | Needs review
+REF-016 | World Bank Textile EE&D Knowledge Note | sources/textiles/WorldBank_2025_Textile_Sector_Decarbonization_Note.pdf (14 pp) | M D O | title page ("KNOWLEDGE NOTES / TEXTILE SECTOR / ... Pakistan") | PAKISTAN context confirmed on the cover; registered Geography="Pakistan (methods transferable)"; BACKGROUND-ONLY for India | Needs review
+REF-017 | IEA CCUS in Clean Energy Transitions 2020 | (none) | M | — | page/report URL registered; PDF NOT obtained (blob asset URL unconfirmed); NOT REVIEWED, no content claims | Needs review (Link-only)
+REF-018 | IRENA Green Hydrogen Cost Reduction 2020 | (none) | M | — | landing URL registered; irena.org returned HTTP 403 to automated download; NOT REVIEWED | Needs review (Link-only)
+REF-019 | NITI MSME Green Transition 2026 | sources/cross_sector/NITI_2026_Roadmap_Green_Transition_MSMEs.pdf (128 pp) | M D O | title page | title; NO content review | Needs review
+REF-020 | ITL Data Reference sheets (internal) | repo: India_Transition_Lab_Data_Reference_Sheet.xlsx / ITL_Data_Reference_v2.xlsx | M O R | source list (18 sources) + steel/cement parameter tables | existing parameter->source mapping structure | Full review (Reviewed)
+REF-021 | PROJECT_STATE.md (NEW) | repo: PROJECT_STATE.md | M O X | section 8 "Calibration Anchors (per sector)" only | cement L287 verbatim "Production 2024: 390 Mt | 2070 CPS: ~800 Mt | 2070 NZS: ~700 Mt"; L288 CO2 intensities 0.52/0.12; no in-file citation | Needs review
+REF-022 | unified-frontend/lib/sectors.ts (NEW) | repo: unified-frontend/lib/sectors.ts | M O X | CEMENT + STEEL vol4 blocks only | cement vol4.demand L535 {2024:395, 2050:1550, 2070:1900} + citation string L543-545; steel vol4.demand {2024:144, 2050:624, 2070:821} matches Table E1 exactly | Needs review
+REF-023 | NITI Vol.4 Table E1 evidence extract (NEW) | repo: same Vol.4 PDF as REF-004 | M O R X | PDF p.25 (printed xxiii) re-extracted verbatim this audit | citation target for the 1985/1592 Mt values used by CMP-REAL-001..003 and GAP-REAL-001 | Reviewed
+REF-MOCK-A | MOCK IRGA-2025 (fictional) | sources/illustrative/MOCK_IRGA_2025.txt | M D R X | whole (fictional) file | mock chain demo only; MUST NOT be cited as real | Full review (Reviewed, MOCK)
+REF-MOCK-B | MOCK IRGB-2026 (fictional) | sources/illustrative/MOCK_IRGB_2026.txt | M D R X | whole (fictional) file | mock chain demo only; MUST NOT be cited as real | Full review (Reviewed, MOCK)
+
+4.1 RECONCILIATION OF REVIEW TOTALS
+    Genuinely content-reviewed ([R] achieved): REF-001 (pp.31-34 only),
+    REF-004 (front matter + Exec Summary Table E1), REF-020 (source list +
+    steel/cement tables), REF-MOCK-A/B (fictional, full). = 4 real + 2 mock.
+    Additionally this audit re-verified specific REAL values from REF-021 §8,
+    REF-022 cement/steel blocks and REF-023 (Table E1) — [X] with [R]-quality
+    verbatim extraction, but these are single sections, registered as
+    "Needs review" / "Reviewed (extract)" respectively.
+    Keyword-scan / title-page-only (NOT a review; 10 sources): REF-002, 005,
+    008, 009, 012, 013 (scenario-name hits at the pages listed above);
+    REF-011 (first pages of bundle); REF-010, 014, 015, 016, 019 (title
+    pages only).
+    Title/metadata verified for every downloaded file ([M]+[D] = 16/16).
+    So the earlier claim "scenario structures verified across six documents"
+    was an OVERSTATEMENT: six documents were keyword-scanned for scenario
+    names, which is [O*], not [R]. The register's Content_Review_Status and
+    Review_Status fields were already honest ("Not reviewed"/"Needs review"
+    for all ten); the CHAT SUMMARY was not. This report corrects that.
+
+4.2 SCENARIO REGISTER REALITY CHECK (18 rows dumped this audit)
+    Real scenario rows: SC-NITIV1-001/002 (REF-001, reviewed pp.31-34),
+    SC-NITIV4-001/002 (REF-004, Table E1 values). Extraction_Status "In
+    progress" — definitions marked "to be extracted from methodology chapter"
+    = honest.
+    Keyword-scan-derived rows: SC-ISTR-001/002, SC-CEMC-001/002, SC-IAI-001/002,
+    SC-AMON-001/002, SC-CEMR-001, SC-ALUMR-001 (9 rows). Each states "to be
+    extracted"/"(to review)" in Source_Location/definitions and carries
+    Extraction_Status "Not started" = honest placeholders, NOT fabricated
+    definitions. Their Normalization_Justified notes the label is the source's
+    own, and IEA STEPS/SDS rows explicitly say "different from NITI CPS/NZS -
+    not equivalent" (no false equivalence).
+    Mock rows: SC-MOCKA-001/002, SC-MOCKB-001/002 (4 rows, styled MOCK).
+
+================================================================================
+5. FINDINGS BY SEVERITY
+================================================================================
+CRITICAL   (none remaining open)
+  C1 [FIXED] Evidence rows cited non-existent files (data_extraction.xlsx,
+     evidence sheet): EV-MOCK-001 "sources/MOCK_IRGA_2025.pdf (fictional)" and
+     EV-MOCK-002 "sources/MOCK_IRGB_2026.pdf (fictional)" — wrong directory AND
+     wrong extension (.pdf vs the actual .txt). Caused by a leftover
+     string-replace hack in build_extraction_workbook. Fixed at source
+     (Section 6.1); rows now point to the real
+     sources/illustrative/MOCK_IRGA_2025.txt / MOCK_IRGB_2026.txt.
+  C2 [FIXED] Generated matrix conflated "no data extracted yet" with "not
+     reported": build_matrices.py wrote "Not reported" into every
+     indicator/scenario cell that had no observation row. That directly
+     violates the missingness discipline (an unextracted cell is NOT evidence
+     the source lacks the value). Fixed (Section 6.5): empty cells now marked
+     "Not extracted yet"; "Not reported" is reserved for verified absence in
+     reviewed material (the grid-EF mock case keeps it, correctly scoped).
+
+IMPORTANT
+  I1 [RESOLVED-AS-UNRESOLVED] Cement 2070 CPS production: three mutually
+     inconsistent repo figures. Full evidence audit in Section 8. Verified:
+     they are NOT directly comparable, and the comparison is left UNRESOLVED —
+     no value was chosen, none averaged.
+  I2 [FIXED] GAP-MOCK-001 claimed Missingness_Status "Not reported" while its
+     own Why_Status_Selected admitted an unobtained annex might contain the
+     data. Status corrected to "Needs review"; wording now scopes the claim to
+     the reviewed pages (pp.12-16) and the follow-up states "Not reported" may
+     only be used after the whole document (incl. annex) is checked. USAGE.txt
+     guidance updated accordingly (Section 6.4). All other gap rows checked:
+     GAP-MOCK-002 ("Unclear" — value reported, boundary ambiguous: correct
+     category, retained); no other row makes the annex mistake.
+  I3 [FIXED] AS-MOCK-003 wording ("absence verified in scenario chapter")
+     was unscoped; now states pp.12-16 only, "annexes NOT reviewed".
+     CMP-MOCK-005 Source_Location likewise scoped.
+  I4 [FIXED] Generated matrix value shadowing: matrix 1 keyed columns by
+     (Reference, Scenario) only, so QO-REAL-001 (cement 2050) shadowed
+     QO-REAL-002 (cement 2070, the crux of I1) in one column. Columns now
+     keyed by (Reference, Scenario, Year) (Section 6.5).
+  I5 [FIXED] Mock/REAL styling bug: after appending REAL seed rows, the
+     legacy mock_rows-count colouring would have painted the REAL rows with
+     the MOCK style (red font/peach fill) — visually asserting mock data was
+     real. Colouring now driven by ID containing "MOCK"
+     (colour_mock_rows in build_workbooks.py); verified: mock rows carry fill
+     00FDE9D9, REAL rows carry none.
+  I6 [FIXED] Builder deleted evidence-file strings on every rebuild
+     (r[5].replace("sources/illustrative/","sources/")) — the root cause of
+     C1; removed so rebuilds are now idempotent and truthful.
+
+MINOR
+  M1 [FIXED] REF-012/REF-019 Relevance_Notes were bare page counts ("96
+     pages." / "128 pages."). Now state title-page verification + explicit
+     "keyword scan only - content NOT yet reviewed".
+  M2 [FIXED] REF-011 note claimed "Pathway 1-3 PDFs" in the IAI bundle; disk
+     inventory shows 4 files only (3pp report, 2pp exec summary, 2pp data
+     calc, xlsx dataset). Note corrected; folder is authoritative.
+  M3 [FIXED] REF-023 was initially registered with a typo'd repo path
+     ("Scenarios-Toward-Viksit..."), which would have failed validator check
+     16; corrected to the exact repo filename.
+  M4 [NOTE, no action] scenario_register add_rows previously used
+     mock_rows=0 (relying on the later explicit mock-row loop); harmless and
+     left as-is with a clarifying comment.
+  M5 [NOTE, no action] REF-015 horizon field says "to 2035/2050 (check on
+     review)" — deliberate honesty marker, resolves on first real review.
+  M6 [NOTE, no action] USAGE.txt's docstring example "matrix_indicator_by_ref_
+     scenario" naming differs from the actual sheet name
+     "matrix_indicator_by_scen"; sheet names are the authority. (Docstring
+     now clarified for the year-keying change; sheet name left unchanged.)
+
+================================================================================
+6. EVERY CORRECTION MADE (file / location / what changed)
+================================================================================
+All edits are inside reference_data_workflow/ only.
+
+6.1 scripts/build_workbooks.py
+    a) EVID_ROWS: EV-MOCK-001/002 URL_Or_Local_File corrected to
+       sources/illustrative/MOCK_IRGA_2025.txt and .../MOCK_IRGB_2026.txt;
+       Reviewer_Notes updated.  [fixes C1, I6 partly]
+    b) build_extraction_workbook: removed the evidence-path string-replace
+       hack.  [fixes I6]
+    c) colour_mock_rows() helper added; extraction/comparison/gap/matrix
+       builders now colour rows by ID containing "MOCK" instead of by row
+       count.  [fixes I5]
+    d) ASSUM_ROWS: AS-MOCK-003 wording + Source_Location scoped to pp.12-16,
+       "annexes NOT reviewed".  [fixes I3]
+    e) GAP_ROWS: GAP-MOCK-001 Missingness_Status "Not reported"->"Needs
+       review"; Why_Status_Selected rewritten to scope the claim;
+       Follow_Up_Action explains re-classification rule.  [fixes I2]
+       CMP-MOCK-005 Source_Location scoped ("pp.12-16 (absence verified there
+       only)").
+    f) NEW REAL seed rows (all Mock="REAL", full provenance):
+       quant_observations  QO-REAL-001 (cement 1592 Mt, 2050, CPS, REF-004
+                           Table E1 p.25/xxiii), QO-REAL-002 (cement 1985 Mt,
+                           2070, CPS, same table; caveat: conflicts with
+                           PROJECT_STATE.md ~800 and sectors.ts 1900)
+       assumptions        AS-REAL-001 (clinker ratio 0.65/0.60 CPS,
+                           0.62/0.55 NZS, Table E1)
+       evidence           EV-REAL-001 (Vol.4 PDF p.25 verbatim), EV-REAL-002
+                           (PROJECT_STATE.md L287 verbatim), EV-REAL-003
+                           (sectors.ts L535 verbatim)
+       model_mapping      MM-REAL-001 (demand_anchor_cement_2070_CANDIDATE,
+                           Provisional, explicitly BLOCKED on GAP-REAL-001 —
+                           not applied to any model)
+       assumption_comparison CMP-REAL-001/002/003 (Table E1 vs PROJECT_STATE.md
+                           vs sectors.ts; all Comparability_Status="Not
+                           comparable"; Key_Difference states why)
+       gap_register       GAP-REAL-001 (cement 2070 CPS conflicting figures;
+                           Missingness_Status="Unclear"; Confidence="High"
+                           that a real discrepancy exists; full evidence chain)
+       research_matrix    MX-REAL-001 (cement production 2070 = 1985 Mt,
+                           Comparability="Not comparable", Missingness=
+                           "Reported", note points to GAP-REAL-001)
+    g) NEW register rows REF-021 (PROJECT_STATE.md), REF-022 (sectors.ts),
+       REF-023 (Table E1 extract) as Internal files with resolvable
+       Repo_Relative_Path_Original values (validator check 16 passes).
+       [supports I1 provenance]
+    h) REF-012/REF-019 notes enriched; REF-011 bundle note corrected. [M1, M2]
+    i) REF-023 repo path typo corrected. [M3]
+
+6.2 scripts/build_matrices.py
+    a) matrix 1 columns re-keyed (Reference, Scenario, Year).  [fixes I4]
+    b) empty cells marked "Not extracted yet" (distinct from "Not reported");
+       added to the highlighted-missing set.  [fixes C2]
+    c) matrix 2 empty topic/ref cells likewise "Not extracted yet".
+    d) module docstring updated to document both behaviours.  [M6]
+
+6.3 source_register.xlsx (regenerated) — 3 new rows REF-021/022/023 (see 6.1 g).
+
+6.4 USAGE.txt
+    "Not reported" definition now requires the absence to be verified in the
+    REVIEWED pages/sections, and states explicitly that an unreviewed/unobtained
+    annex must be recorded as "Needs review"; Evidence_For_Gap must record the
+    exact pages checked.
+
+6.5 outputs/generated_matrices.xlsx — regenerated; 1592/1985 now in separate
+    year columns; "Not extracted yet" cells everywhere no observation exists;
+    comparability matrix shows the three cement rows as "Not comparable".
+
+6.6 NOT CHANGED (deliberately):
+    - All Review_Status / Content_Review_Status values for the 10
+      keyword-scanned sources remain "Needs review"/"Not reviewed" — the
+      register was already honest; no inflation was undone because none
+      existed in the workbooks (the overstatement was in the earlier chat
+      summary, corrected in Section 4.1).
+    - REF-016 World Bank textile source: kept Geography="Pakistan (methods
+      transferable)", notes keep "BACKGROUND ONLY for India" and the
+      do-not-use-without-verification warning. Its Review_Status stays
+      "Needs review" (only title/cover verified).
+    - No existing D:\niti file was modified.
+
+================================================================================
+7. VALIDATION AND GENERATION — EXACT COMMANDS AND RESULTS
+================================================================================
+Run from D:\niti\reference_data_workflow (scripts resolve paths relative to
+their own location, so results are cwd-independent):
+
+  $ python scripts/build_workbooks.py
+  Created:
+     reference_data_workflow\source_register.xlsx
+     reference_data_workflow\scenario_register.xlsx
+     reference_data_workflow\data_extraction.xlsx
+     reference_data_workflow\assumption_comparison.xlsx
+     reference_data_workflow\gap_register.xlsx
+     reference_data_workflow\research_matrix.xlsx
+
+  $ python scripts/validate_workbook.py
+  ========================================================================
+  VALIDATION PASSED — 363 checks, no errors.
+  ========================================================================
+  (exit code 0; re-run after the REF-011 note fix with identical result.
+   Previous phase-1 baseline was 302 checks; the increase to 363 reflects the
+   new REF-021/022/023 rows and the new REAL observation/assumption/evidence/
+   mapping/comparison/gap/matrix rows, each of which adds FK/vocabulary/
+   uniqueness checks.)
+
+  $ python scripts/build_matrices.py
+  Wrote reference_data_workflow\outputs\generated_matrices.xlsx
+  (exit code 0)
+
+Post-build verification (openpyxl dump, this audit):
+  - evidence sheet paths now match disk; EV-MOCK-001/002 Verified against the
+    real .txt files.
+  - gap_register: GAP-MOCK-001=Needs review, GAP-MOCK-002=Unclear,
+    GAP-REAL-001=Unclear (Mock=REAL).
+  - mock styling on MOCK rows only (fill 00FDE9D9); REAL rows unstyled.
+  - row counts: register 25; scenarios 18; quant 6; qual 2; assumptions 4;
+    evidence 5; model_mapping 3; comparison 8; gaps 3; matrix 6.
+  - generated matrices: indicator matrix now has columns
+    "REF-004 | SC-NITIV4-001 | 2050" (1592 Mt) and "... | 2070" (1985 Mt);
+    all other empty cells "Not extracted yet"; coverage matrix
+    (Sector x status): Cement Needs review 0 / Unclear 1; Steel Needs review 1
+    / Unclear 1; comparability matrix 8 rows (5 mock + 3 cement REAL).
+
+WHAT VALIDATION DOES AND DOES NOT PROVE
+  validate_workbook.py checks STRUCTURE and CONSISTENCY: files/sheets/headers
+  exist, IDs unique, foreign keys resolve, controlled vocabularies respected,
+  mock rows labelled, downloaded files exist on disk, Link-only sources stay
+  "Not reviewed". It CANNOT verify that any extracted number is what the
+  source document actually says, that a page reference points at the right
+  page, or that a scenario label is used the way the source uses it. Passing
+  363/363 therefore does NOT make the research content factually correct.
+  Human source review remains mandatory for every "Needs review" row.
+
+================================================================================
+8. CEMENT DISCREPANCY — DETAILED EVIDENCE (audit item 6)
+================================================================================
+The three repo figures for cement in 2070:
+
+  (A) NITI Aayog Vol.4, Exec Summary Table E1 (PDF p.25 / printed p.xxiii),
+      verbatim text-layer extraction this audit (pypdf):
+        "Table E1: Current Policy Scenario vs Net Zero Scenario – 2050 & 2070"
+        "Steel (million tonnes) 624 821 624 821"
+        "Cement (million tonnes) 1592 1985 1592 1985"
+        "Aluminium (million tonnes) 28 38 28 38"
+        "Cement - Clinker Ratio 0.65 0.6 0.62 0.55"
+        ...fossil 700/72% -> 700/61% (CPS) vs 460/52% -> 250/26% (NZS);
+           H2 8.5/24 (CPS) vs 22/42 (NZS); CCUS Nil/Low vs ~1000.
+      -> CPS 2070 cement = 1985 Mt; NZS 2070 = 1985 Mt (identical row values;
+         the snapshot shows identical 2050/2070 output under both scenarios).
+
+  (B) PROJECT_STATE.md L287 (section 8, Calibration Anchors):
+        "Production 2024: 390 Mt | 2070 CPS: ~800 Mt | 2070 NZS: ~700 Mt"
+        L288: "CO2 intensity CPS 2070: 0.52 tCO2/t | NZS 2070: 0.12 tCO2/t"
+      -> CPS 2070 ~800 Mt. NO in-file citation; tilde-marked approximate.
+      (Note: L288's NZS CO2 intensity 0.12 also differs from sectors.ts NZS
+       2070 0.08 — same unresolved-provenance class, flagged in GAP-REAL-001's
+       scope only as far as cement production is concerned.)
+
+  (C) unified-frontend/lib/sectors.ts L535 (CEMENT.vol4.demand):
+        demand: { 2024: 395, 2050: 1550, 2070: 1900 }
+      citation string (L543-545): "NITI Aayog (2026). Sectoral Insights:
+      Industry (Vol. 4), Ch. 3.2. Scenarios Towards Viksit Bharat and Net
+      Zero. February 2026."
+      -> CPS-context 2070 = 1900 Mt, 2050 = 1550 Mt.
+
+  CROSS-CHECKS PERFORMED THIS AUDIT
+  1. Steel control: sectors.ts steel vol4.demand {2024:144, 2050:624,
+     2070:821} EXACTLY matches Table E1's steel row. So the frontend was
+     capable of faithful transcription — the cement mismatch is specific to
+     cement, not a systematic extraction bug.
+  2. Full-text search of all 192 PDF pages for "1,550"/"1550", "1,900"/"1900":
+     no occurrence. (p.188 contains "1550" only as a substring of a World
+     Bank document URL ID in the references — false positive.) The 2024 base
+     (395) also does not appear in the text layer. Conclusion: the sectors.ts
+     cement values are NOT verifiable against the local Vol.4 text; they may
+     live in chart images (untested) or come from a different vintage/measure.
+  3. Year/scenario/measure comparability: (A) is scenario-tagged CPS and NZS,
+     2050+2070, "million tonnes" cement; (B) is CPS/NZS 2070 but ~approximate
+     and uncited; (C) is unlabelled as to scenario in the demand object (its
+     co2_intensity block does carry cps/nzs splits) and its measure/boundary
+     is unstated. Candidate explanations (clinker-basis vs cement-basis,
+     capacity vs production, older draft vintage, per-capita-derived anchor
+     [sectors.ts contains a 750 Mt / 460 kg-per-cap alternative demand track
+     for cement]) each remain UNVERIFIED — the available evidence does not
+     settle which.
+  VERDICT: not directly comparable as they stand. Recorded as UNRESOLVED in
+  GAP-REAL-001 (Missingness_Status "Unclear", Confidence "High" that a real
+  discrepancy exists), with comparability rows CMP-REAL-001/002/003 all
+  "Not comparable" and matrix row MX-REAL-001 marked "Not comparable". NO
+  value was chosen; NO averaging; MM-REAL-001 is an explicitly blocked
+  candidate anchor. Required to resolve: locate the cement pathway table/
+  chart in Vol.4 Ch. 3 (or the original calibration source behind
+  PROJECT_STATE.md) and determine the measure/boundary of each figure.
+
+================================================================================
+9. SOURCE AUTHENTICITY AND TRACEABILITY (audit item 4)
+================================================================================
+Verified authentic this audit (page count + title page, plus earlier author/
+publisher verification retained in notes): REF-001 (256pp), REF-002 (251pp),
+REF-003 (36pp, "Version 21.0, November 2025"), REF-005 (190pp), REF-006
+(436pp), REF-007 (106pp, Shetty et al.), REF-008 (66pp), REF-009 (116pp),
+REF-010 (30pp, Sripathy et al. April 2024 — corroborated by Vol.4's own
+reference list p.186 entry 328), REF-011 bundle (4 files), REF-012 (96pp),
+REF-013 (168pp), REF-014 (38pp, Kothadiya/Mallya/Yadav), REF-015 (108pp,
+Hasanbeigi/Springer/Wei), REF-019 (128pp), plus the two mock .txt files.
+
+Explicitly flagged / restricted sources (kept as registered, unchanged):
+  REF-016 World Bank textile note — cover page confirms PAKISTAN focus
+          ("KNOWLEDGE NOTES / TEXTILE SECTOR / ENERGY EFFICIENCY AND
+          DECARBONIZATION (EE&D) OPPORTUNITIES / Pakistan..."); Geography
+          field "Pakistan (methods transferable)"; notes "BACKGROUND ONLY
+          for India... do not use as India data source without verification".
+          Not reviewed beyond cover; remains "Needs review".
+  REF-017 IEA CCUS 2020 — Link-only; PDF never obtained (blob asset URL
+          unconfirmed). No content claims anywhere in the workflow.
+  REF-018 IRENA 2020 — Link-only; HTTP 403 on automated download. No content
+          claims; manual access required.
+  REF-003 CEA — user guide PDF authentic; the companion Excel database was
+          never downloaded and no CEA numbers are extracted anywhere.
+  REF-022 sectors.ts — carries a citation to "Vol. 4, Ch. 3.2" for values
+          (1550/1900) that could not be located in the Vol.4 text layer.
+          Treated as UNVERIFIED provenance; do not cite Vol.4 for those
+          numbers until page-verified (see Section 8).
+  REF-021 PROJECT_STATE.md — values (390/~800/~700) carry no in-file
+          citation; treated as unverified project context, not source data.
+
+No fabricated metadata: where a field could not be verified it is marked as
+such (e.g. REF-015 horizon "to 2035/2050 (check on review)"; scenario rows
+"to be extracted"; REF-017/018 local paths empty).
+
+================================================================================
+10. SCENARIO / EXTRACTION / COMPARISON QUALITY (audit item 5)
+================================================================================
+- Provenance: every REAL extracted value added or pre-existing carries
+  Reference_ID + Scenario_ID + Source_Location (page/table) + unit + year +
+  geography + scope/boundary where stated. QO-REAL-001/002 and AS-REAL-001
+  cite "REF-004 PDF p.25 (printed p.xxiii) Table E1" with the verbatim table
+  row in the excerpt column. Mock rows are labelled MOCK in ID + Mock column
+  + red styling and say "no real source" in caveats.
+- Missingness vocabulary: after the fixes, the four notions are distinct:
+    "Not reported"    = reviewed material checked, value absent (scoped to
+                        the pages actually reviewed; see USAGE.txt change)
+    "Unclear"         = value reported but interpretation/boundary ambiguous
+                        (GAP-MOCK-002, GAP-REAL-001)
+    "Not extracted yet" = no extraction performed yet for that cell
+                        (generated matrices; NEW distinction this audit)
+    "Not applicable"  = genuinely does not apply (not currently used by any
+                        row; available in vocabulary)
+  No row conflates these any more (C2/I2/I3 fixed; CMP-MOCK-004 keeps "scope
+  boundary NOT REPORTED by source" — accurate for that mock source).
+- No averaging/reconciliation: CMP rows carry Comparability_Status and
+  Key_Difference instead of merged values; the only conversion in the
+  workbook (kgCO2/t -> tCO2/t, divide by 1000) is documented on the
+  observation row (QO-MOCK-004) with the original preserved alongside the
+  normalized value; the three cement figures sit in separate comparison rows,
+  each marked "Not comparable".
+- Unsupported entries: none found beyond what is already flagged (the two
+  unreviewed-by-nature link-only sources carry no data rows; the 9
+  keyword-scan scenario rows are explicitly "to be extracted" placeholders).
+  Mock values are isolated to Mock-labelled rows and REF-MOCK references.
+- Residual honesty gaps (documented, not fixable by automation): the 10
+  keyword-scan sources need human reading before their scenario rows can be
+  completed; REF-015's per-country split is unknown until reviewed.
+
+================================================================================
+11. REMAINING UNRESOLVED ISSUES AND MISSING EVIDENCE
+================================================================================
+  U1  Cement 2070 CPS figure (Section 8): need Vol.4 Ch.3 pathway table/chart
+      (image OCR or table reading) and/or the original source behind
+      PROJECT_STATE.md's ~800/~700. Owner: human reviewer.
+  U2  REF-017 IEA CCUS 2020 PDF: obtain from a confirmed URL; until then all
+      CCUS cost values in the existing models remain traceable only to the
+      repo's prior parameter sheets (REF-020), not to the report itself.
+  U3  REF-018 IRENA 2020 PDF: HTTP 403; needs manual browser download.
+  U4  REF-003 CEA companion Excel: not downloaded; grid-EF station data
+      unverified beyond the user guide.
+  U5  Ten sources keyword-scanned but not content-reviewed (REF-002, 005,
+      008, 009, 010, 012, 013, 014, 015, 019 - see Section 4): their scenario
+      register rows are placeholders pending human reading.
+  U6  REF-016 Pakistan WB note: decide whether to retain as methods-only
+      reference or drop at the next register clean-up.
+  U7  Vol.4 full methodology chapter (scenario definitions beyond Table E1)
+      not yet read; SC-NITIV4-001/002 definitions remain "to be extracted".
+  U8  sectors.ts "Ch. 3.2" citation for 1550/1900: verify page-level (may be
+      chart images); until then do not cite Vol.4 for those figures.
+
+================================================================================
+12. FINAL STATUS
+================================================================================
+READY TO USE (verified this audit):
+  - The six workbooks as a SCHEMA + WORKFLOW framework: 363/363 structural
+    checks pass; IDs, FKs, vocabularies, mock labelling and file-existence
+    rules all hold; rebuild/validation/matrix scripts run cleanly from the
+    folder.
+  - The four REAL provenance-verified cement/Table-E1 values (1592/1985 Mt,
+    clinker ratios) and the fully-cited discrepancy chain
+    (GAP-REAL-001 + CMP-REAL-001..003 + EV-REAL-001..003) — the values are
+    verbatim extractions, though their interpretation awaits human review.
+  - The per-source register metadata (titles/publishers/URLs/local paths) for
+    all 16 downloaded sources.
+
+TEMPLATE / MOCK ONLY:
+  - REF-MOCK-A/B and every row with Mock="MOCK" (4 scenarios, 4 quant, 2 qual,
+    3 assumptions, 2 evidence, 2 mappings, 5 comparisons, 2 gaps, 5 matrix
+    rows) are illustrative fiction. Never cite.
+  - The generated matrices are derived views, not data.
+
+REQUIRES HUMAN SOURCE REVIEW BEFORE ANY MODEL USE:
+  - The 10 keyword-scan sources (U5) and the unreviewed portions of REF-001
+    (beyond pp.31-34) and REF-004 (beyond front matter + Exec Summary).
+  - The cement 2070 discrepancy (U1) — no value adopted.
+  - Link-only REF-017/REF-018 (U2/U3) and the CEA Excel (U4).
+  - All model mappings remain "Provisional" (MM-REAL-001 explicitly blocked).
+
+  In short: the workflow apparatus is genuinely ready; the real DATA content
+  is deliberately minimal (4 verified values + a fully-evidenced unresolved
+  discrepancy) and everything else is an honest, labelled placeholder. The
+  earlier "complete" claim was true of the scaffolding, not of research
+  coverage — this report supersedes it.
+
+================================================================================
+END OF REPORT
+================================================================================

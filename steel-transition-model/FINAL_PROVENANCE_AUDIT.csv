@@ -1,0 +1,14 @@
+Parameter,Source,Page,Value,Unit,Year,Boundary,Geography,Technology,Status,Verification
+CAPEX_ELECTROLYSER_H2DRI,IEA Iron & Steel Technology Roadmap 2020,"p.108, Fig 2.12 notes",452.0,USD/kWe,2020,process equip + EPC (incl. electrolysers),Global,H2-DRI-EAF,FROZEN_EXTERNAL,PRIMARY SOURCE VERIFIED (IEA 2020 extracted text)
+OPEX_ELECTROLYSER_H2DRI,IEA Iron & Steel Technology Roadmap 2020,"p.108, Fig 2.12 notes",7.0,USD/kWe,2020,same as CAPEX boundary,Global,H2-DRI-EAF,FROZEN_EXTERNAL,PRIMARY SOURCE VERIFIED (IEA 2020 extracted text)
+CAPEX_ANNUALISED_H2_DRI_EAF_PLANT,NITI Aayog 2026 Vol.9,Annexure-2 p.75,"69,750",INR million/Mt,2025,boundary undefined,India,H2-DRI-EAF,CANDIDATE_EXTERNAL,"SOURCE VERIFIED (NITI PDF in repo), boundary NOT verified"
+CEEW_2023_COAL_DRI_EAF_EE_CAPEX,CEEW 2023 Evaluating Net-zero for Indian Steel,"ES/p.4, Fig 30(d)/31",362,USD million,2023,energy-efficiency retrofit only,India,Coal-DRI-EAF,CANDIDATE_EXTERNAL,NOT INDEPENDENTLY VERIFIED (CEEW PDF not in repo)
+TATA_LUDHIANA_EAF_CAPEX,Tata Steel Annual Report 2026,Annual Report 2026,"32,000",INR million,2026,0.75 MTPA 100% scrap EAF,India/Ludhiana,Scrap-EAF,CANDIDATE_EXTERNAL,PRIMARY SOURCE VERIFIED (MoS AR 2025-26 extracted text)
+SCRAP_GSI_2025_FY24,MoS Greening the Steel Sector 2025,"Table 1.1, Fig 1.7, Sec 7.4.2",33.36 / 25-30 / 4.74-9.91,MT,FY2023-24,national scrap consumption/availability/imports,India,ALL,FROZEN_EXTERNAL,PRIMARY SOURCE VERIFIED (MoS GSI 2025 extracted text)
+INTENSITY_LIVE_SCRAP_Scrap_EAF,World Steel Association / IEA,WSA fact sheet / IEA (PENDING),null,t/t steel,2024,pure-scrap EAF charge,India,Scrap-EAF,EXTERNAL_PENDING,NOT INDEPENDENTLY VERIFIED (WSA fact sheet not in repo)
+INTENSITY_LIVE_SCRAP_Coal_DRI_EAF,NITI Aayog Vol.4,Page 15,0.2,t/t steel,2024,scrap charged to EAF in DRI-EAF,India,Coal-DRI-EAF,FROZEN,PRIMARY SOURCE VERIFIED (Vol.4 extracted text)
+INTENSITY_LIVE_SCRAP_H2_DRI_EAF,NITI Aayog Vol.4,Page 15,0.2,t/t steel,2024,scrap charged to EAF in H2-DRI-EAF,India,H2-DRI-EAF,FROZEN,PRIMARY SOURCE VERIFIED (Vol.4 extracted text)
+CDRI_GSI_IF_national,MoS Greening the Steel Sector 2025,Table 1.2(b) p.30-31,0.59 DRI / 0.41 scrap,share,2023-24,standalone IF national,India,Coal-DRI-IF,FROZEN_EXTERNAL,PRIMARY SOURCE VERIFIED (MoS GSI 2025 extracted text)
+CDRI_IBM_national,IBM Indian Minerals Yearbook 2022,IMY 2022,0.40 DRI / 0.50 scrap,share,FY2021-22,national IF avg (~847 IFs),India,Coal-DRI-IF,FROZEN_EXTERNAL,NOT INDEPENDENTLY VERIFIED (IBM IMYB not in repo)
+CDRI_CEEW_CLUSTER,CEEW coal-based DRI plant surveys 2024,cluster survey,0.875 DRI / 0.125 scrap,share,2023-24,30 plants Bellary/Raipur/Raigarh,India,Coal-DRI-IF,PLANT_SPECIFIC_EXTERNAL,NOT INDEPENDENTLY VERIFIED (CEEW survey not in repo)
+NATURE_2025_H2DRI_CAPEX,Nature Communications 2025,Supplementary Table 9,716,EUR/tCS (100% DRI),2022,H2-DRI-EAF incl. EAF+electrolyser+shaft,EU/global,H2-DRI-EAF,CANDIDATE_EXTERNAL,NOT INDEPENDENTLY VERIFIED (Nature paper not in repo)

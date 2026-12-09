@@ -1,0 +1,26 @@
+﻿Sector,Parameter,Central_value,Low_value,High_value,Unit,Sensitivity_driver,Provenance,Notes
+Steel,H2-DRI-EAF CAPEX,64.2,40,120,USD/t/yr,Very high — determines H2 steel adoption timing,PROJECT_PROPOSAL,IEA range 40-100; India-specific cost unclear
+Steel,Green H2 price 2030,3.5,1.5,6.0,USD/kg,Very high — H2-DRI-EAF fuel cost dominant,PROJECT_PROPOSAL,IRENA best/worst case; India NGHM target 1 USD/kg
+Steel,Scrap supply Mode B 2040,35,15,70,Mt/yr,High — Mode B EoL timing determines Scrap-EAF scale,PROJECT_PROPOSAL,"Weibull parameters b=2.5,  theta=20 uncertain"
+Steel,Carbon price CPS 2050,60,30,100,USD/tCO2,Medium — switches route economics,PROJECT_PROPOSAL,India carbon market development pace uncertain
+Steel,Coal-DRI-IF existing capacity,78,60,95,Mt/yr,Medium — dominates near-term CO2 accounting,PROJECT_PROPOSAL,Survey-based; no systematic register
+Steel,Coking coal price 2030,140,100,200,USD/t,High — BF-BOF VOM sensitive,EXTERNAL,Spot price volatile; geopolitical risk
+Cement,SCM supply decline rate NZS,Depends on coal retirements,50% of CPS at same year,CPS level,Mt/yr SCM,Very high — binding constraint determines blended cement ceiling,EXTERNAL,Coal power phase-out pace is policy-uncertain
+Cement,LC3 CAPEX at scale,105,85,130,USD/t/yr,High — determines LC3 commercial viability,PROJECT_PROPOSAL,IIT Madras pilot to commercial scale uncertain
+Cement,CCUS CAPEX cement sector,250,180,380,USD/t/yr,Very high — CCUS needed for process CO2; no other option,PROJECT_PROPOSAL,Limited commercial scale; wide range
+Cement,Alt fuel substitution rate,0.30,0.15,0.50,fraction of thermal energy,Medium — waste/biomass availability variable,EXTERNAL,GIZ 2022; waste policy determines availability
+Cement,Clinker factor reduction pace,Scenario-driven,0.65 by 2050,0.80 by 2050 (slow),t clinker/t cement,High — core decarbonisation driver,PROJECT_PROPOSAL,BIS standards + market acceptance
+Aluminium,Inert anode CAPEX 2035,4200,3000,6000,USD/t/yr,Very high — breakthrough technology cost unknown,PROJECT_PROPOSAL,Commercial prototype only; Elysis 2022 press release
+Aluminium,PFC emission factor India,1.0-1.8 (route dependent),0.5,3.0,tCO2e/t Al,High — India plant-specific data sparse,EXTERNAL,IPCC Tier 1 default; India Tier 2 data needed
+Aluminium,Scrap supply trajectory NZS 2050,7.0,4.0,12.0,Mt/yr,High — depends on Al stock turnover timing,EXTERNAL,EoL lag 15-40yr; EV/solar Al stock very recent
+Aluminium,RE-Primary CAPEX premium,3400,2800,4200,USD/t/yr,High — RE + storage cost addition highly uncertain,PROJECT_PROPOSAL,IAI scenario analysis; 20-30% premium estimate
+Fertiliser,Green H2 CAPEX 2030,1600,900,2500,USD/t NH3/yr,Very high — Green-H2 route economics,PROJECT_PROPOSAL,IRENA best/high case; India-specific unknown
+Fertiliser,Gas SMR gas intensity,32.5,28,36,GJ/t NH3,Low — established technology range,EXTERNAL,IEA Appendix; well-characterised
+Fertiliser,Urea fraction of NH3 product,0.82,0.70,0.90,fraction,Medium — determines CO2 sequestration credit size,EXTERNAL,India urea dominance; DAP shift possible
+Fertiliser,SMR process CO2 capture rate (CCS),0.90,0.85,0.95,fraction,Medium — residual CO2 from blue ammonia,PROJECT_PROPOSAL,Largemouth CCS projects demonstrate 90%
+Fertiliser,Coal gasification CO2,2.90,2.50,3.20,tCO2/t NH3,Medium — range from literature,EXTERNAL,IEA 2022 range; India plant-specific uncertain
+Textile,Coal energy intensity (GJ/t),16.0,13.0,22.0,GJ/t fibre,Very high — no systematic India-wide data,EXTERNAL_PENDING,BEE PAT only covers large plants; MSME unmeasured
+Textile,Recycled fibre supply NZS 2050,3.5,1.5,7.0,Mt/yr,High — collection infrastructure undeveloped,EXTERNAL_PENDING,EU collection rate as benchmark; India much lower currently
+Textile,Green H2 steam capex,450,300,700,USD/t/yr,Very high — no textile-specific H2 plant data,PROJECT_PROPOSAL,General industrial H2 burner cost + safety systems
+Textile,Biomass supply (textile share),800,400,1500,GJ/yr sector allocation,Medium — political allocation of competing uses,EXTERNAL,Competing uses: cooking / power / brick kilns
+Textile,RE electrified CAPEX,350,250,500,USD/t/yr,High — electric boiler + heat pump costs uncertain,EXTERNAL_PENDING,EU JRC reference; India climate/process conditions differ

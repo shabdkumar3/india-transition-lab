@@ -78,25 +78,44 @@ def surviving(existing, y, lifetime):
 
 def _route(rid): return CFG["routes"][rid]
 
-def route_co2_intensity(rid: str, sc: str, y: int, grid_ei_override=None) -> float:
+def _sec_mult(sec_improvement_traj, y: int) -> float:
+    """Research extension (four-sector research phase, 2026-10-26): year-specific
+    fractional SEC improvement multiplier applied to coal/gas thermal intensity.
+    Default 1.0 (unchanged behaviour) when no trajectory is supplied."""
+    if not sec_improvement_traj:
+        return 1.0
+    frac = interp({str(k): float(v) for k, v in sec_improvement_traj.items()}, y)
+    return max(0.0, 1.0 - frac)
+
+def route_co2_intensity(rid: str, sc: str, y: int, grid_ei_override=None,
+                         re_procurement_traj=None, sec_improvement_traj=None) -> float:
     """
     CO2 intensity (tCO2/t fibre) for route in year y.
     Coal/gas CO2 from fuel use + electricity scope 2 CO2.
     Biomass combustion CO2 = zero (biogenic lifecycle accounting).
+
+    Research extensions (four-sector research phase, 2026-10-26):
+      re_procurement_traj: {year_str: fraction} replaces the RE-Electrified
+        route's hardcoded re_frac=0.80 with a year-interpolated corporate
+        RE-procurement share (INT-02). Default: None (unchanged 0.80).
+      sec_improvement_traj: {year_str: fraction} applied as a multiplier on
+        coal_gj_per_t / gas_gj_per_t (INT-04, mirrors cement's sec_improvement
+        pattern). Default: None (unchanged behaviour).
     """
     rc      = _route(rid)
     grid_ei = grid_ei_override if grid_ei_override is not None else interp_sc(CFG["electricity"]["grid_ei_tco2_per_kwh"], sc, y)
     kwh     = rc.get("elec_kwh_per_t", 2800)
+    _sm     = _sec_mult(sec_improvement_traj, y)
 
     elec_co2 = kwh * grid_ei
 
     if rid == "Coal-Conventional":
-        coal_gj = rc.get("coal_gj_per_t", 16.0)
+        coal_gj = rc.get("coal_gj_per_t", 16.0) * _sm
         coal_co2 = coal_gj * EF_COAL_T_CO2_PER_GJ
         return coal_co2 + elec_co2
 
     elif rid == "Gas-Transition":
-        gas_gj = rc.get("gas_gj_per_t", 14.5)
+        gas_gj = rc.get("gas_gj_per_t", 14.5) * _sm
         gas_co2 = gas_gj * EF_GAS_T_CO2_PER_GJ
         return gas_co2 + elec_co2
 
@@ -107,8 +126,10 @@ def route_co2_intensity(rid: str, sc: str, y: int, grid_ei_override=None) -> flo
     elif rid == "RE-Electrified":
         # Uses RE electricity; near-zero if RE powered
         # In the model we still track grid EI for the portion on grid
-        # (simplified: assume 80% RE + 20% grid for RE-Electrified)
-        re_frac = 0.80
+        if re_procurement_traj:
+            re_frac = interp({str(k): float(v) for k, v in re_procurement_traj.items()}, y)
+        else:
+            re_frac = 0.80  # unchanged default (simplified: assume 80% RE + 20% grid)
         elec_co2_blended = kwh * (grid_ei * (1.0 - re_frac) + 0.0 * re_frac)
         return elec_co2_blended
 
@@ -183,6 +204,9 @@ def build_lp(sc: str, overrides: Dict[str, Any]) -> Tuple[np.ndarray, lil_matrix
     bio_cap_mult      = float(overrides.get("biomass_cap_mult", 1.0))
     rec_cap_mult      = float(overrides.get("recycled_cap_mult", 1.0))
     recycled_cap_pct   = overrides.get("recycled_cap_pct")
+    # ── Research extensions (four-sector research phase, 2026-10-26) ──
+    re_procurement_traj  = overrides.get("re_procurement_trajectory")  # {year_str: fraction}
+    sec_improvement_traj = overrides.get("sec_improvement")            # {year_str: fraction}
 
     c   = np.zeros(NV)
     lb  = np.zeros(NV)
@@ -242,12 +266,13 @@ def build_lp(sc: str, overrides: Dict[str, Any]) -> Tuple[np.ndarray, lil_matrix
             if rid in gp_routes:
                 gp_val = interp_sc(CFG["policy"]["green_premium_usd_per_t"], sc, y) + green_prem_ov
 
-            # Fuel cost
+            # Fuel cost (SEC-improvement multiplier applied to thermal routes only)
+            _sm_r = _sec_mult(sec_improvement_traj, y)
             fuel_cost = 0.0
             if rid == "Coal-Conventional":
-                fuel_cost = rc.get("coal_gj_per_t", 16.0) * p_coal_gj
+                fuel_cost = rc.get("coal_gj_per_t", 16.0) * _sm_r * p_coal_gj
             elif rid == "Gas-Transition":
-                fuel_cost = rc.get("gas_gj_per_t", 14.5) * p_gas_gj
+                fuel_cost = rc.get("gas_gj_per_t", 14.5) * _sm_r * p_gas_gj
             elif rid == "Biomass-Cogen":
                 fuel_cost = rc.get("biomass_gj_per_t", 18.0) * p_bio_gj
             elif rid == "Green-H2-Steam":
@@ -260,11 +285,14 @@ def build_lp(sc: str, overrides: Dict[str, Any]) -> Tuple[np.ndarray, lil_matrix
                 elec_cost = kwh * p_elec
 
             # CO2 intensity with optional grid EI override
-            co2_int = route_co2_intensity(rid, sc, y)
+            co2_int = route_co2_intensity(rid, sc, y, re_procurement_traj=re_procurement_traj,
+                                           sec_improvement_traj=sec_improvement_traj)
             if grid_ei_y is not None:
                 # Re-compute from route with overridden grid EI; guarantees consistency
                 # with per-route grid share (e.g. RE-Electrified uses only 20% grid).
-                co2_int = max(0.0, route_co2_intensity(rid, sc, y, grid_ei_override=grid_ei_y))
+                co2_int = max(0.0, route_co2_intensity(rid, sc, y, grid_ei_override=grid_ei_y,
+                                                        re_procurement_traj=re_procurement_traj,
+                                                        sec_improvement_traj=sec_improvement_traj))
 
             ann_cap = crf(wacc_r, lifetime) * capex
             c[_CAP(ri, ti)] += dfy * (ann_cap + fom)
@@ -312,9 +340,12 @@ def build_lp(sc: str, overrides: Dict[str, Any]) -> Tuple[np.ndarray, lil_matrix
         row = {_CO2(ti): -1.0}
         for ri, rid in enumerate(ROUTE_IDS):
             if grid_ei_y is not None:
-                co2_i = max(0.0, route_co2_intensity(rid, sc, y, grid_ei_override=grid_ei_y))
+                co2_i = max(0.0, route_co2_intensity(rid, sc, y, grid_ei_override=grid_ei_y,
+                                                       re_procurement_traj=re_procurement_traj,
+                                                       sec_improvement_traj=sec_improvement_traj))
             else:
-                co2_i = route_co2_intensity(rid, sc, y)
+                co2_i = route_co2_intensity(rid, sc, y, re_procurement_traj=re_procurement_traj,
+                                             sec_improvement_traj=sec_improvement_traj)
             row[_ACT(ri, ti)] = co2_i
         add(row, 0.0, 0.0)
 
@@ -396,6 +427,8 @@ def _solve(sc: str, overrides: Dict[str, Any]) -> Dict:
     green_prem_ov     = float(overrides.get("green_premium", 0.0))
     pli_active        = bool(overrides.get("pli_active", True))
     grid_ei_2070_ov   = overrides.get("grid_ei_2070")
+    re_procurement_traj  = overrides.get("re_procurement_trajectory")
+    sec_improvement_traj = overrides.get("sec_improvement")
     _bio_base         = CFG["feedstocks"]["biomass"]["price_usd_per_gj"] if "feedstocks" in CFG else {"CPS": {2024: 2.5}, "NZS": {2024: 2.5}}
 
     for ti, y in enumerate(YEARS):
@@ -413,7 +446,9 @@ def _solve(sc: str, overrides: Dict[str, Any]) -> Dict:
             act  = max(0.0, x[_ACT(ri, ti)])
             cap  = max(0.0, x[_CAP(ri, ti)])
             ncap = max(0.0, x[_NCAP(ri, ti)])
-            co2  = route_co2_intensity(rid, sc, y, grid_ei_override=_grid_ei_r) * act
+            co2  = route_co2_intensity(rid, sc, y, grid_ei_override=_grid_ei_r,
+                                        re_procurement_traj=re_procurement_traj,
+                                        sec_improvement_traj=sec_improvement_traj) * act
             capex_r = rc["capex_usd_per_t"] * float(capex_by_route.get(rid, 1.0))
             fom_r   = rc["fom_usd_per_t_yr"]
             vom_r   = rc["vom_residual_usd_per_t"]
@@ -426,10 +461,11 @@ def _solve(sc: str, overrides: Dict[str, Any]) -> Dict:
             p_re_r      = interp_sc(CFG["electricity"]["re_price_usd_per_kwh"], sc, y) + re_price_adj / 1000.0
             p_elec_r    = interp_sc(CFG["electricity"]["price_usd_per_kwh"], sc, y)
             p_h2_kg_r   = interp_sc(CFG["h2_price_usd_per_kg"], sc, y)
+            _sm_s = _sec_mult(sec_improvement_traj, y)
             if rid == "Coal-Conventional":
-                fuel_cost_r = rc.get("coal_gj_per_t", 16.0) * p_coal_gj_r
+                fuel_cost_r = rc.get("coal_gj_per_t", 16.0) * _sm_s * p_coal_gj_r
             elif rid == "Gas-Transition":
-                fuel_cost_r = rc.get("gas_gj_per_t", 14.5) * p_gas_gj_r
+                fuel_cost_r = rc.get("gas_gj_per_t", 14.5) * _sm_s * p_gas_gj_r
             elif rid == "Biomass-Cogen":
                 fuel_cost_r = rc.get("biomass_gj_per_t", 18.0) * p_bio_gj_r
             elif rid == "Green-H2-Steam":

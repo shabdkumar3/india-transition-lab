@@ -1,0 +1,21 @@
+﻿sector,backend_file,location,parameter,source_unit,target_unit,conversion,formula,status,notes
+cement,cement_config.yaml,grid_ei section,grid_ei_tco2_per_kwh,tCO2/kWh (corrected),tCO2/kWh,none,0.00071 tCO2/kWh (was 0.710 kg/kWh),FIXED,Fixed in prior session - was causing 1000x intensity error
+cement,cement_backend_v3.py,L220 grid_ei_2070 Lab override,ei_2024_kg,kgCO2/kWh,tCO2/kWh,÷1000,grid_ei_y = (ei_2024_kg + ...) / 1000.0,FIXED,Fixed this session - was giving 1000x error in Lab mode only
+aluminium,aluminium_backend_v3.py,L191 grid_ei_2070 Lab override,ei_2024_kg,kgCO2/kWh,tCO2/kWh,÷1000,grid_ei_y = (ei_2024_kg + ...) / 1000.0,FIXED,Same bug as cement - fixed this session
+textile,textile_backend_v3.py,L185 grid_ei_2070 Lab override,ei_2024_kg,kgCO2/kWh,tCO2/kWh,÷1000,grid_ei_y = (ei_2024_kg + ...) / 1000.0,FIXED,Same bug as cement - fixed this session
+fertiliser,fertiliser_config.yaml,NG-SMR route,ccus_capture_rate,N/A,N/A,removed,Removed from NG-SMR and Coal-Gasif routes,FIXED,Was being applied to routes without CCS installed
+fertiliser,fertiliser_config.yaml,NG-SMR-CCS route,process_co2_t_per_t_nh3,tCO2/t NH3 (gross),tCO2/t NH3 (gross),none,Changed from 0.18 (post-capture) to 1.65 (pre-capture),FIXED,Code applies ccus_capture_rate so input must be gross
+cement,cement_backend_v3.py,L380,process_co2_kg_per_kg_clinker,kgCO2/kgClinker = tCO2/tClinker,tCO2/tCement,×clinker_factor,process_co2 = clinker_factor × rc[process_co2_kg_per_kg_clinker],OK,kg/kg = t/t so no conversion needed; YAML value ~0.525 is tCO2/t clinker
+cement,cement_backend_v3.py,L381,COAL_GCV_GJ_T,GJ/t,t coal per t cement,÷GCV,coal_t_per_t = clinker_factor × thermal_sec / COAL_GCV_GJ_T,OK,thermal_sec in GJ/t clinker; GCV=26 GJ/t coal
+cement,cement_backend_v3.py,L384,grid_ei_use,tCO2/kWh,tCO2/t cement,×kWh/t,elec_co2 = kwh × grid_ei_use,OK,units consistent after fix
+aluminium,aluminium_config.yaml,grid_ei_tco2_per_kwh,grid_ei_tco2_per_kwh,tCO2/kWh,tCO2/kWh,none,0.00071 (correct),OK,Was never broken in aluminium config
+textile,textile_config.yaml,grid_ei_tco2_per_kwh,grid_ei_tco2_per_kwh,tCO2/kWh,tCO2/kWh,none,0.00071 (correct),OK,Was never broken in textile config
+fertiliser,fertiliser_config.yaml,grid_ei_tco2_per_kwh,grid_ei_tco2_per_kwh,tCO2/kWh,tCO2/kWh,none,0.00071 (correct),OK,Was never broken in fertiliser config
+cement,cement_backend_v3.py,L210,elec_price_adj,$/MWh,$/kWh,÷1000,p_elec_kwh = base + elec_price_adj / 1000.0,OK,Frontend sends MWh adj converted to kWh for LP
+aluminium,aluminium_backend_v3.py,L221-226,re_price_adj / grid_price_adj,$/MWh,$/kWh,÷1000,p_elec = base + adj / 1000.0,OK,Same pattern as cement
+textile,textile_backend_v3.py,L197,re_price_adj,$/MWh,$/kWh,÷1000,p_re = base + re_price_adj / 1000.0,OK,Same pattern
+cement,cement_backend_v3.py,L506,elec_by_route_twh,kWh,TWh,÷1e3,"{r: round(v * 1e-3, 4) for r,v in elec_by_route.items()}",OK,Display conversion: backend stores kWh then converts for output
+cement,cement_backend_v3.py,L591,ef_2024 routes endpoint,kgCO2/kWh (was),tCO2/kWh,interp_sc,"now uses interp_sc(CFG[...grid_ei...], 'CPS', 2024)",FIXED,Was hardcoded 0.710 (kgCO2/kWh treated as tCO2/kWh)
+steel,webapp/app/main.py,L589,total_prod,Mt,Mt,sum,total_prod = sum(prod.values()),FIXED,Was not emitted in response; added total_production field
+fertiliser,fertiliser_backend_v3.py,L209,_gh2_kwh_per_t,kWh/t NH3,kWh/t NH3,none,10500 kWh/t NH3 (353 kgH2/t × ~55 kWh/kgH2 + overhead),OK,Documented in code; larger than stoichiometric due to efficiency losses
+textile,textile_config.yaml,ef_coal,coal_ef_per_gj,kgCO2/GJ,tCO2/t coal,×coalGCV/1000 or direct,94.2 kgCO2/GJ IPCC 2006,OK,Used as tCO2/GJ in objective after ÷1000 in code

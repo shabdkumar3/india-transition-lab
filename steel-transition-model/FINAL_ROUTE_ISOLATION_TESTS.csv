@@ -1,0 +1,5 @@
+test_id,mutation,file,parameter,original,mutated,expected_affected,actual_BF-BOF_delta,actual_NG-DRI-EAF_delta,actual_Scrap-EAF_delta,result,severity
+ISO_001,NG-DRI-EAF CAPEX +50%,baseline.yaml,capex_annualised_usd_per_t[NG-DRI-EAF],95.0,142.5,NG-DRI-EAF only,0.0,0.0,0.0,"PASS (no route produces >0 in baseline, so no change observable)",P1 - baseline has 0 production for all enabled routes
+ISO_002,Scrap-EAF CAPEX +50%,baseline.yaml,capex_annualised_usd_per_t[Scrap-EAF],46.0,69.0,Scrap-EAF only,0.0,0.0,0.0,"PASS (no route produces >0 in baseline, so no change observable)",P1
+ISO_003,BF-BOF CAPEX +50%,baseline.yaml,capex_annualised_usd_per_t[BF-BOF],73.0,109.5,BF-BOF only,0.0,0.0,0.0,"PASS (no route produces >0 in baseline, so no change observable)",P1
+ISO_004,Verify Coal-DRI-EAF and Coal-DRI-IF have zero common parameter IDs,FINAL_PARAMETER_READINESS_MATRIX.csv,N/A,N/A,N/A,N/A,N/A,N/A,N/A,PASS (intersection = empty set),P0

@@ -1,0 +1,100 @@
+parameter_id,route,category,value,unit,provenance,readiness,blocker
+CAPEX_ANNUALISED_BF_BOF,BF-BOF,CAPEX,73.0,USD/t,FROZEN_EXTERNAL,FROZEN,
+OPEX_FIXED_BF_BOF,BF-BOF,FOM,68.0,USD/t,FROZEN_EXTERNAL,FROZEN,
+VOM_BF_BOF,BF-BOF,VOM,0.0,USD/t,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+CAPEX_ANNUALISED_NG_DRI_EAF,NG-DRI-EAF,CAPEX,95.0,USD/t,FROZEN_EXTERNAL,FROZEN,
+OPEX_FIXED_NG_DRI_EAF,NG-DRI-EAF,FOM,87.0,USD/t,FROZEN_EXTERNAL,FROZEN,
+VOM_NG_DRI_EAF,NG-DRI-EAF,VOM,0.0,USD/t,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+CAPEX_ANNUALISED_Scrap_EAF,Scrap-EAF,CAPEX,46.0,USD/t,FROZEN_EXTERNAL,FROZEN,
+OPEX_FIXED_Scrap_EAF,Scrap-EAF,FOM,43.0,USD/t,FROZEN_EXTERNAL,FROZEN,
+VOM_Scrap_EAF,Scrap-EAF,VOM,0.0,USD/t,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+PRICE_IRON_ORE,ALL,resource_price,80.0,USD/t,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+PRICE_SCRAP,ALL,resource_price,250.0,USD/t,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+PRICE_NATURAL_GAS,ALL,resource_price,6.0,USD/MBtu,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+PRICE_ELECTRICITY,ALL,resource_price,45.0,USD/MWh,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+PRICE_HYDROGEN,ALL,resource_price,1.9,USD/kg,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+PRICE_COKING_COAL,ALL,resource_price,140.0,USD/tce,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+PRICE_NON_COKING_COAL,ALL,resource_price,70.0,USD/tce,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+INTENSITY_LIVE_IRON_ORE_BF_BOF,BF-BOF,intensity,1.45,t/t steel,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+INTENSITY_LIVE_SCRAP_BF_BOF,BF-BOF,intensity,0.15,t/t steel,V4,FROZEN,
+INTENSITY_LIVE_COKING_COAL_BF_BOF,BF-BOF,intensity,,t/t steel,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+INTENSITY_LIVE_ELECTRICITY_ROUTE_BF_BOF,BF-BOF,intensity,0.05,MWh/t steel,V4,FROZEN,
+INTENSITY_LIVE_IRON_ORE_Coal_DRI_EAF,Coal-DRI-EAF,intensity,1.4,t/t steel,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+INTENSITY_LIVE_SCRAP_Coal_DRI_EAF,Coal-DRI-EAF,intensity,0.2,t/t steel,V4,FROZEN,
+INTENSITY_LIVE_NON_COKING_COAL_Coal_DRI_EAF,Coal-DRI-EAF,intensity,,t/t steel,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+INTENSITY_LIVE_ELECTRICITY_ROUTE_Coal_DRI_EAF,Coal-DRI-EAF,intensity,0.65,MWh/t steel,DERIVED,FROZEN,
+INTENSITY_LIVE_IRON_ORE_Coal_DRI_IF,Coal-DRI-IF,intensity,1.4,t/t steel,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+INTENSITY_LIVE_SCRAP_Coal_DRI_IF,Coal-DRI-IF,intensity,0.15,t/t steel,V4,FROZEN,
+INTENSITY_LIVE_NON_COKING_COAL_Coal_DRI_IF,Coal-DRI-IF,intensity,,t/t steel,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+INTENSITY_LIVE_ELECTRICITY_ROUTE_Coal_DRI_IF,Coal-DRI-IF,intensity,0.7,MWh/t steel,DERIVED,FROZEN,
+INTENSITY_LIVE_IRON_ORE_NG_DRI_EAF,NG-DRI-EAF,intensity,1.4,t/t steel,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+INTENSITY_LIVE_SCRAP_NG_DRI_EAF,NG-DRI-EAF,intensity,0.2,t/t steel,V4,FROZEN,
+INTENSITY_LIVE_NATURAL_GAS_NG_DRI_EAF,NG-DRI-EAF,intensity,10.7,GJ/t steel,V4,FROZEN,
+INTENSITY_LIVE_ELECTRICITY_ROUTE_NG_DRI_EAF,NG-DRI-EAF,intensity,0.55,MWh/t steel,DERIVED,FROZEN,
+INTENSITY_LIVE_IRON_ORE_H2_DRI_EAF,H2-DRI-EAF,intensity,1.4,t/t steel,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+INTENSITY_LIVE_SCRAP_H2_DRI_EAF,H2-DRI-EAF,intensity,0.2,t/t steel,V4,FROZEN,
+INTENSITY_LIVE_HYDROGEN_H2_DRI_EAF,H2-DRI-EAF,intensity,55.0,kg H2/t steel,V4,FROZEN,
+INTENSITY_LIVE_ELECTRICITY_ROUTE_H2_DRI_EAF,H2-DRI-EAF,intensity,0.6,MWh/t steel,DERIVED,FROZEN,
+INTENSITY_LIVE_SCRAP_Scrap_EAF,Scrap-EAF,intensity,,t/t steel,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+INTENSITY_LIVE_ELECTRICITY_ROUTE_Scrap_EAF,Scrap-EAF,intensity,0.4,MWh/t steel,DERIVED,FROZEN,
+ELEC_H2_ELECTROLYSIS,System,system_electricity,55.0,MWh/t H2,V4,FROZEN,
+EMISSIONS_COMBUSTION_BF_BOF,BF-BOF,emission,1.29,tCO2/t steel,V4,FROZEN,
+EMISSIONS_PROCESS_BF_BOF,BF-BOF,emission,1.25,tCO2/t steel,V4,FROZEN,
+EMISSIONS_COMBUSTION_Coal_DRI_EAF,Coal-DRI-EAF,emission,1.4,tCO2/t steel,V4,FROZEN,
+EMISSIONS_PROCESS_Coal_DRI_EAF,Coal-DRI-EAF,emission,0.85,tCO2/t steel,V4,FROZEN,
+EMISSIONS_COMBUSTION_Coal_DRI_IF,Coal-DRI-IF,emission,1.45,tCO2/t steel,V4,FROZEN,
+EMISSIONS_PROCESS_Coal_DRI_IF,Coal-DRI-IF,emission,0.85,tCO2/t steel,V4,FROZEN,
+EMISSIONS_COMBUSTION_NG_DRI_EAF,NG-DRI-EAF,emission,0.55,tCO2/t steel,V4,FROZEN,
+EMISSIONS_PROCESS_NG_DRI_EAF,NG-DRI-EAF,emission,0.45,tCO2/t steel,V4,FROZEN,
+EMISSIONS_COMBUSTION_H2_DRI_EAF,H2-DRI-EAF,emission,0.05,tCO2/t steel,V4,FROZEN,
+EMISSIONS_PROCESS_H2_DRI_EAF,H2-DRI-EAF,emission,0.0,tCO2/t steel,V4,FROZEN,
+EMISSIONS_COMBUSTION_Scrap_EAF,Scrap-EAF,emission,0.05,tCO2/t steel,V4,FROZEN,
+EMISSIONS_PROCESS_Scrap_EAF,Scrap-EAF,emission,0.0,tCO2/t steel,V4,FROZEN,
+INTENSITY_COKING_COAL_BF_BOF,BF-BOF,freeze_registry,0.89,t/t steel,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+INTENSITY_SCRAP_SCRAP_EAF,Scrap-EAF,freeze_registry,1.05,t/t steel,FROZEN_EXTERNAL,FROZEN,
+INTENSITY_NON_COKING_COAL_COAL_DRI_EAF,Coal-DRI-EAF,freeze_registry,,t/t steel,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+INTENSITY_NON_COKING_COAL_COAL_DRI_IF,Coal-DRI-IF,freeze_registry,,t/t steel,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+INTENSITY_IRON_ORE_BF_BOF,BF-BOF,freeze_registry,1.45,t/t steel,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+INTENSITY_IRON_ORE_COAL_DRI_EAF,Coal-DRI-EAF,freeze_registry,,t/t steel,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+INTENSITY_IRON_ORE_COAL_DRI_IF,Coal-DRI-IF,freeze_registry,,t/t steel,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+CAPEX_ELECTROLYSER_H2DRI,H2-DRI-EAF,freeze_registry,452.0,USD/kWe,FROZEN_EXTERNAL,FROZEN,
+OPEX_ELECTROLYSER_H2DRI,H2-DRI-EAF,freeze_registry,7.0,USD/kWe,FROZEN_EXTERNAL,FROZEN,
+CAPEX_ELECTROLYSER_INDIA_VRE_2035,H2-DRI-EAF,freeze_registry,500.0,USD/kW,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+CAPEX_H2_STORAGE_BOUNDS,H2-DRI-EAF,freeze_registry,,USD/kWh,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+CAPEX_ANNUALISED_COAL_DRI_EAF,Coal-DRI-EAF,freeze_registry,82.0,USD/t crude steel,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+CAPEX_ANNUALISED_COAL_DRI_IF,Coal-DRI-IF,freeze_registry,61.5,USD/t crude steel,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+CAPEX_ANNUALISED_H2_DRI_EAF_PLANT,H2-DRI-EAF,freeze_registry,,USD/t crude steel,CANDIDATE_EXTERNAL,CANDIDATE,EXTERNAL_PENDING: authoritative source not yet acquired
+OPEX_FIXED_COAL_DRI_EAF,Coal-DRI-EAF,freeze_registry,35.0,USD/t crude steel/year,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+OPEX_FIXED_COAL_DRI_IF,Coal-DRI-IF,freeze_registry,26.0,USD/t crude steel/year,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+OPEX_FIXED_H2_DRI_EAF_PLANT,H2-DRI-EAF,freeze_registry,,USD/t crude steel/year,EXTERNAL_PENDING,EXTERNAL_PENDING,EXTERNAL_PENDING: authoritative source not yet acquired
+CAPEX_ELECTROLYSER_H2DRI_BOUNDS,H2-DRI-EAF,freeze_registry,,USD/kWe,FROZEN_EXTERNAL,FROZEN,
+LEVELISED_COST_H2_DRI_INDIA,H2-DRI-EAF,freeze_registry,,USD/t crude steel,FROZEN_EXTERNAL,FROZEN,
+ELECTRICITY_H2_DRI_VOGL,H2-DRI-EAF,freeze_registry,3.48,MWh/t liquid steel,FROZEN_EXTERNAL,FROZEN,
+PRODUCTION_COST_H2_DRI_VOGL,H2-DRI-EAF,freeze_registry,,EUR/t steel,FROZEN_EXTERNAL,FROZEN,
+CAPEX_COMPONENTS_H2_DRI_VOGL,H2-DRI-EAF,freeze_registry,,EUR/kW (electrolyser); EUR/t annual capacity (plant),EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+VOM_ALL_ROUTES,ALL,freeze_registry,0.0,USD/t steel,EXTERNAL,CANDIDATE,CANDIDATE: boundary/currency/base-year verification required before promotion
+GRID_EMISSION_FACTOR_INDIA_2024,GRID,freeze_registry,0.727,tCO2/MWh,FROZEN_EXTERNAL,FROZEN,
+route_production_FY24-25_BF-BOF,Fleet,fleet,62.488,Mt,FROZEN_EXTERNAL,FROZEN,
+route_production_FY24-25_EAF,Fleet,fleet,31.612,Mt,FROZEN_EXTERNAL,FROZEN,
+route_production_FY24-25_IF,Fleet,fleet,58.08,Mt,FROZEN_EXTERNAL,FROZEN,
+route_capacity_FY24-25_BF-BOF_identifiable,Fleet,fleet,34.109,Mt,FROZEN_EXTERNAL,FROZEN,
+route_capacity_FY24-25_IF,Fleet,fleet,81.92,Mt,FROZEN_EXTERNAL,FROZEN,
+route_capacity_FY24-25_EAF_identifiable,Fleet,fleet,18.923,Mt,FROZEN_EXTERNAL,FROZEN,
+route_capacity_FY24-25_mixed_producers,Fleet,fleet,65.381,Mt,FROZEN_EXTERNAL,FROZEN,
+national_capacity_FY24-25,Fleet,fleet,200.333,Mt,FROZEN_EXTERNAL,FROZEN,
+national_production_FY24-25,Fleet,fleet,152.18,Mt,FROZEN_EXTERNAL,FROZEN,
+DEMAND_CPS_2024,Demand,demand,144.29,Mt,FROZEN_EXTERNAL,FROZEN,
+DEMAND_CPS_2050,Demand,demand,624.0,Mt,FROZEN_EXTERNAL,FROZEN,
+DEMAND_CPS_2070,Demand,demand,821.0,Mt,FROZEN_EXTERNAL,FROZEN,
+DEMAND_NZS_2024,Demand,demand,144.29,Mt,FROZEN_EXTERNAL,FROZEN,
+DEMAND_NZS_2050,Demand,demand,624.0,Mt,FROZEN_EXTERNAL,FROZEN,
+DEMAND_NZS_2070,Demand,demand,821.0,Mt,FROZEN_EXTERNAL,FROZEN,
+DISCOUNT_RATE,System,discount_rate,0.08,fraction/yr,PROJECT_PROPOSAL,PROJECT_PROPOSAL,PROJECT_PROPOSAL: no external source; sensitivity use only
+AVAILABILITY_BF_BOF,BF-BOF,availability,0.9,fraction,PROJECT_PROPOSAL,PROJECT_PROPOSAL,PROJECT_PROPOSAL: no external source; sensitivity use only
+AVAILABILITY_NG_DRI_EAF,NG-DRI-EAF,availability,0.9,fraction,PROJECT_PROPOSAL,PROJECT_PROPOSAL,PROJECT_PROPOSAL: no external source; sensitivity use only
+AVAILABILITY_Scrap_EAF,Scrap-EAF,availability,0.9,fraction,PROJECT_PROPOSAL,PROJECT_PROPOSAL,PROJECT_PROPOSAL: no external source; sensitivity use only
+LIFETIME_YEARS,ALL,lifetime,25,years,PROJECT_PROPOSAL,PROJECT_PROPOSAL,PROJECT_PROPOSAL: no external source; sensitivity use only
+START_YEAR_BF_BOF,BF-BOF,start_year,2024,year,PROJECT_PROPOSAL,PROJECT_PROPOSAL,PROJECT_PROPOSAL: no external source; sensitivity use only
+START_YEAR_NG_DRI_EAF,NG-DRI-EAF,start_year,2024,year,PROJECT_PROPOSAL,PROJECT_PROPOSAL,PROJECT_PROPOSAL: no external source; sensitivity use only
+START_YEAR_Scrap_EAF,Scrap-EAF,start_year,2024,year,PROJECT_PROPOSAL,PROJECT_PROPOSAL,PROJECT_PROPOSAL: no external source; sensitivity use only
+EXISTING_CAPACITY_AGGREGATE,Fleet,fleet,200.333,Mt,FROZEN_EXTERNAL,FROZEN,
