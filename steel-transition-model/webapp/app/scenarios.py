@@ -44,6 +44,7 @@ ALLOWED_OVERRIDE_KEYS = {
     # Step 20/21 feature toggles (enabled: true/false inside the dict)
     "carbon_price",
     "h2_supply_cap",
+    "ng_supply_cap",    # ML-01: analogous gas supply cap on NG-DRI-EAF (2026-12-09)
     "stranded_asset_cost",
     "wacc_premium",
     "policy_incentives",

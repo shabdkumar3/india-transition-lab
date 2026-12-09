@@ -263,6 +263,27 @@ def build_constraints(
                     rows.append((-np.inf, cap_h2, row))
 
     # ------------------------------------------------------------------
+    # 10B. NG supply cap (ML-01, 2026-12-09, MODE B only — same gate as H2):
+    #      RES["natural_gas", t] <= NGSupplyCap_t
+    #
+    # Mirrors constraint 10 exactly. Bounds NG-DRI-EAF's otherwise-
+    # unconstrained gas consumption — flagged repeatedly (research/
+    # steel_sector_research.md ML-01; PROJECT_STATE.md) as a model
+    # artefact: under a steep carbon price (INT-01), the optimizer could
+    # surge NG-DRI-EAF to 39%+ share with no physical gas-availability
+    # check at all. Disabled unless explicitly overridden with a
+    # provenance-carrying trajectory (see model.py ng_supply_cap parsing) —
+    # no fabricated default ships.
+    # ------------------------------------------------------------------
+    if inputs.ng_supply_cap_enabled and inputs.ng_supply_cap_mt is not None:
+        if "natural_gas" in resources:
+            for t in years:
+                cap_ng = inputs.ng_supply_cap_mt.get(t)
+                if cap_ng is not None:
+                    row = {_idx(index, "RES", "natural_gas", t): 1.0}
+                    rows.append((-np.inf, cap_ng, row))
+
+    # ------------------------------------------------------------------
     # 11. Monotonic production decline for legacy routes (Step 17B extension):
     #     ACT[i, t+1] - ACT[i, t] <= 0  for t >= monotonic_decline_from[i]
     #

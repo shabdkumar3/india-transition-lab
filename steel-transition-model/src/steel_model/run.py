@@ -153,7 +153,7 @@ def validate_config_dict(cfg_dict: dict, run_cfg: RunConfig) -> ModelConfig:
         "use_exogenous_electrolyser_cost_curve", "use_m1_electrolyser_learning",
         "static_scrap_cap", "mode_b_policy",
         # Step 20 realism enhancements
-        "carbon_price", "h2_supply_cap", "stranded_asset_cost",
+        "carbon_price", "h2_supply_cap", "ng_supply_cap", "stranded_asset_cost",
         "resource_price_trajectories",
         # Step 21 realism enhancements (batch 2)
         "grid_emission_intensity", "construction_lead_time", "wacc_premium",

@@ -160,6 +160,20 @@ class BaselineInputs:
     h2_supply_cap_mt: Optional[Dict[int, float]] = None
     h2_supply_cap_provenance: str = ""
 
+    # (B2) NG supply cap: upper bound on RES["natural_gas",t] per year.
+    # Model extension ML-01 (research/steel_sector_research.md §15/§17.2,
+    # PROJECT_STATE.md §13): mirrors the H2 cap exactly, same mechanism, but
+    # NO default trajectory ships — unlike H2 (IOC/SIGHT-auction-sourced
+    # anchors), no India-specific industrial-gas-availability figure for
+    # NG-DRI-EAF has been sourced anywhere in this project's evidence base.
+    # Disabled by default; must be supplied via an explicit, provenance-
+    # carrying override (same provenance-gating rule as the H2 cap below).
+    # Bounds INT-01's NG-DRI surge, flagged as a model artefact (no gas cap
+    # existed) in every reconciliation pass since 2026-10-07.
+    ng_supply_cap_enabled: bool = False
+    ng_supply_cap_mt: Optional[Dict[int, float]] = None
+    ng_supply_cap_provenance: str = ""
+
     # (C) Stranded-asset cost: penalty on RET[i,t] proportional to remaining CAPEX.
     #     stranded_cost_fraction * capex_i * RET[i,t] per retirement event.
     stranded_cost_enabled: bool = False
@@ -1060,6 +1074,50 @@ def load_baseline_inputs(
         )
 
     # ------------------------------------------------------------------
+    # NG supply cap (ML-01 model extension, 2026-12-09): mirrors the H2 cap
+    # above exactly. UNLIKE H2 (kg/t intensity, needs the x1000 conversion
+    # above), natural_gas intensity is already GJ/t steel (see
+    # configs/resources/steel_intensities.yaml line 14), and ACT is in Mt —
+    # so RES['natural_gas',t] = ACT_Mt x GJ_per_t is already numerically in
+    # PJ/yr with NO conversion factor needed. Cap values below must be
+    # supplied in PJ/yr natural gas.
+    # ------------------------------------------------------------------
+    ng_cap_cfg = cfg.get("ng_supply_cap", {})
+    ng_supply_cap_enabled = bool(ng_cap_cfg.get("enabled", False))
+    ng_supply_cap_mt: Optional[Dict[int, float]] = None
+    ng_supply_cap_provenance = ""
+    if ng_supply_cap_enabled:
+        if "provenance" not in ng_cap_cfg:
+            raise ValueError(
+                "ng_supply_cap block is missing 'provenance' (never hard-coded)."
+            )
+        ng_supply_cap_provenance = str(ng_cap_cfg["provenance"])
+        _ng_sc_traj = ng_cap_cfg.get("trajectories", {}).get(scenario, {})
+        ng_anchors_raw = _ng_sc_traj.get("anchor_years_pj", {}) or ng_cap_cfg.get("anchor_years_pj", {})
+        if not ng_anchors_raw:
+            raise ValueError(
+                f"ng_supply_cap.enabled is true but no anchor_years_pj found for "
+                f"scenario '{scenario}' or as fallback."
+            )
+        ng_anchors: Dict[int, float] = {int(k): float(v) for k, v in ng_anchors_raw.items()}
+        sorted_ng_years = sorted(ng_anchors.keys())
+        ng_supply_by_year: Dict[int, float] = {}
+        for t in years:
+            ng_supply_by_year[t] = float(
+                np.interp(t, sorted_ng_years, [ng_anchors[k] for k in sorted_ng_years])
+            )
+        ng_supply_cap_mt = ng_supply_by_year
+        limitations.append(
+            f"NG SUPPLY CAP ENABLED (provenance: {ng_supply_cap_provenance}). "
+            "RES['natural_gas',t] bounded by exogenous gas supply limit "
+            "(PJ/yr). Bounds NG-DRI-EAF's gas-availability-unconstrained "
+            "growth, a model artefact flagged in every reconciliation pass "
+            "since 2026-10-07 (ML-01). No default trajectory ships — this "
+            "must be supplied via override, since no India-specific "
+            "industrial-gas-for-steel availability figure has been sourced."
+        )
+
+    # ------------------------------------------------------------------
     # Step 20 (C): Stranded-asset cost loading.
     # Adds penalty stranded_cost_fraction * annCapex_i per Mt capacity
     # retired via RET[i,t]. Represents remaining asset value lost on
@@ -1468,6 +1526,9 @@ def load_baseline_inputs(
         h2_supply_cap_enabled=h2_supply_cap_enabled,
         h2_supply_cap_mt=h2_supply_cap_mt,
         h2_supply_cap_provenance=h2_supply_cap_provenance,
+        ng_supply_cap_enabled=ng_supply_cap_enabled,
+        ng_supply_cap_mt=ng_supply_cap_mt,
+        ng_supply_cap_provenance=ng_supply_cap_provenance,
         stranded_cost_enabled=stranded_cost_enabled,
         stranded_cost_fraction=stranded_cost_fraction,
         stranded_cost_provenance=stranded_cost_provenance,
