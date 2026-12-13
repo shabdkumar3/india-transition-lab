@@ -177,6 +177,11 @@ export default function ComparePage() {
               onMouseLeave={e => (e.currentTarget.style.color = T.muted)}>
               Docs
             </Link>
+            <Link href="/briefing" style={{ fontSize: 12, color: T.muted, textDecoration: "none", padding: "5px 10px", borderRadius: 6, transition: "color 150ms" }}
+              onMouseEnter={e => (e.currentTarget.style.color = T.text)}
+              onMouseLeave={e => (e.currentTarget.style.color = T.muted)}>
+              Briefing
+            </Link>
           </div>
         </div>
       </header>

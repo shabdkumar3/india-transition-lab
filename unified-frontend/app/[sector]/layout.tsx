@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getSector, SECTOR_LIST } from "@/lib/sectors";
 import {
   TrendingUp, FlaskConical, BarChart3, LayoutDashboard,
-  BookOpen, Factory, Building2, Zap, Scissors, Leaf, GitCompare,
+  BookOpen, Factory, Building2, Zap, Scissors, Leaf, GitCompare, ClipboardList,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -32,6 +32,7 @@ const PAGE_NAV: { label: string; items: NavItem[] }[] = [
     items: [
       { href: "/evidence",     label: "Evidence & Trust", icon: BookOpen },
       { href: "/methodology",  label: "Methodology", icon: BookOpen, absolute: true },
+      { href: "/briefing",     label: "Project Briefing", icon: ClipboardList, absolute: true },
     ],
   },
 ];
