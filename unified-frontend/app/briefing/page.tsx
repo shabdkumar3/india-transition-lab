@@ -1,10 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { Landmark, BookOpenCheck, ListChecks, ExternalLink, BarChart3 } from "lucide-react";
+import { Landmark, BookOpenCheck, ListChecks, ExternalLink, BarChart3, Workflow, Library } from "lucide-react";
 import { Tip } from "@/lib/tip";
+import { SECTOR_REFERENCES } from "@/lib/sector-references";
 import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, LabelList,
+  BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
+  ResponsiveContainer, Cell, LabelList,
 } from "recharts";
 
 const T = {
@@ -74,9 +77,38 @@ const DOMINANT_LEVER = [
   { sector: "Fertiliser", lever: "Carbon price, if removed",       value: 341.5 },
 ];
 
-function Section({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
+// Same palette as /compare, reused for visual consistency across the app
+// (this is a system, not a one-off page).
+const SECTOR_COLORS: Record<string, string> = {
+  steel: "#2563eb", cement: "#ea580c", aluminium: "#0284c7",
+  textile: "#db2777", fertiliser: "#65a30d",
+};
+
+// RUN-0 (CPS baseline) CO2 intensity trajectory, straight from each sector's
+// own §3.3 "Baseline model outputs" — same figures already reported in the
+// consolidated-status table above's source papers. Units differ by sector
+// (tCO2 per tonne of that sector's own product), so this is an intensity
+// comparison, not an absolute-emissions comparison across sectors.
+const BASELINE_INTENSITY = [
+  { year: 2024, steel: 2.54, cement: 0.68, aluminium: 15.83, textile: 3.33, fertiliser: 2.35 },
+  { year: 2030, steel: 2.44, cement: 0.58, aluminium: 8.81,  textile: 1.57, fertiliser: 1.93 },
+  { year: 2050, steel: 1.63, cement: 0.37, aluminium: 2.07,  textile: 0.29, fertiliser: 0.27 },
+  { year: 2070, steel: 0.79, cement: 0.32, aluminium: 1.56,  textile: 0.12, fertiliser: 0.11 },
+];
+
+const FLOW_STEPS = [
+  { n: 1, title: "Sources", detail: "2-3 primary external sources per sector, read in full (government/NITI, international agency, sector literature) — never more than three" },
+  { n: 2, title: "National Picture", detail: "India's industrial sector in context: ~24% of national emissions, 27% of GVA (NITI Vol.1/Vol.4) — before any sector-level modelling" },
+  { n: 3, title: "Sector Baseline (RUN-0)", detail: "Calibrated current-policy scenario per sector, benchmarked against NITI Vol.4's own production/intensity figures" },
+  { n: 4, title: "Gap Identification", detail: "Check what existing scenarios (NITI/IEA/CEEW) already answer — only genuine, unanswered gaps become candidate interventions" },
+  { n: 5, title: "Government vs Technology Split", detail: "Each candidate classified as a policy lever (CCTS, PLI, NGHM) or a technology lever (route switch, efficiency, capture)" },
+  { n: 6, title: "Model the Intervention", detail: "One parameter changed against RUN-0 per case; real MILP/LP solve, not a lookup — verified via route-level output, not just the headline number" },
+  { n: 7, title: "Triangulate & Report", detail: "Results compared against the reviewed sources' own figures; every unsourced number is flagged, never invented" },
+];
+
+function Section({ id, icon, title, children }: { id: string; icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
-    <div style={{ ...CARD, padding: 20, marginBottom: 16 }}>
+    <div id={id} style={{ ...CARD, padding: 20, marginBottom: 16, scrollMarginTop: 108 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
         {icon}
         <h2 style={{ fontSize: 15, fontWeight: 700, color: T.text, margin: 0 }}>{title}</h2>
@@ -86,8 +118,22 @@ function Section({ icon, title, children }: { icon: React.ReactNode; title: stri
   );
 }
 
+const TOC = [
+  { id: "national",     label: "National Context" },
+  { id: "methodology",  label: "Methodology" },
+  { id: "flow",         label: "Methodology Flow" },
+  { id: "baselines",    label: "Sector Baselines" },
+  { id: "dominant",     label: "Dominant Lever" },
+  { id: "interventions",label: "All Interventions" },
+  { id: "references",   label: "Sources & References" },
+];
+
 export default function BriefingPage() {
   const counts = ROWS.reduce((acc, r) => { acc[r.status] = (acc[r.status]||0)+1; return acc; }, {} as Record<Status,number>);
+  const [sectorFilter, setSectorFilter] = useState<string | null>(null);
+  const [refSector, setRefSector] = useState<string>("Steel");
+  const filteredRows = sectorFilter ? ROWS.filter(r => r.sector === sectorFilter) : ROWS;
+  const sectors = Object.keys(SECTOR_SLUG);
 
   return (
     <div style={{ background: T.bg, minHeight: "100vh" }}>
@@ -122,9 +168,23 @@ export default function BriefingPage() {
         </div>
       </div>
 
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "20px 24px 60px" }}>
+      <div style={{ maxWidth: 1320, margin: "0 auto", padding: "20px 24px 60px", display: "grid", gridTemplateColumns: "200px 1fr", gap: 20, alignItems: "start" }}>
 
-        <Section icon={<Landmark size={16} color="#2563eb" />} title="National Context">
+        {/* Sticky in-page TOC sidebar */}
+        <nav style={{ ...CARD, padding: 14, position: "sticky", top: 108 }}>
+          <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.dim, margin: "0 0 10px" }}>On this page</p>
+          {TOC.map(t => (
+            <a key={t.id} href={`#${t.id}`} style={{ display: "block", fontSize: 12, color: T.muted, textDecoration: "none", padding: "6px 0", borderBottom: `1px solid ${T.border}` }}
+              onMouseEnter={e => (e.currentTarget.style.color = T.text)}
+              onMouseLeave={e => (e.currentTarget.style.color = T.muted)}>
+              {t.label}
+            </a>
+          ))}
+        </nav>
+
+        <div>
+
+        <Section id="national" icon={<Landmark size={16} color="#2563eb" />} title="National Context">
           <p style={{ fontSize: 13, color: T.sub, lineHeight: 1.7, margin: "0 0 10px" }}>
             India&apos;s industrial sector (which includes manufacturing, construction, utilities and mining — a broader
             category than the 5 sectors modelled here) accounted for <b>~24% of national GHG emissions in 2020</b>
@@ -141,7 +201,7 @@ export default function BriefingPage() {
           </p>
         </Section>
 
-        <Section icon={<BookOpenCheck size={16} color="#2563eb" />} title="Methodology">
+        <Section id="methodology" icon={<BookOpenCheck size={16} color="#2563eb" />} title="Methodology">
           <p style={{ fontSize: 13, color: T.sub, lineHeight: 1.7, margin: "0 0 10px" }}>
             Each sector follows the same structured design: <b>2–3 primary external sources reviewed in full</b>
             (government/NITI Aayog, international agency, and sector-association/academic literature — never more
@@ -166,7 +226,56 @@ export default function BriefingPage() {
           </p>
         </Section>
 
-        <Section icon={<BarChart3 size={16} color="#2563eb" />} title="Dominant Lever by Sector (2070 effect)">
+        <Section id="flow" icon={<Workflow size={16} color="#2563eb" />} title="Methodology Flow">
+          <p style={{ fontSize: 12, color: T.muted, lineHeight: 1.6, margin: "0 0 14px" }}>
+            Same 7-step flow applied to every sector, start to end — matching the structure requested for
+            presentation (sources → national picture → sector baseline → gap check → intervention → model → report).
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 0 }}>
+            {FLOW_STEPS.map((s, i) => (
+              <div key={s.n} style={{ display: "flex", alignItems: "stretch" }}>
+                <div style={{
+                  width: 168, border: `1px solid ${T.border}`, borderRadius: 8, padding: "10px 12px",
+                  background: T.bg, display: "flex", flexDirection: "column", gap: 4,
+                }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                    <span style={{
+                      width: 18, height: 18, borderRadius: "50%", background: "#2563eb", color: "#fff",
+                      fontSize: 10, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
+                    }}>{s.n}</span>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: T.text }}>{s.title}</span>
+                  </div>
+                  <p style={{ fontSize: 10.5, color: T.muted, lineHeight: 1.4, margin: 0 }}>{s.detail}</p>
+                </div>
+                {i < FLOW_STEPS.length - 1 && (
+                  <div style={{ display: "flex", alignItems: "center", padding: "0 6px", color: T.dim, fontSize: 14 }}>→</div>
+                )}
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="baselines" icon={<BarChart3 size={16} color="#2563eb" />} title="Sector Baselines — CO₂ Intensity (RUN-0)">
+          <p style={{ fontSize: 12, color: T.muted, lineHeight: 1.6, margin: "0 0 12px" }}>
+            Each sector&apos;s own calibrated current-policy baseline, from its paper&apos;s §3.3. Units are
+            tCO₂ per tonne of that sector&apos;s own product (steel/cement/aluminium/textile fibre/fertiliser NH₃) —
+            not directly comparable across sectors in absolute terms, but each trajectory&apos;s own shape is.
+          </p>
+          <ResponsiveContainer width="100%" height={280}>
+            <LineChart data={BASELINE_INTENSITY} margin={{ top: 4, right: 16, left: 0, bottom: 4 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" />
+              <XAxis dataKey="year" tick={{ fontSize: 11, fill: T.dim }} />
+              <YAxis tick={{ fontSize: 11, fill: T.dim }} label={{ value: "tCO₂/t", angle: -90, position: "insideLeft", style: { fontSize: 10, fill: T.dim } }} />
+              <Tooltip contentStyle={{ background: "#fff", border: `1px solid ${T.border}`, borderRadius: 6, fontSize: 12 }} />
+              <Legend wrapperStyle={{ fontSize: 11, color: T.muted }} />
+              {Object.entries(SECTOR_SLUG).map(([label, slug]) => (
+                <Line key={slug} type="monotone" dataKey={slug} name={label} stroke={SECTOR_COLORS[slug]} strokeWidth={2} dot={{ r: 3 }} />
+              ))}
+            </LineChart>
+          </ResponsiveContainer>
+        </Section>
+
+        <Section id="dominant" icon={<BarChart3 size={16} color="#2563eb" />} title="Dominant Lever by Sector (2070 effect)">
           <p style={{ fontSize: 12, color: T.muted, lineHeight: 1.6, margin: "0 0 12px" }}>
             Each sector&apos;s single strongest result from its own paper. Negative = emissions fall; fertiliser&apos;s
             bar is the one exception — it shows the effect of <i>removing</i> its dominant lever (carbon-price
@@ -194,7 +303,7 @@ export default function BriefingPage() {
           </ResponsiveContainer>
         </Section>
 
-        <Section icon={<ListChecks size={16} color="#2563eb" />} title="All Interventions — Consolidated Status">
+        <Section id="interventions" icon={<ListChecks size={16} color="#2563eb" />} title="All Interventions — Consolidated Status">
           <div style={{ display: "flex", gap: 16, marginBottom: 14, flexWrap: "wrap" }}>
             {(Object.keys(STATUS_LABEL) as Status[]).map(s => (
               <div key={s} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: T.muted }}>
@@ -213,6 +322,27 @@ export default function BriefingPage() {
               );
             })}
           </div>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 14 }}>
+            <button onClick={() => setSectorFilter(null)}
+              style={{
+                padding: "5px 12px", borderRadius: 7, fontSize: 11, fontWeight: 600, cursor: "pointer",
+                border: `1px solid ${!sectorFilter ? "#2563eb55" : T.border}`,
+                background: !sectorFilter ? "#2563eb12" : T.bg, color: !sectorFilter ? "#2563eb" : T.muted,
+              }}>All sectors</button>
+            {sectors.map(s => (
+              <button key={s} onClick={() => setSectorFilter(s)}
+                style={{
+                  display: "flex", alignItems: "center", gap: 6, padding: "5px 12px",
+                  borderRadius: 7, fontSize: 11, fontWeight: 600, cursor: "pointer",
+                  border: `1px solid ${sectorFilter === s ? SECTOR_COLORS[SECTOR_SLUG[s]] + "55" : T.border}`,
+                  background: sectorFilter === s ? SECTOR_COLORS[SECTOR_SLUG[s]] + "12" : T.bg,
+                  color: sectorFilter === s ? SECTOR_COLORS[SECTOR_SLUG[s]] : T.muted,
+                }}>
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: SECTOR_COLORS[SECTOR_SLUG[s]] }} />
+                {s}
+              </button>
+            ))}
+          </div>
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", fontSize: 12.5, borderCollapse: "collapse" }}>
               <thead>
@@ -223,7 +353,7 @@ export default function BriefingPage() {
                 </tr>
               </thead>
               <tbody>
-                {ROWS.map((r, i) => (
+                {filteredRows.map((r, i) => (
                   <tr key={i} style={{ borderBottom: `1px solid rgba(0,0,0,0.04)` }}>
                     <td style={{ padding: "7px 12px" }}>
                       <Link href={`/${SECTOR_SLUG[r.sector]}/lab`} style={{ color: T.text, textDecoration: "none", fontWeight: 600, display: "flex", alignItems: "center", gap: 4 }}>
@@ -252,6 +382,37 @@ export default function BriefingPage() {
           </p>
         </Section>
 
+        <Section id="references" icon={<Library size={16} color="#2563eb" />} title="Sources & References">
+          <p style={{ fontSize: 12, color: T.muted, lineHeight: 1.6, margin: "0 0 12px" }}>
+            Extracted directly from each paper&apos;s own References section (via the source .docx files, not
+            retyped by hand) — {Object.values(SECTOR_REFERENCES).reduce((n, l) => n + l.length, 0)} entries total
+            across the 5 papers. Switch sector to see its own reference list.
+          </p>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
+            {Object.keys(SECTOR_REFERENCES).map(s => (
+              <button key={s} onClick={() => setRefSector(s)}
+                style={{
+                  display: "flex", alignItems: "center", gap: 6, padding: "5px 12px",
+                  borderRadius: 7, fontSize: 11, fontWeight: 600, cursor: "pointer",
+                  border: `1px solid ${refSector === s ? SECTOR_COLORS[SECTOR_SLUG[s]] + "55" : T.border}`,
+                  background: refSector === s ? SECTOR_COLORS[SECTOR_SLUG[s]] + "12" : T.bg,
+                  color: refSector === s ? SECTOR_COLORS[SECTOR_SLUG[s]] : T.muted,
+                }}>
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: SECTOR_COLORS[SECTOR_SLUG[s]] }} />
+                {s} ({SECTOR_REFERENCES[s].length})
+              </button>
+            ))}
+          </div>
+          <div style={{ maxHeight: 360, overflowY: "auto", border: `1px solid ${T.border}`, borderRadius: 8, padding: "4px 14px", background: T.bg }}>
+            {(SECTOR_REFERENCES[refSector] ?? []).map((r, i) => (
+              <p key={i} style={{ fontSize: 11.5, color: T.sub, lineHeight: 1.6, margin: "8px 0", paddingBottom: 8, borderBottom: i < SECTOR_REFERENCES[refSector].length - 1 ? `1px solid ${T.border}` : "none" }}>
+                {r}
+              </p>
+            ))}
+          </div>
+        </Section>
+
+        </div>
       </div>
     </div>
   );
