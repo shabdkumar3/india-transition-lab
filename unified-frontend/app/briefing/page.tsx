@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Landmark, BookOpenCheck, ListChecks, ExternalLink, BarChart3, Workflow, Library } from "lucide-react";
+import { Landmark, BookOpenCheck, ListChecks, ExternalLink, BarChart3, Workflow, Library, Zap, Loader2 } from "lucide-react";
 import { Tip } from "@/lib/tip";
 import { SECTOR_REFERENCES } from "@/lib/sector-references";
+import { SECTORS, SECTOR_LIST } from "@/lib/sectors";
+import { runScenario, type RunResult } from "@/lib/api";
 import {
   BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
   ResponsiveContainer, Cell, LabelList,
@@ -120,6 +122,7 @@ function Section({ id, icon, title, children }: { id: string; icon: React.ReactN
 
 const TOC = [
   { id: "national",     label: "National Context" },
+  { id: "live",         label: "Live Verification" },
   { id: "methodology",  label: "Methodology" },
   { id: "flow",         label: "Methodology Flow" },
   { id: "baselines",    label: "Sector Baselines" },
@@ -134,6 +137,29 @@ export default function BriefingPage() {
   const [refSector, setRefSector] = useState<string>("Steel");
   const filteredRows = sectorFilter ? ROWS.filter(r => r.sector === sectorFilter) : ROWS;
   const sectors = Object.keys(SECTOR_SLUG);
+
+  // Live verification: calls the REAL deployed backend via the same runScenario()
+  // every sector's own /lab page uses — not mock data. Proves, from this one page,
+  // that the heavy MILP/LP backend behind all 5 sectors is actually reachable.
+  const [liveSector, setLiveSector] = useState<string>("steel");
+  const [liveScenario, setLiveScenario] = useState<"CPS" | "NZS">("CPS");
+  const [liveRunning, setLiveRunning] = useState(false);
+  const [liveResult, setLiveResult] = useState<RunResult | null>(null);
+  const [liveError, setLiveError] = useState<string | null>(null);
+
+  async function runLive() {
+    setLiveRunning(true); setLiveError(null); setLiveResult(null);
+    try {
+      const sectorCfg = SECTORS[liveSector as keyof typeof SECTORS];
+      const res = await runScenario(sectorCfg, liveScenario);
+      if (res.status === "ok" || res.yearly_results) setLiveResult(res);
+      else setLiveError(res.message ?? "Solver did not return a result.");
+    } catch (e) {
+      setLiveError(e instanceof Error ? e.message : "Request failed.");
+    } finally {
+      setLiveRunning(false);
+    }
+  }
 
   return (
     <div style={{ background: T.bg, minHeight: "100vh" }}>
@@ -199,6 +225,74 @@ export default function BriefingPage() {
             well-known emission-intensive subsectors within it, but that precise share is not independently
             computed here.
           </p>
+        </Section>
+
+        <Section id="live" icon={<Zap size={16} color="#2563eb" />} title="Live Verification — Real Backend, Not Mock Data">
+          <p style={{ fontSize: 12, color: T.muted, lineHeight: 1.6, margin: "0 0 12px" }}>
+            Calls the same real MILP/LP solver backend every sector&apos;s own Scenario Builder uses — pick a
+            sector and scenario and run it live, right here, to confirm the deployed model actually computes a
+            result (not a static pre-baked number).
+          </p>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
+            {SECTOR_LIST.map(s => (
+              <button key={s.id} onClick={() => { setLiveSector(s.id); setLiveResult(null); setLiveError(null); }}
+                style={{
+                  display: "flex", alignItems: "center", gap: 6, padding: "5px 12px",
+                  borderRadius: 7, fontSize: 11, fontWeight: 600, cursor: "pointer",
+                  border: `1px solid ${liveSector === s.id ? SECTOR_COLORS[s.id] + "55" : T.border}`,
+                  background: liveSector === s.id ? SECTOR_COLORS[s.id] + "12" : T.bg,
+                  color: liveSector === s.id ? SECTOR_COLORS[s.id] : T.muted,
+                }}>
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: SECTOR_COLORS[s.id] }} />
+                {s.label}
+              </button>
+            ))}
+            <div style={{ display: "flex", border: `1px solid ${T.border}`, borderRadius: 7, overflow: "hidden", marginLeft: 8 }}>
+              {(["CPS", "NZS"] as const).map(sc => (
+                <button key={sc} onClick={() => { setLiveScenario(sc); setLiveResult(null); setLiveError(null); }}
+                  style={{
+                    padding: "5px 14px", fontSize: 11, fontWeight: 600, cursor: "pointer", border: "none",
+                    background: liveScenario === sc ? T.text : T.bg, color: liveScenario === sc ? "#fff" : T.muted,
+                  }}>{sc}</button>
+              ))}
+            </div>
+            <button onClick={runLive} disabled={liveRunning}
+              style={{
+                display: "flex", alignItems: "center", gap: 6, padding: "6px 16px", borderRadius: 7,
+                fontSize: 12, fontWeight: 700, cursor: liveRunning ? "default" : "pointer", border: "none",
+                background: liveRunning ? T.border : "#2563eb", color: liveRunning ? T.muted : "#fff", marginLeft: "auto",
+              }}>
+              {liveRunning ? <Loader2 size={13} className="animate-spin" /> : <Zap size={13} />}
+              {liveRunning ? "Solving…" : "Run Live"}
+            </button>
+          </div>
+
+          {liveError && (
+            <div style={{ padding: "10px 14px", borderRadius: 8, background: "#fef2f2", border: "1px solid #fecaca", color: "#dc2626", fontSize: 12 }}>
+              {liveError}
+            </div>
+          )}
+
+          {liveResult?.yearly_results && (() => {
+            const y70 = liveResult.yearly_results[2070] ?? liveResult.yearly_results[2069];
+            if (!y70) return null;
+            return (
+              <div style={{ display: "flex", gap: 24, flexWrap: "wrap", padding: "12px 16px", borderRadius: 8, background: "#f0fdf4", border: "1px solid #bbf7d0" }}>
+                <div>
+                  <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#16a34a", margin: "0 0 2px" }}>Status</p>
+                  <p style={{ fontSize: 13, fontWeight: 700, color: T.text, margin: 0 }}>✓ Solved live from {liveSector}/{liveScenario}</p>
+                </div>
+                <div>
+                  <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: T.dim, margin: "0 0 2px" }}>2070 CO₂ Total</p>
+                  <p style={{ fontSize: 13, fontWeight: 700, color: T.text, margin: 0 }}>{Number(y70.co2_total ?? 0).toFixed(1)} Mt</p>
+                </div>
+                <div>
+                  <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: T.dim, margin: "0 0 2px" }}>2070 Intensity</p>
+                  <p style={{ fontSize: 13, fontWeight: 700, color: T.text, margin: 0 }}>{Number(y70.co2_intensity ?? 0).toFixed(3)} tCO₂/unit</p>
+                </div>
+              </div>
+            );
+          })()}
         </Section>
 
         <Section id="methodology" icon={<BookOpenCheck size={16} color="#2563eb" />} title="Methodology">
