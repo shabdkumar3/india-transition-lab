@@ -1,11 +1,16 @@
 "use client";
 
-import { AlertCircle, TrendingUp, AlertTriangle, Globe } from "lucide-react";
+import { AlertCircle, TrendingUp, AlertTriangle, Globe, Zap, Flame } from "lucide-react";
 import { BriefingShell, Section, Stat, SourceChip, T, CARD, SECTOR_COLORS } from "../briefing-shell";
 import {
   AreaChart, Area, BarChart, Bar, LineChart, Line,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Cell,
 } from "recharts";
+import {
+  NATIONAL_FIGURES, SECTOR_TRANSITION_TABLE, SECTOR_TRANSITION_NOTE, NATIONAL_EVIDENCE_GAPS_NOTE,
+} from "@/lib/national-context";
+
+const nf = (id: string) => NATIONAL_FIGURES.find(f => f.id === id)!;
 
 // Production projections (Mt) from each sector's own paper §3.1 — real sourced figures
 const PRODUCTION_RAMP = [
@@ -60,10 +65,47 @@ export default function ProblemPage() {
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
         <Stat label="Industrial emissions share" value="~24%" unit="of national GHG (2020)" />
         <Stat label="Industry GVA share" value="27%" unit="(2021)" />
-        <Stat label="GDP growth target" value="~7%" unit="/yr through 2047" />
+        <Stat label="GDP growth target" value={nf("NF-01").value} unit="through 2047" />
         <Stat label="NDC target" value="−45%" unit="GDP emissions intensity by 2030" />
         <Stat label="Net zero commitment" value="2070" />
       </div>
+
+      {/* Why these 5 sectors — the direct sourced justification */}
+      <Section id="why-industry" icon={<Flame size={16} color={T.accent} />} title="Why industry, and why now"
+        subtitle="The direct justification for studying these 5 sectors, read from NITI Vol.1 itself.">
+        <p style={{ fontSize: 13.5, color: T.sub, lineHeight: 1.7, margin: "0 0 10px" }}>
+          <b>&quot;{nf("NF-07").quote}&quot;</b>
+        </p>
+        <p style={{ fontSize: 12, color: T.dim, margin: 0 }}>
+          — NITI Aayog Vol.1, p.{nf("NF-07").page} <SourceChip id="REF-001" label="NITI Vol.1" />
+        </p>
+        <p style={{ fontSize: 12.5, color: T.muted, lineHeight: 1.6, margin: "10px 0 0" }}>
+          {nf("NF-07").note}
+        </p>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
+          <Stat label="Industry's share of final energy demand, 2025" value="53%" />
+          <Stat label="Industry's share, 2070" value="63-67%" color={T.accent} />
+          <Stat label="Fuel consumption growth, CPS" value="&gt;3×" />
+          <Stat label="Fuel consumption growth, NZS" value="&gt;2.5×" />
+        </div>
+      </Section>
+
+      {/* National workforce/GVA breakdown — PLFS 2023-24 via Vol.1 */}
+      <Section id="workforce" icon={<Globe size={16} color={T.accent} />} title="India's economic structure (PLFS 2023-24)"
+        subtitle="Read directly from NITI Vol.1, p.6 — a more precise breakdown than the 'industry' aggregate used in the stat above.">
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 8 }}>
+          <Stat label="Agriculture" value="46% workforce" unit="14.7% of GVA" />
+          <Stat label="Manufacturing" value="~18% of GVA" unit="vs China ~25%, Vietnam ~24%" />
+          <Stat label="Services" value="55% of GVA" unit="30% workforce" />
+        </div>
+        <p style={{ fontSize: 11.5, color: T.dim, lineHeight: 1.6, margin: 0 }}>
+          Note: &quot;manufacturing&quot; (~18% GVA) here is narrower than the &quot;industry&quot; aggregate
+          (manufacturing + construction + utilities + mining) used in the 27% GVA / 24% workforce stat above —
+          the two are not directly comparable, and the 27%/24% figure&apos;s exact Vol.4 source location could
+          not be independently re-verified this session (Vol.4 is not held locally — see Research Gaps below).
+          <SourceChip id="REF-001" label="NITI Vol.1, p.6" />
+        </p>
+      </Section>
 
       {/* Demand ramp chart */}
       <Section id="ramp" icon={<TrendingUp size={16} color={T.accent} />} title="Demand ramp 2024 → 2070"
@@ -126,6 +168,58 @@ export default function ProblemPage() {
           </p>
         </Section>
       </div>
+
+      {/* National CPS vs NZS divergence */}
+      <Section id="national-transition" icon={<Zap size={16} color={T.accent} />} title="The national transition gap: CPS vs NZS"
+        subtitle="How dramatically India's own national scenarios diverge by 2070 — the scale this project's 5-sector modelling sits inside.">
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 10 }}>
+          <Stat label="Final energy demand, 2070" value="1,811 Mtoe" unit="CPS" />
+          <Stat label="Final energy demand, 2070" value="1,465 Mtoe" unit="NZS" color="#16a34a" />
+          <Stat label="Electricity share of final energy, 2070" value="40%" unit="CPS" />
+          <Stat label="Electricity share of final energy, 2070" value="60%" unit="NZS" color="#16a34a" />
+        </div>
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, margin: "0 0 8px" }}>
+          By 2070, CPS still runs on <b>30% coal, 16% oil, 8% gas, 32% renewables</b> in the primary energy mix.
+          NZS reaches <b>3% coal, 7% oil, 4% gas, 63% renewables</b> — a near-complete reversal of the fossil/
+          renewable split in the same 47-year horizon. {nf("NF-11").quote}
+        </p>
+        <p style={{ fontSize: 11, color: T.dim, margin: 0 }}>
+          <SourceChip id="REF-001" label="NITI Vol.1, Figures 4.1, 4.3, 4.5" />
+        </p>
+      </Section>
+
+      {/* 5-sector CPS vs NZS comparison table */}
+      <Section id="sector-transition-table" icon={<TrendingUp size={16} color={T.accent} />} title="This project's 5 sectors: CPS vs NZS at 2070"
+        subtitle="This project's own model output (not an independent NITI Vol.4 scenario result — see note below).">
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>
+            <thead>
+              <tr style={{ borderBottom: `1px solid ${T.border}` }}>
+                {["Sector", "2070 demand", "2070 CO₂ (CPS)", "2070 CO₂ (NZS)", "Reduction"].map(h => (
+                  <th key={h} style={{ textAlign: "left", padding: "6px 10px", color: T.dim, fontWeight: 700, fontSize: 10.5, textTransform: "uppercase", letterSpacing: "0.05em" }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {SECTOR_TRANSITION_TABLE.map(row => (
+                <tr key={row.sector} style={{ borderBottom: `1px solid ${T.border}` }}>
+                  <td style={{ padding: "7px 10px", fontWeight: 600, color: SECTOR_COLORS[row.sector.toLowerCase()] }}>{row.sector}</td>
+                  <td style={{ padding: "7px 10px", color: T.sub }}>{row.demand2070}</td>
+                  <td style={{ padding: "7px 10px", color: T.sub }}>{row.co2_2070_cps}</td>
+                  <td style={{ padding: "7px 10px", color: T.sub }}>{row.co2_2070_nzs}</td>
+                  <td style={{ padding: "7px 10px", fontWeight: 700, color: "#16a34a" }}>{row.reduction}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style={{ fontSize: 11.5, color: T.dim, lineHeight: 1.6, margin: "10px 0 0" }}>{SECTOR_TRANSITION_NOTE}</p>
+      </Section>
+
+      {/* Research gaps — surfaced for the first time, previously only counted */}
+      <Section id="research-gaps" icon={<AlertTriangle size={16} color="#b45309" />} title="Research gaps: where NITI's own volumes disagree">
+        <p style={{ fontSize: 13, color: T.sub, lineHeight: 1.7, margin: 0 }}>{NATIONAL_EVIDENCE_GAPS_NOTE}</p>
+      </Section>
 
       {/* Honest scope note */}
       <Section id="scope" icon={<AlertCircle size={16} color="#b45309" />} title="Honest scope note">
