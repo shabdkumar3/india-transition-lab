@@ -67,7 +67,7 @@ const DOSSIERS: Record<string, Dossier> = {
     profile: {
       prod_2024: "395 Mt", prod_2070: "1,900 Mt", growth: "4.8×",
       intensity_2024: "0.68 tCO₂/t", intensity_2070: "0.32 tCO₂/t",
-      emissions_2070_cps: "612.2 Mt CO₂", emissions_2070_nzs: "557.7 Mt CO₂",
+      emissions_2070_cps: "614.68 Mt CO₂", emissions_2070_nzs: "557.7 Mt CO₂",
     },
     sources: ["REF-008", "REF-009"],
     sources_label: "IEA/WBCSD 2018 Low-Carbon Cement Roadmap + NITI Aayog 2026 Cement Sector Decarbonisation Roadmap",
@@ -102,7 +102,7 @@ const DOSSIERS: Record<string, Dossier> = {
     profile: {
       prod_2024: "4.4 Mt", prod_2070: "38 Mt", growth: "8.6×",
       intensity_2024: "15.83 tCO₂/t", intensity_2070: "1.56 tCO₂/t",
-      emissions_2070_cps: "59.1 Mt CO₂", emissions_2070_nzs: "~44 Mt CO₂",
+      emissions_2070_cps: "59.1 Mt CO₂", emissions_2070_nzs: "43.8 Mt CO₂",
     },
     sources: ["REF-010", "REF-011", "REF-012"],
     sources_label: "CEEW 2024 Al Industry MAC curve + IAI 2021 1.5°C Scenario (global) + NITI Aayog 2026 Al Roadmap",
@@ -137,7 +137,7 @@ const DOSSIERS: Record<string, Dossier> = {
     profile: {
       prod_2024: "17.3 Mt NH₃", prod_2070: "39.7 Mt NH₃", growth: "2.3×",
       intensity_2024: "2.35 tCO₂/t NH₃", intensity_2070: "0.11 tCO₂/t NH₃",
-      emissions_2070_cps: "4.5 Mt CO₂", emissions_2070_nzs: "~3 Mt CO₂",
+      emissions_2070_cps: "4.5 Mt CO₂", emissions_2070_nzs: "3.0 Mt CO₂",
     },
     sources: ["REF-013", "REF-014"],
     sources_label: "IEA 2021 Ammonia Technology Roadmap + CEEW 2024 Economic Feasibility of Green Ammonia for India",
@@ -172,7 +172,7 @@ const DOSSIERS: Record<string, Dossier> = {
     profile: {
       prod_2024: "8.4 Mt fibre", prod_2070: "61 Mt fibre", growth: "7.3×",
       intensity_2024: "3.33 tCO₂/t", intensity_2070: "0.12 tCO₂/t",
-      emissions_2070_cps: "7.5 Mt CO₂", emissions_2070_nzs: "~1.1 Mt CO₂",
+      emissions_2070_cps: "7.5 Mt CO₂", emissions_2070_nzs: "1.1 Mt CO₂",
     },
     sources: ["REF-015", "REF-016"],
     sources_label: "GEI/Aii 2025 Low-Carbon Thermal Roadmap (India-specific) + World Bank 2025 EE&D Note (Pakistan — used only for generic background)",

@@ -81,6 +81,79 @@ imported everywhere. This is Phase 0/1 work, high priority.**
 
 ---
 
+## 2.5 Reconciliation: 614.68 vs 612.2 Mt cement CPS 2070 (RESOLVED 2026-12-14)
+
+User's collaborator correctly flagged that I introduced a NEW inconsistency
+while fixing the cache bug: I overwrote the cement dossier's 2070 CPS figure
+to 612.2 Mt (matching my regenerated `cement_CPS_niti.json`) instead of the
+manuscript's actual RUN-0 value. Root-caused, not just reverted blindly:
+
+**The exact mechanism** (found in `sector-backends/configs/cement_config.yaml`):
+there are two non-identical NITI-derived demand curves for cement:
+- `demand.CPS` (the scenario's own built-in default, used when NO
+  `demand_model`/`demand_anchors` override is sent): anchors at
+  2024/2030/2040/2050/2060/2070 = 395/550/[interpolated ~1050]/1550/1750/1900 Mt
+- `demand_trajectories.niti.anchors` (used when `demand_model: "niti"` is
+  explicitly sent, e.g. by the Compare page's demand-model selector, and by
+  my canonical-cache rebake script): same anchors EXCEPT it adds explicit
+  2035=750 and 2040=1000 Mt points, giving a different interpolation shape
+  from 2030-2050 even though both curves hit the identical 1900 Mt in 2070.
+
+Because the MILP's route capacity-ramp constraints are path-dependent
+(what you built in 2035-2040 affects what's cost-optimal to have built by
+2070), these two demand paths produce slightly different 2070 outputs
+(614.68 vs 612.24 Mt, ~0.4%) despite converging on identical final demand.
+**Both are legitimate, correctly-computed, intentionally-different model
+configurations — this is not a bug.** It only becomes a bug if the two are
+conflated as being the same thing.
+
+**Verified against the actual manuscript text** (`Cement_Sector_Decarbonisation_
+Paper.docx`): "RUN-0 meets the fixed demand trajectory and reports... 614.7 Mt
+in 2070" and later "numerically identical to RUN-0 at 2070: 614.68 Mt CO₂" —
+confirmed RUN-0 = demand.CPS path (no demand_model override), NOT the niti
+variant. Every one of the manuscript's 5 intervention percentages (INT-01
+-1.20%, INT-02 variants 0.00%/-1.20%... NITI-levers -3.22%, IEA-2DS -3.70%,
+CCUS pilot +0.55%) is computed against 614.68, confirmed by cross-checking
+the absolute Mt values quoted for each case.
+
+**Resolution applied:** dossier reverted to 614.68 Mt (matches manuscript
+exactly). The regenerated `cement_CPS_niti.json` (612.24 Mt) is correct AS
+a different, intentionally-distinct scenario (the "niti demand-model
+selector" variant used elsewhere on the site) and was NOT reverted — it
+was never stale, only the pre-regeneration 703.2 Mt was stale.
+
+**Cross-sector check (same method, all verified against manuscript text):**
+
+| Sector | Manuscript RUN-0 2070 (Mt CO₂) | Regenerated niti-cache 2070 | Match? |
+|---|---|---|---|
+| Steel | 645.82 | 645.8198 | ✅ exact |
+| Cement | 614.68 (614.7 rounded) | 612.2419 | ⚠️ 0.4% — explained above, two valid demand paths |
+| Aluminium | 59.10 | 59.1023 | ✅ exact |
+| Fertiliser | 4.5356 | 4.5356 | ✅ exact |
+| Textile | 7.4651 (7.47 rounded) | 7.4651 | ✅ exact |
+
+So cement is the ONLY sector where the no-override default path and the
+explicit `demand_model: "niti"` path diverge — confirmed by checking that
+`cfg["demand"]["CPS"]` and `cfg["demand_trajectories"]["niti"]["anchors"]`
+are identical for the other 4 sectors' configs (same anchors, same years,
+no 2035/2040 split) — only cement's config has that extra granularity.
+**Action item still open:** check whether cement's 2030/2050 intermediate
+values (and the 5 intervention cases) also need the niti-cache / manuscript
+distinction flagged anywhere else on the site (the interventions/page.tsx
+results text already matches manuscript %s correctly, so likely fine, but
+not yet exhaustively re-checked line by line).
+
+NZS figures for aluminium/fertiliser/textile dossiers (43.8 / 3.0 / 1.1 Mt)
+are NOT manuscript-verified — those 3 manuscripts explicitly did not report
+NZS as a numbered research finding (fertiliser's paper calls its own NZS
+run "diagnostic... not used to calculate the research-case percentages").
+These 3 numbers come from the regenerated live/cached NZS run only. This
+distinction must be preserved in any UI treatment (e.g. a footnote marking
+"model-run NZS, not independently published") — do not present these as if
+they had the same evidentiary status as the CPS/RUN-0 figures.
+
+---
+
 ## 3. Phase 0 — Correctness audit (IN PROGRESS)
 
 ### 3.1 Numerical discrepancies to resolve
