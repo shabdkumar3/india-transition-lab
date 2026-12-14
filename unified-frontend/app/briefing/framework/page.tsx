@@ -10,66 +10,86 @@ import {
 
 interface Route {
   id: string; name: string; trl: number;
-  capex: string; emission: string; status: "existing" | "transition" | "near-zero";
+  capex: string; capexProvenance: "EXTERNAL" | "PROJECT_PROPOSAL" | "EXTERNAL_PENDING" | "DERIVED";
+  capexSource: string;
+  status: "existing" | "transition" | "near-zero";
   note: string;
 }
 
+// CAPEX figures below are read directly from each sector backend's own
+// config.yaml (the same numbers the live MILP/LP solver uses), not
+// hand-estimated -- corrected 2026-12-14 after finding every one of the
+// previous hand-written figures disagreed with the model's actual input
+// (e.g. cement Coal-OPC was shown as ~90 $/t; the config uses 105.0 $/t,
+// sourced to IEA Cement Technology Roadmap 2018 Table 3.1). Steel's
+// config only stores annualised capex (capital charge per tonne per
+// year), so its overnight figures below are derived via the standard
+// capital-recovery-factor formula using the model's own discount rate
+// (8%) and asset lifetime (25 yr): CRF = r(1+r)^n / ((1+r)^n - 1) ≈
+// 0.0937; overnight = annualised / CRF. This derivation is transparent
+// and reproducible, not an independent estimate.
+//
+// Per-route CO2 INTENSITY is intentionally not shown as a single static
+// number: the model computes it dynamically every year from each route's
+// fuel mix, grid-electricity intensity trajectory and (where applicable)
+// CCUS capture rate -- it is not a fixed constant. See each sector's Lab
+// or Sector Dossier for the live, year-by-year computed trajectory.
 const SECTOR_ROUTES: Record<string, { label: string; routes: Route[]; sources: string[] }> = {
   steel: {
     label: "Steel",
     sources: ["REF-005", "REF-006", "REF-007"],
     routes: [
-      { id: "BF-BOF",       name: "BF-BOF (coking coal)",            trl: 9, capex: "~318 $/t",    emission: "~2.2 tCO₂/t",  status: "existing",   note: "Dominant route in India (55-57% of production, MoS-CEEW 2024). Mature but high emission." },
-      { id: "Coal-DRI-EAF", name: "Coal-DRI → EAF",                    trl: 9, capex: "~321 $/t",    emission: "~2.5 tCO₂/t",  status: "existing",   note: "India-specific route (28% of production). Uses non-coking coal; higher emission than BF-BOF." },
-      { id: "Coal-DRI-IF",  name: "Coal-DRI → Induction Furnace",       trl: 9, capex: "~325 $/t",    emission: "~2.6 tCO₂/t",  status: "existing",   note: "MSME cluster route, mostly eastern India. Lower capex but low scale efficiency." },
-      { id: "NG-DRI-EAF",   name: "Natural-gas DRI → EAF",             trl: 9, capex: "~458 $/t",    emission: "~1.4 tCO₂/t",  status: "transition", note: "Gas-based reduction. ~40% lower emission than coal routes. Depends on NG supply." },
-      { id: "Scrap-EAF",    name: "Scrap → Electric Arc Furnace",       trl: 9, capex: "~108 $/t",    emission: "~0.4 tCO₂/t",  status: "near-zero",  note: "Lowest capex, lowest emission. Supply-constrained: India collection rate 50-55% vs 80-85% EU/US." },
-      { id: "H2-DRI-EAF",   name: "H₂-DRI → EAF",                       trl: 7, capex: "~642 $/t",    emission: "~0.1 tCO₂/t",  status: "near-zero",  note: "Green hydrogen reduction. First commercial plants 2025+. Requires NGHM supply & RE power at scale." },
+      { id: "BF-BOF",       name: "BF-BOF (coking coal)",          trl: 9, capex: "≈779 $/t",  capexProvenance: "DERIVED", capexSource: "Derived from model's annualised capex (73 $/t/yr) via CRF at 8% discount, 25yr life", status: "existing",   note: "Dominant route in India (55-57% of production, MoS-CEEW 2024). Mature but high emission." },
+      { id: "Coal-DRI-EAF", name: "Coal-DRI → EAF",                 trl: 9, capex: "≈875 $/t",  capexProvenance: "DERIVED", capexSource: "Derived from model's annualised capex (82 $/t/yr) via CRF at 8% discount, 25yr life", status: "existing",   note: "India-specific route (28% of production). Uses non-coking coal; higher emission than BF-BOF." },
+      { id: "Coal-DRI-IF",  name: "Coal-DRI → Induction Furnace",  trl: 9, capex: "≈656 $/t",  capexProvenance: "DERIVED", capexSource: "Derived from model's annualised capex (61.5 $/t/yr) via CRF at 8% discount, 25yr life", status: "existing",   note: "MSME cluster route, mostly eastern India. Lower capex but low scale efficiency." },
+      { id: "NG-DRI-EAF",   name: "Natural-gas DRI → EAF",         trl: 9, capex: "≈1,014 $/t", capexProvenance: "DERIVED", capexSource: "Derived from model's annualised capex (95 $/t/yr) via CRF at 8% discount, 25yr life", status: "transition", note: "Gas-based reduction. Depends on NG supply." },
+      { id: "Scrap-EAF",    name: "Scrap → Electric Arc Furnace",  trl: 9, capex: "≈491 $/t",  capexProvenance: "DERIVED", capexSource: "Derived from model's annualised capex (46 $/t/yr) via CRF at 8% discount, 25yr life", status: "near-zero",  note: "Lowest capex of the six. Supply-constrained: India collection rate 50-55% vs 80-85% EU/US." },
+      { id: "H2-DRI-EAF",   name: "H₂-DRI → EAF",                  trl: 7, capex: "≈685 $/t",  capexProvenance: "DERIVED", capexSource: "Derived from model's annualised capex (64.2 $/t/yr) via CRF at 8% discount, 25yr life", status: "near-zero",  note: "Green hydrogen reduction. First commercial plants 2025+. Requires NGHM supply & RE power at scale." },
     ],
   },
   cement: {
     label: "Cement",
     sources: ["REF-008", "REF-009"],
     routes: [
-      { id: "Coal-OPC",        name: "Coal-fired OPC",                 trl: 9, capex: "~90 $/t",  emission: "~0.75 tCO₂/t",  status: "existing",   note: "Ordinary Portland Cement, coal kiln. Being phased down (no new capacity in model)." },
-      { id: "Coal-Blended",    name: "Coal + Blended (SCM)",            trl: 9, capex: "~85 $/t",  emission: "~0.60 tCO₂/t",  status: "existing",   note: "Default route in India. Blended with fly ash, slag (SCMs). India clinker:cement ratio ~68-72%." },
-      { id: "Coal-LC3",        name: "LC3 (limestone calcined clay)",   trl: 7, capex: "~120 $/t", emission: "~0.47 tCO₂/t",  status: "transition", note: "Novel low-clinker chemistry. IIT Madras tech. Pilot deployments 2024+." },
-      { id: "AltFuel-Blended", name: "Alt-fuel + Blended",              trl: 8, capex: "~110 $/t", emission: "~0.50 tCO₂/t",  status: "transition", note: "RDF, biomass, MSW substitution in kiln. India TSR ~4%, NITI target 20% by 2030." },
-      { id: "CCUS-Blended",    name: "CCUS-equipped Blended",           trl: 6, capex: "~200 $/t", emission: "~0.08 tCO₂/t",  status: "near-zero",  note: "~90% capture rate assumed. NITI National CCUS Mission pilot: 0.67 Mt/yr cement by 2030." },
+      { id: "Coal-OPC",        name: "Coal-fired OPC",               trl: 9, capex: "105 $/t",  capexProvenance: "EXTERNAL", capexSource: "IEA Cement Technology Roadmap 2018, Table 3.1", status: "existing",   note: "Ordinary Portland Cement, coal kiln. Being phased down (no new capacity in model)." },
+      { id: "Coal-Blended",    name: "Coal + Blended (SCM)",         trl: 9, capex: "90 $/t",   capexProvenance: "EXTERNAL", capexSource: "IEA Cement Technology Roadmap 2018 (blended cement, greenfield)", status: "existing",   note: "Default route in India. Blended with fly ash, slag (SCMs). India clinker:cement ratio ~68-72%." },
+      { id: "Coal-LC3",        name: "LC3 (limestone calcined clay)",trl: 7, capex: "115 $/t",  capexProvenance: "PROJECT_PROPOSAL", capexSource: "IEA Cement Roadmap 2018 / GCCA Net Zero 2021 (LC3 cost range)", status: "transition", note: "Novel low-clinker chemistry. IIT Madras tech. Pilot deployments 2024+." },
+      { id: "AltFuel-Blended", name: "Alt-fuel + Blended",           trl: 8, capex: "125 $/t",  capexProvenance: "PROJECT_PROPOSAL", capexSource: "GCCA Net Zero 2021 / Heidelberg India AFR economics 2022", status: "transition", note: "RDF, biomass, MSW substitution in kiln. India TSR ~4%, NITI target 20% by 2030." },
+      { id: "CCUS-Blended",    name: "CCUS-equipped Blended",        trl: 6, capex: "220 $/t",  capexProvenance: "PROJECT_PROPOSAL", capexSource: "GCCA India Roadmap 2024; India CCUS feasibility study 2022", status: "near-zero",  note: "NITI National CCUS Mission pilot: 0.67 Mt/yr cement by 2030." },
     ],
   },
   aluminium: {
     label: "Aluminium",
     sources: ["REF-010", "REF-011", "REF-012"],
     routes: [
-      { id: "CoalPP-Primary", name: "Primary Al + captive coal power", trl: 9, capex: "~1800 $/t", emission: "~17 tCO₂/t",   status: "existing",   note: "Dominant route (BALCO, NALCO, Vedanta). Smelting at ~13,500 kWh/t with coal captive power." },
-      { id: "GridPP-Primary", name: "Primary Al + grid power",          trl: 9, capex: "~1800 $/t", emission: "~9 tCO₂/t",    status: "existing",   note: "Grid-connected variant. Intensity depends on India grid EI trajectory (~0.72 → 0.05 tCO₂/kWh)." },
-      { id: "RE-Primary",     name: "Primary Al + renewable power",     trl: 8, capex: "~1900 $/t", emission: "~1.6 tCO₂/t",  status: "transition", note: "Dedicated RE PPA or captive solar/wind. Residual = process + anode CO₂." },
-      { id: "Inert-Anode",    name: "Inert-anode (Hall-Héroult)",       trl: 6, capex: "~2200 $/t", emission: "~0.2 tCO₂/t",  status: "near-zero",  note: "Elysis (Rio Tinto × Alcoa) commercial by 2030. Eliminates anode CO₂ entirely." },
-      { id: "Secondary-Al",   name: "Secondary (scrap remelt)",         trl: 9, capex: "~500 $/t",  emission: "~0.4 tCO₂/t",  status: "near-zero",  note: "95% less energy than primary. India secondary share ~18% (NITI 2026), target 50% by 2070." },
+      { id: "CoalPP-Primary", name: "Primary Al + captive coal power", trl: 9, capex: "2,800 $/t", capexProvenance: "EXTERNAL", capexSource: "IAI 2023 Global Aluminium Sector Pathways; NALCO/Vedanta capex disclosures", status: "existing",   note: "Dominant route (BALCO, NALCO, Vedanta). Smelting at ~13,500 kWh/t with coal captive power." },
+      { id: "GridPP-Primary", name: "Primary Al + grid power",         trl: 9, capex: "2,600 $/t", capexProvenance: "EXTERNAL", capexSource: "IAI 2023; grid-connected smelters have lower capex than captive power plant", status: "existing",   note: "Grid-connected variant. Intensity depends on India grid EI trajectory." },
+      { id: "RE-Primary",     name: "Primary Al + renewable power",    trl: 8, capex: "3,400 $/t", capexProvenance: "PROJECT_PROPOSAL", capexSource: "IAI 2023 scenario analysis; RE premium estimated 20-30% over grid", status: "transition", note: "Dedicated RE PPA or captive solar/wind. Residual = process + anode CO₂." },
+      { id: "Inert-Anode",    name: "Inert-anode (Hall-Héroult)",      trl: 6, capex: "4,200 $/t", capexProvenance: "PROJECT_PROPOSAL", capexSource: "Elysis/Rio Tinto 2022 press release; IEA 2023 Aluminium Technology Roadmap", status: "near-zero",  note: "Elysis (Rio Tinto × Alcoa) commercial by 2030. Eliminates anode CO₂ entirely." },
+      { id: "Secondary-Al",   name: "Secondary (scrap remelt)",        trl: 9, capex: "380 $/t",   capexProvenance: "EXTERNAL", capexSource: "European Aluminium 2022; UNEP 2011 Recycling Rates of Metals", status: "near-zero",  note: "95% less energy than primary. India secondary share ~18% (NITI 2026), target 50% by 2070." },
     ],
   },
   fertiliser: {
     label: "Fertiliser (ammonia)",
     sources: ["REF-013", "REF-014"],
     routes: [
-      { id: "NG-SMR",        name: "Natural-gas SMR → NH₃",            trl: 9, capex: "~450 $/t NH₃", emission: "~1.8 tCO₂/t NH₃", status: "existing",   note: "Dominant route (90%+ of India ammonia per IEA 2021). Steam methane reforming of NG for H₂ feedstock." },
-      { id: "Coal-Gasif",    name: "Coal gasification → NH₃",           trl: 9, capex: "~700 $/t NH₃", emission: "~3.5 tCO₂/t NH₃", status: "existing",   note: "Residual legacy capacity. Phased out — IEA & CEEW both confirm no new coal-ammonia in India." },
-      { id: "NG-SMR-CCS",    name: "NG-SMR + CCUS (blue NH₃)",         trl: 7, capex: "~650 $/t NH₃", emission: "~0.4 tCO₂/t NH₃", status: "transition", note: "~85% capture. Transitional while green-H₂ scales up." },
-      { id: "Green-H2",      name: "Electrolysis → green NH₃",         trl: 7, capex: "~900 $/t NH₃", emission: "~0.05 tCO₂/t NH₃",status: "near-zero",  note: "~10,500 kWh/t NH₃. India NGHM targets 25-30 GW electrolyser capacity by 2050 (IEA SDS)." },
-      { id: "Biomass-Reform", name: "Biomass gasification → NH₃",      trl: 6, capex: "~800 $/t NH₃", emission: "~0.3 tCO₂/t NH₃", status: "transition", note: "Negative-emission potential if BECCS. Supply-limited by agri residue availability." },
+      { id: "NG-SMR",        name: "Natural-gas SMR → NH₃",    trl: 9, capex: "650 $/t NH₃",  capexProvenance: "EXTERNAL", capexSource: "IEA 2022 Global Hydrogen Review Appendix; IRENA 2022 Green Hydrogen Cost", status: "existing",   note: "Dominant route (90%+ of India ammonia per IEA 2021). Steam methane reforming of NG for H₂ feedstock." },
+      { id: "Coal-Gasif",    name: "Coal gasification → NH₃",  trl: 9, capex: "900 $/t NH₃",  capexProvenance: "EXTERNAL", capexSource: "IEA 2022; Chinese coal-to-ammonia reference $800-1000/t", status: "existing",   note: "Residual legacy capacity. Phased out — IEA & CEEW both confirm no new coal-ammonia in India." },
+      { id: "NG-SMR-CCS",    name: "NG-SMR + CCUS (blue NH₃)", trl: 7, capex: "780 $/t NH₃",  capexProvenance: "PROJECT_PROPOSAL", capexSource: "IEA 2022 Appendix: 650 SMR + ~130 CCS premium", status: "transition", note: "Transitional while green-H₂ scales up." },
+      { id: "Green-H2",      name: "Electrolysis → green NH₃", trl: 7, capex: "1,600 $/t NH₃",capexProvenance: "PROJECT_PROPOSAL", capexSource: "IRENA 2022 Green Hydrogen Cost Review; Haldor Topsoe 2023", status: "near-zero",  note: "India NGHM targets 25-30 GW electrolyser capacity by 2050 (IEA SDS)." },
+      { id: "Biomass-Reform", name: "Biomass gasification → NH₃", trl: 6, capex: "1,100 $/t NH₃", capexProvenance: "EXTERNAL_PENDING", capexSource: "Limited commercial scale; estimate from biomass gasification + Haber-Bosch", status: "transition", note: "Negative-emission potential if BECCS. Supply-limited by agri residue availability." },
     ],
   },
   textile: {
     label: "Textile",
     sources: ["REF-015", "REF-016"],
     routes: [
-      { id: "Coal-Conventional", name: "Coal-fired thermal processing", trl: 9, capex: "~50 $/t",   emission: "~5.5 tCO₂/t",   status: "existing",   note: "Default route for dyeing / drying / finishing. Process heat below 200°C." },
-      { id: "Gas-Transition",    name: "Natural gas thermal",           trl: 9, capex: "~55 $/t",   emission: "~3.2 tCO₂/t",   status: "existing",   note: "Transition fuel. Phased out in GEI/Aii NZS pathway post-2030." },
-      { id: "Biomass-Cogen",     name: "Biomass cogeneration",          trl: 8, capex: "~80 $/t",   emission: "~0.3 tCO₂/t",   status: "transition", note: "Agri-residue combustion. Supply-capped (India 22% energy from biomass already, competing uses)." },
-      { id: "RE-Electrified",    name: "Renewable-powered electric",    trl: 8, capex: "~110 $/t",  emission: "~0.1 tCO₂/t",   status: "near-zero",  note: "6,500 kWh/t with assumed RE blend. GEI corporate PPA ramp: 50% 2030 → 100% 2040." },
-      { id: "Green-H2-Steam",    name: "Green-H₂ steam",                trl: 6, capex: "~130 $/t",  emission: "~0.05 tCO₂/t",  status: "near-zero",  note: "High-temp textile processes (~200°C). Deployment 2035+ when green H₂ competitive." },
-      { id: "Circular-Fibre",    name: "Circular / recycled fibre",     trl: 7, capex: "~90 $/t",   emission: "~0.2 tCO₂/t",   status: "near-zero",  note: "Chemical & mechanical recycling. GEI targets 30% circular share by 2050. Supply-capped by collection." },
+      { id: "Coal-Conventional", name: "Coal-fired thermal processing", trl: 9, capex: "120 $/t", capexProvenance: "EXTERNAL_PENDING", capexSource: "MSME textile survey data; DPIIT 2023 textile cluster reports", status: "existing",   note: "Default route for dyeing / drying / finishing. Process heat below 200°C." },
+      { id: "Gas-Transition",    name: "Natural gas thermal",           trl: 9, capex: "140 $/t", capexProvenance: "EXTERNAL_PENDING", capexSource: "GAIL industrial heat cost 2023; gas boiler capex estimates", status: "existing",   note: "Transition fuel. Phased out in GEI/Aii NZS pathway post-2030." },
+      { id: "Biomass-Cogen",     name: "Biomass cogeneration",          trl: 8, capex: "200 $/t", capexProvenance: "EXTERNAL_PENDING", capexSource: "MNRE biomass cogeneration programme data; typical cluster cost", status: "transition", note: "Agri-residue combustion. Supply-capped (competing uses)." },
+      { id: "RE-Electrified",    name: "Renewable-powered electric",    trl: 8, capex: "350 $/t", capexProvenance: "EXTERNAL_PENDING", capexSource: "IEA 2023 industrial heat decarbonisation; EU textile RE case studies", status: "near-zero",  note: "6,500 kWh/t with assumed RE blend. GEI corporate PPA ramp: 50% 2030 → 100% 2040." },
+      { id: "Green-H2-Steam",    name: "Green-H₂ steam",                trl: 6, capex: "450 $/t", capexProvenance: "PROJECT_PROPOSAL", capexSource: "Hydrogen Europe 2023 industrial heat; limited textile-specific data", status: "near-zero",  note: "High-temp textile processes (~200°C). Deployment 2035+ when green H₂ competitive." },
+      { id: "Circular-Fibre",    name: "Circular / recycled fibre",     trl: 7, capex: "280 $/t", capexProvenance: "EXTERNAL_PENDING", capexSource: "Renewlane/Carbios 2023 chemical recycling costs; EU textile recycling", status: "near-zero",  note: "Chemical & mechanical recycling. GEI targets 30% circular share by 2050. Supply-capped by collection." },
     ],
   },
 };
@@ -121,9 +141,15 @@ export default function FrameworkPage() {
           ))}
         </div>
 
-        <div style={{ marginBottom: 12, fontSize: 11.5, color: T.muted }}>
+        <div style={{ marginBottom: 6, fontSize: 11.5, color: T.muted }}>
           Primary sources: {sec.sources.map(r => <SourceChip key={r} id={r} />)}
         </div>
+        <p style={{ fontSize: 11, color: T.dim, margin: "0 0 12px", lineHeight: 1.5 }}>
+          CAPEX below is read directly from the live model&apos;s own config (same figures the solver uses), with
+          each route&apos;s provenance tag. CO₂ intensity per route is not shown as a single static number here —
+          the model computes it dynamically every year from fuel mix, grid-electricity intensity and (where
+          applicable) CCUS capture rate; see the Sector Dossier or Lab for the live, year-by-year value.
+        </p>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {sec.routes.map(r => (
@@ -142,10 +168,15 @@ export default function FrameworkPage() {
                   </span>
                 </div>
               </div>
-              <div style={{ display: "flex", gap: 20, fontSize: 11.5, color: T.sub, marginBottom: 6 }}>
+              <div style={{ display: "flex", gap: 20, fontSize: 11.5, color: T.sub, marginBottom: 2, flexWrap: "wrap" }}>
                 <span><b>CAPEX:</b> {r.capex}</span>
-                <span><b>Emission:</b> {r.emission}</span>
+                <span style={{
+                  fontSize: 9.5, fontWeight: 700, padding: "1px 6px", borderRadius: 4,
+                  background: r.capexProvenance === "EXTERNAL" ? "#16a34a18" : r.capexProvenance === "DERIVED" ? "#2563eb18" : "#b4530918",
+                  color: r.capexProvenance === "EXTERNAL" ? "#16a34a" : r.capexProvenance === "DERIVED" ? "#2563eb" : "#b45309",
+                }}>{r.capexProvenance.replace("_", " ")}</span>
               </div>
+              <p style={{ fontSize: 10.5, color: T.dim, margin: "0 0 6px", lineHeight: 1.4 }}>{r.capexSource}</p>
               <p style={{ fontSize: 11.5, color: T.muted, margin: 0, lineHeight: 1.5 }}>{r.note}</p>
             </div>
           ))}

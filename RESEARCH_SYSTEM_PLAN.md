@@ -223,6 +223,38 @@ Fixed across `/briefing`, `/briefing/sources`, `/briefing/methodology`,
 
 ---
 
+## 5.5 Technology Framework CAPEX correction (RESOLVED 2026-12-14)
+
+The `/briefing/framework` page's capex figures for all 27 routes across 5
+sectors were hand-written approximations that disagreed with the actual
+model config in every single case checked (e.g. cement Coal-OPC: page said
+~90 $/t, config has 105.0 $/t sourced to IEA Cement Technology Roadmap 2018
+Table 3.1; aluminium Inert-Anode: page said ~2200 $/t, config has 4200 $/t
+— nearly 2x off). Fixed by reading `capex_usd_per_t` (or `_nh3` for
+fertiliser) plus each route's own `provenance_capex`/`source_capex` tags
+directly from `sector-backends/configs/{sector}_config.yaml` — this is the
+exact data the live solver consumes, not a separate estimate.
+
+Steel's config only stores **annualised** capex (capital charge per tonne
+per year), not overnight capex. Derived overnight figures via the standard
+capital-recovery-factor formula using the model's own discount rate (8%,
+`baseline.yaml`) and asset lifetime (25yr): CRF = r(1+r)^n/((1+r)^n-1) ≈
+0.0937, overnight = annualised / CRF. Documented as DERIVED with the
+formula shown, not presented as sourced external data.
+
+Per-route CO₂ intensity removed as a static figure: the model computes it
+dynamically per year from fuel mix + grid-electricity trajectory + CCUS
+capture, confirmed by checking the config (e.g. cement's constant
+`process_co2_kg_per_kg_clinker` is only the calcination component, not the
+total route intensity the MILP reports). Page now points to the Sector
+Dossier/Lab for the real, live, year-by-year value instead of a fabricated
+single number.
+
+Textile's and fertiliser's `Biomass-Reform` capex are tagged
+`EXTERNAL_PENDING` in the config itself (the model's own authors flagged
+these as not yet properly externally sourced) — carried through to the
+page's provenance badge rather than hidden.
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40
