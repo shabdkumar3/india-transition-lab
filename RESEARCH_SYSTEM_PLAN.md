@@ -312,6 +312,44 @@ single-variable robustness sweep steel already has, replicated for the
 other 4. None of this exists yet; flagging honestly rather than building
 a thin or fabricated version of this chapter.
 
+## 5.8 Financial Assessment (Chapter 8) — BUILT 2026-12-14
+
+Previously scoped as "needs new research" (§ above said only 1 real
+figure existed). Found much more by reading NITI Vol.1's Chapter 6
+("Financing Net Zero Pathways for India", pp.114-119) directly:
+
+- National top-down figures: global climate finance (USD 1.9tn/yr vs
+  USD 6-9tn needed for 1.5°C), India's financing gap (current flows
+  USD 135bn/yr vs USD 300-450bn/yr required by one estimate), and —
+  the key find — **Figure 6.2's own sector-wise breakdown**: Industry
+  (including captive power) needs USD 3.42tn (CPS) → USD 6.11tn (NZS)
+  cumulative by 2070, a USD 2.69tn incremental need. Also: India can
+  credibly mobilise ~USD 16.2tn of the USD 22.7tn total NZS need —
+  a ~USD 6.5tn residual gap even under a favourable scenario.
+- New `lib/financial-data.ts`: holds these national figures (each with
+  page + quote) plus a genuinely new calculation — **per-sector
+  cumulative investment (2024-2070), computed by summing each sector's
+  own live model output** (`total_investment` for steel, `investment_by_
+  route` for the other 4) across every year of the canonical niti-demand
+  run. This is real, reproducible model output (same capex terms as the
+  Technology Framework page), not an independent estimate.
+- **Honest top-down vs bottom-up reconciliation** (the most analytically
+  interesting part): this project's 5 sectors sum to ~USD 0.88tn (CPS)
+  / ~USD 0.92tn (NZS) — about 26% of NITI's national Industry CPS figure
+  but only ~15% of its NZS figure. Flagged as a real, reportable finding:
+  a partial share is expected (these 5 sectors exclude chemicals, auto,
+  electronics, pharma, food processing and most captive-power capex),
+  but the GROWTH RATE mismatch is the more notable gap — NITI's industry
+  figure grows 79% CPS→NZS, this project's 5-sector sum grows only ~4.5%
+  (aluminium's NZS investment is even LOWER than its CPS, since NZS
+  shifts toward lower-capex secondary/scrap routes). Likely explanation:
+  the national NZS figure is driven substantially by CCUS/green-hydrogen/
+  captive-renewable capex that exists as a toggle in these models but may
+  not carry a full capex term in every backend yet — an open item for a
+  future model extension, not resolved here, stated as such on the page.
+- New page: `/briefing/financial`, added to the nav (new chapter, no
+  existing page covered this).
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40
