@@ -6,14 +6,18 @@ import { BriefingShell, Section, Stat, SourceChip, T, CARD, SECTOR_COLORS } from
 import {
   BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LabelList,
 } from "recharts";
+import { INTERVENTIONS, type Intervention } from "@/lib/intervention-registry";
 
-const DOMINANT_LEVER = [
-  { sector: "Steel",      lever: "Comprehensive CCUS",         value: -74.3, type: "technology" },
-  { sector: "Textile",    lever: "RE-procurement ramp",         value: -52.1, type: "policy" },
-  { sector: "Aluminium",  lever: "Scrap/secondary realignment", value: -31.9, type: "policy" },
-  { sector: "Cement",     lever: "Energy efficiency",           value: -3.7,  type: "technology" },
-  { sector: "Fertiliser", lever: "Carbon price, if removed",    value: 341.5, type: "policy" },
-];
+// Derived, not hardcoded: per sector, the intervention with the largest
+// |effect2070| among those that actually produced a comparable number
+// (excludes null/infeasible cases). This used to be a separately
+// maintained array that could silently drift from the registry.
+const SECTOR_ORDER: Intervention["sector"][] = ["Steel", "Textile", "Aluminium", "Cement", "Fertiliser"];
+const DOMINANT_LEVER = SECTOR_ORDER.map(sector => {
+  const candidates = INTERVENTIONS.filter(i => i.sector === sector && i.effect2070 !== null);
+  const dominant = candidates.reduce((a, b) => Math.abs(b.effect2070!) > Math.abs(a.effect2070!) ? b : a);
+  return { sector, lever: dominant.name, value: dominant.effect2070!, type: dominant.type };
+});
 
 const PATTERNS = [
   {
