@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ListChecks, ExternalLink, Zap, X } from "lucide-react";
+import { ListChecks, ExternalLink, Zap, X, FlaskConical, AlertTriangle } from "lucide-react";
 import { BriefingShell, Section, SourceChip, T, CARD, SECTOR_COLORS } from "../briefing-shell";
 import {
   INTERVENTIONS, STATUS_LABEL, STATUS_COLOR, TYPE_COLOR,
   type InterventionStatus as Status,
 } from "@/lib/intervention-registry";
+import {
+  INTEGRATED_SCENARIO, INTEGRATED_SCENARIO_SUMMARY, PROPOSED_VARIANT_FAMILIES,
+} from "@/lib/scenario-builder";
 
 const SECTORS = ["Steel", "Cement", "Aluminium", "Fertiliser", "Textile"];
 
@@ -120,6 +123,62 @@ export default function InterventionsExplorerPage() {
               </div>
             );
           })}
+        </div>
+      </Section>
+
+      {/* Module J: Proposed Integrated Transition Scenario — the original contribution */}
+      <Section id="integrated-scenario" icon={<FlaskConical size={16} color={T.accent} />} title="Proposed Integrated Transition Scenario"
+        subtitle="Combining each sector's live interventions and re-solving through the real optimisation framework — not adding up individual percentages.">
+        <p style={{ fontSize: 13, color: T.sub, lineHeight: 1.7, margin: "0 0 14px" }}>{INTEGRATED_SCENARIO_SUMMARY}</p>
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+            <thead>
+              <tr style={{ borderBottom: `1px solid ${T.border}` }}>
+                {["Sector", "Combined overrides", "RUN-0 2070", "Combined 2070", "Combined %", "Naive sum %"].map(h => (
+                  <th key={h} style={{ textAlign: "left", padding: "6px 8px", color: T.dim, fontWeight: 700, fontSize: 10, textTransform: "uppercase", letterSpacing: "0.04em" }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {INTEGRATED_SCENARIO.map(row => (
+                <tr key={row.sector} style={{ borderBottom: `1px solid ${T.border}` }}>
+                  <td style={{ padding: "8px", fontWeight: 600, color: SECTOR_COLORS[row.sector.toLowerCase()], verticalAlign: "top" }}>{row.sector}</td>
+                  <td style={{ padding: "8px", color: T.muted, maxWidth: 280, verticalAlign: "top" }}>{row.combinedOverrides}</td>
+                  <td style={{ padding: "8px", color: T.sub, verticalAlign: "top" }}>{row.run0_2070} Mt</td>
+                  <td style={{ padding: "8px", color: T.sub, verticalAlign: "top" }}>{row.combined_2070 !== null ? `${row.combined_2070} Mt` : "N/A"}</td>
+                  <td style={{ padding: "8px", fontWeight: 700, color: row.combined_pct === null ? T.dim : row.combined_pct < 0 ? "#16a34a" : "#dc2626", verticalAlign: "top" }}>
+                    {row.combined_pct !== null ? `${row.combined_pct}%` : "—"}
+                  </td>
+                  <td style={{ padding: "8px", color: T.dim, verticalAlign: "top" }}>
+                    {row.naiveSum_pct !== null ? `${row.naiveSum_pct}%` : "—"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 16 }}>
+          {INTEGRATED_SCENARIO.map(row => (
+            <div key={row.sector} style={{ ...CARD, padding: 12, borderLeft: `3px solid ${row.status === "run" ? SECTOR_COLORS[row.sector.toLowerCase()] : T.dim}` }}>
+              <p style={{ fontSize: 12, fontWeight: 700, color: T.text, margin: "0 0 4px" }}>
+                {row.sector} {row.status === "not-applicable" && <span style={{ color: "#b45309", fontWeight: 600 }}>— not applicable</span>}
+              </p>
+              <p style={{ fontSize: 12, color: T.sub, lineHeight: 1.6, margin: 0 }}>{row.interactionNote}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Proposed future variant families — explicitly not yet run */}
+      <Section id="proposed-variants" icon={<AlertTriangle size={16} color="#b45309" />} title="Proposed experiment families for the next phase"
+        subtitle="Candidate designs, not results — none of these have been run yet.">
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {PROPOSED_VARIANT_FAMILIES.map(v => (
+            <div key={v.name} style={{ ...CARD, padding: 10 }}>
+              <p style={{ fontSize: 12, fontWeight: 700, color: T.text, margin: "0 0 3px" }}>{v.name}</p>
+              <p style={{ fontSize: 11.5, color: T.muted, lineHeight: 1.5, margin: 0 }}>{v.description}</p>
+            </div>
+          ))}
         </div>
       </Section>
     </BriefingShell>

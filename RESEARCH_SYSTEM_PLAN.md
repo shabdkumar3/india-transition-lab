@@ -350,6 +350,53 @@ figure existed). Found much more by reading NITI Vol.1's Chapter 6
 - New page: `/briefing/financial`, added to the nav (new chapter, no
   existing page covered this).
 
+## 5.9 Module J: Proposed Integrated Transition Scenario — BUILT 2026-12-14
+
+The actual original-research-contribution centrepiece. For each sector,
+combined its "live" (Lab-runnable) interventions into one scenario and
+**ran it for real against the deployed backend** — not estimated, not
+additively constructed from each intervention's own reported percentage.
+
+| Sector | Combined | RUN-0 2070 | Combined 2070 | Combined % | Naive sum % |
+|---|---|---|---|---|---|
+| Steel | INT-01+03+05 | 645.82 | 306.12 | **-52.6%** | -123.8% (meaningless) |
+| Cement | INT-03+04 | 614.68 | 607.17 | **-1.22%** | +1.10% |
+| Aluminium | INT-01+03+04 | 59.10 | 38.03 | **-35.65%** | -38.17% |
+| Fertiliser | n/a | 4.5356 | — | not applicable | — |
+| Textile | n/a | 7.4651 | — | not applicable | — |
+
+Key findings, all genuine (not designed-in):
+- **Steel shows heavy negative interaction**: naive sum of the 3 levers'
+  own percentages is -123.8% (nonsensical, can't exceed -100%), and the
+  real combined run (-52.6%) is smaller than even the single strongest
+  lever alone (CCUS, -74.3%) — carbon price and CCUS compete for the same
+  decarbonisation headroom rather than adding.
+- **Aluminium is close to additive** (-35.65% real vs -38.17% naive) —
+  its 3 levers act on different parts of the system (process fix, power-
+  plant fix, feedstock-mix fix) and barely overlap.
+- **Cement's weak combined result is NOT an interaction effect** — its
+  two live levers are each individually weak. Its genuinely strongest
+  lever (efficiency, -3.22% to -3.70% per the manuscript) is still
+  paper-only, not wired into the Lab for a live run. Same pattern for
+  textile (RE-procurement, -52.11%, also paper-only).
+- **Fertiliser and textile have no meaningful integrated scenario at
+  all** right now — each has exactly 1 live intervention, and in both
+  cases it's a sensitivity/near-null case, not a stackable lever.
+  Reported as a real limitation, not forced into a fake combination.
+
+Added as a new section on `/briefing/interventions` (consolidated into
+Chapter 7's existing page per the "don't create unnecessary new routes"
+principle) rather than a separate page. Also lists 5 proposed next-phase
+variant families (Technology-only, Tech+Policy, Resource-constrained,
+Delayed, Demand-side) explicitly labelled "proposed, not yet run" — none
+of these have been executed; they are candidate designs only.
+
+**Immediate next step this unlocks**: wire cement's efficiency lever and
+textile's RE-procurement ramp into their Lab UIs (both already have a
+working backend override path per the sector_backend research files —
+this is a UI-wiring gap, not a missing capability) so a real combined run
+becomes possible for those two sectors as well.
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40
