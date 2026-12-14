@@ -207,8 +207,8 @@ export default function MethodologyDeepDivePage() {
             },
             {
               label: "Aluminium INT-05: CCTS-faithful carbon signal",
-              detail: "CCTS appears exactly twice in NITI's aluminium roadmap (abbreviations list + one passing sentence) with zero numbers attached. Rather than borrow steel's CCTS price by cross-sector analogy: candidate screened out entirely.",
-              status: "SCREENED OUT",
+              detail: "Secondary aluminium (3 obligated entities) was brought under CCTS by the 13 Jan 2026 notification (PIB PRID=2217239) — so the sub-sector is no longer outside the scheme. But no government-published intensity target or credit price exists yet for it, unlike steel/cement. Rather than borrow another sector's CCTS price by analogy: candidate screened out for modelling, pending that number.",
+              status: "SCREENED (DATA GAP)",
             },
             {
               label: "Textile INT-01: Distinct industrial heat-pump route",

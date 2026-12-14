@@ -166,7 +166,7 @@ they had the same evidentiary status as the CPS/RUN-0 figures.
 | 4 | Fertiliser INT-05: "+341.5%... triples" — math says ~4.4× not 3× | 🔲 TODO | Fix wording: "+341.5% (final emissions ~4.4x baseline)" |
 | 5 | Cement efficiency: dossier says 14%, manuscript says 10%/11.4% | 🔲 TODO | Match manuscript exactly |
 | 6 | Textile 2070: some places -52.11%, should check vs -66.2% (different milestone) | 🔲 TODO | Audit, label which year each % refers to |
-| 7 | CCTS scope: site claims aluminium/textile outside CCTS; user says Jan 2026 PIB notification includes secondary aluminium + textiles | 🔲 TODO — must verify against real notification | **CRITICAL — do not change claim until source verified** |
+| 7 | CCTS scope: site claims aluminium/textile outside CCTS; user says Jan 2026 PIB notification includes secondary aluminium + textiles | ✅ DONE 2026-12-14 | Confirmed via web search: PIB PRID=2217239, notification dated 13 Jan 2026, brings Petroleum Refineries, Petrochemicals, **Textiles** (173 obligated entities — largest sub-sector by count) and **Secondary Aluminium** (3 entities) under CCTS compliance (208 total obligated entities across 4 sectors that round). Primary aluminium is NOT in this notification. Fixed aluminium INT-05, textile INT-03, methodology page's "screened out" framing, and the sector-dossier bar label — all now correctly distinguish "notified CCTS coverage exists" from "no government-published intensity target/price exists yet to calibrate a model signal to" (the latter is the real, remaining reason these stay screened-out for modelling, not a scope-exclusion claim). |
 | 8 | MILP formulation shown as multi-year aggregate; actual code is annual LP/MILP solved year-by-year | 🔲 TODO | Rewrite methodology math page to match `optimization/model.py` structure |
 | 9 | Internal docs (PROJECT_STATE.md, sectors.ts) counted in source register as if external | 🔲 TODO | Remove REF-020/021/022 from "external sources" count; keep as internal-only tagged |
 
@@ -214,6 +214,41 @@ Find-and-replace across all `/briefing/*` pages:
 6. Chapters 4-7 (Sector/Tech, Methodology, Sector Labs, Interventions).
 7. Chapters 8-11 (Finance, Validation, Findings, Repository) — built honestly
    with gaps flagged where data doesn't exist, not fabricated.
+
+---
+
+## 6. Cache integrity (addresses "prevent this recurring")
+
+Added 2026-12-14, in response to the explicit ask: "regenerating the 40
+files fixes the current snapshot; prevent recurrence."
+
+- `scripts/check_cache_freshness.py` — hashes every backend source file +
+  config.yaml that can change a sector's model output, compares against a
+  `_model_hash` stamp written into each canonical static file by
+  `rebake_canonical.py`. Run before every deploy: reports which canonical
+  files are stale (hash mismatch) vs unstamped (baked before this existed,
+  i.e. the ~6,128 Lab-slider sweep files — not yet re-baked, lower priority
+  since they're not what the Overview/Compare/dossier pages show by
+  default; `python scripts/check_cache_freshness.py --strict` exits 1 if
+  anything stamped is stale, suitable for a CI/pre-deploy gate).
+- All 40 canonical files now carry `_model_hash` + `_baked_at` (UTC
+  timestamp). Current hashes recorded 2026-12-14:
+  steel=1483e84435f3bb84, cement=18c595054439386e,
+  aluminium=6b04ad0e36761498, textile=f502af3aa075c440,
+  fertiliser=f528a5fe0311a669.
+- `/briefing/results` now uses `runScenario(..., { forceLive: true })`,
+  which skips both the static-cache and localStorage lookups entirely —
+  this is the "no silent fallback to cached results" requirement, scoped
+  to the one page that explicitly claims to be live. The rest of the site
+  (Compare, Overview, Lab) intentionally keeps cache-first behaviour for
+  responsiveness, now with the hash check available before deploy.
+- **Still open:** a visible "cached snapshot (baked <date>) vs freshly
+  computed" badge in the Compare/Overview UI itself (not just the Results
+  page) — a real UI change across pages that already serve production
+  traffic, deferred until it can be tested properly rather than rushed.
+  Also open: regenerating the ~6,128 Lab-slider sweep files (would need
+  rate-limit-aware batching over a long run against Render's free tier;
+  not urgent since they're not on the default page views).
 
 ---
 

@@ -118,7 +118,7 @@ const DOSSIERS: Record<string, Dossier> = {
       { id: "INT-02",  effect: 0,   label: "Nuclear (not run)" },
       { id: "INT-03", effect: -0.67, label: "CCUS on coal power" },
       { id: "INT-04", effect: -31.9, label: "Scrap realignment" },
-      { id: "INT-05",  effect: 0,   label: "CCTS (screened out)" },
+      { id: "INT-05",  effect: 0,   label: "CCTS (no price data yet)" },
     ],
     dominant: {
       name: "INT-04: Scrap/secondary supply-cap realignment",

@@ -14,9 +14,12 @@ live solver now correctly returns 614.68 Mt for the same canonical inputs.
 
 Run: python scripts/rebake_canonical.py
 """
-import asyncio, json, os
+import asyncio, json, os, sys
 from pathlib import Path
 import httpx
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_cache_freshness import model_hash
 
 BACKEND = os.environ.get("BACKEND_URL", "https://itl-backend-20sh.onrender.com")
 OUT_DIR = Path(__file__).resolve().parents[1] / "unified-frontend" / "public" / "static-runs"
@@ -80,6 +83,8 @@ async def fetch_one(client: httpx.AsyncClient, sector: str, prefix: str, scenari
             new_y = data.get("yearly_results", {}).get("2070") or data.get("yearly_results", {}).get(2070)
             new_2070 = new_y.get("co2_total") if new_y else None
 
+            data["_model_hash"] = model_hash(sector)
+            data["_baked_at"] = __import__("datetime").datetime.utcnow().isoformat() + "Z"
             out_path.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 
             changed = ""

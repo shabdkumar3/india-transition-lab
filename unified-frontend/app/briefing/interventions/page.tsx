@@ -119,10 +119,10 @@ const INTERVENTIONS: Intervention[] = [
     result: "2070 CO₂: -31.9% vs RUN-0. Strongest lever tested across all 5 cases. Dominates by order of magnitude.",
     labHook: "aluminium" },
   { sector: "Aluminium", id: "INT-05", name: "CCTS-faithful carbon signal", type: "policy", status: "screened",
-    mechanism: "N/A — would apply a $/tCO₂ carbon price. No implementation.",
-    evidence: "Term 'CCTS' appears exactly 2× in NITI's aluminium roadmap (abbreviations + 1 sentence), with NO numbers attached.",
+    mechanism: "N/A — would apply a $/tCO₂ carbon price calibrated to CCTS. No implementation.",
+    evidence: "Secondary aluminium (3 obligated entities) was brought under CCTS compliance by the 13 Jan 2026 notification (PIB PRID=2217239), alongside textiles, petroleum refineries and petrochemicals. Primary aluminium is not in this notification. But neither that notification nor NITI's aluminium roadmap (where 'CCTS' appears only twice, in the abbreviations list and one passing sentence) publishes a facility-level intensity target or credit price for the sector — only the obligated-entity count.",
     sources: ["REF-012"],
-    result: "Screened out entirely. Rather than borrow steel/cement price by cross-sector analogy (second-order substitution), the absence is reported as a finding.",
+    result: "Screened out for modelling, not for policy status. Secondary aluminium is now a notified CCTS sub-sector, but no government-published intensity target or price exists yet to calibrate a faithful carbon-price signal to — unlike steel/cement, which have both. Borrowing another sector's price by analogy was rejected as a second-order substitution; the data gap is reported as a finding, not silently filled.",
     labHook: undefined },
 
   // Fertiliser (5)
@@ -172,7 +172,7 @@ const INTERVENTIONS: Intervention[] = [
     labHook: undefined },
   { sector: "Textile", id: "INT-03", name: "CBAM-linked carbon-price proxy", type: "policy", status: "live",
     mechanism: "Carbon price applied at $10-30/tCO₂ (2030-2040), explicitly framed as CBAM export cost, not domestic carbon price.",
-    evidence: "GEI/Aii carbon-price assumption applied uniformly across 5 countries. CBAM 'likely to include textiles post-2030' (source's own words).",
+    evidence: "GEI/Aii carbon-price assumption applied uniformly across 5 countries. CBAM 'likely to include textiles post-2030' (source's own words). Note: this models the EU's export-facing CBAM, a different mechanism from India's domestic CCTS — textiles (173 obligated entities, the largest sub-sector by count) were separately brought under CCTS compliance by the 13 Jan 2026 notification (PIB PRID=2217239). No government-published facility-level intensity target or credit price for textile is available yet to build a CCTS-specific case, unlike CBAM's published export-cost figure.",
     sources: ["REF-015"],
     result: "Near-null (<1% CO₂ shift). Price too weak at tested levels. Weakest-evidenced case in the paper.",
     labHook: "textile" },
