@@ -1,9 +1,9 @@
 "use client";
 
-import { FlaskConical, AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
+import { FlaskConical, AlertTriangle, CheckCircle2, XCircle, SearchCode } from "lucide-react";
 import { BriefingShell, Section, Stat, T, CARD, SECTOR_COLORS } from "../briefing-shell";
 import {
-  SENSITIVITY_CHECKS, STEEL_SENSITIVITY_SUMMARY, SECTOR_ROBUSTNESS, VALIDATION_SUMMARY,
+  SENSITIVITY_CHECKS, STEEL_REINVESTIGATION, SECTOR_ROBUSTNESS, VALIDATION_SUMMARY,
 } from "@/lib/validation-data";
 
 export default function ValidationPage() {
@@ -17,9 +17,33 @@ export default function ValidationPage() {
       <Section id="overview" icon={<FlaskConical size={16} color={T.accent} />} title="Methodology: single-variable robustness checks"
         subtitle="Change one price or cost variable at a time, nothing else, at low and high plausible values. Check whether the 2070 CO₂ outcome moves.">
         <p style={{ fontSize: 13, color: T.sub, lineHeight: 1.7, margin: 0 }}>
-          Steel's manuscript (§7.3) introduced this check first: <i>&quot;{STEEL_SENSITIVITY_SUMMARY.quote}&quot;</i>{" "}
-          This session replicated the same methodology for the other 4 sectors against the live deployed backend —
-          every number below is a genuine solver output, not estimated.
+          Each variable is changed one at a time, with every other parameter held at the baseline (RUN-0) value, and
+          the resulting 2070 CO₂ figure compared against RUN-0. A variable that produces no change across its
+          plausible range indicates the solution is bound by a physical or supply constraint rather than by that
+          cost assumption; a variable that does move the outcome indicates a genuine economic margin. Every figure
+          below is a direct solver output, computed against the live deployed model.
+        </p>
+      </Section>
+
+      <Section id="steel-reinvestigation" icon={<SearchCode size={16} color={T.accent} />} title="Steel: re-investigating an earlier robustness claim"
+        subtitle="A prior single-variable check reported all 9 of its tests as null. Direct re-investigation does not confirm this for 3 of the 5 variables re-tested.">
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, margin: "0 0 10px" }}>
+          <b>Original claim:</b> {STEEL_REINVESTIGATION.originalClaim}
+        </p>
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, margin: "0 0 10px" }}>
+          <b>Parameter-propagation check:</b> {STEEL_REINVESTIGATION.methodologyError}
+        </p>
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, margin: "0 0 10px" }}>
+          <b>Corrected method:</b> {STEEL_REINVESTIGATION.correctedMethod}
+        </p>
+        <p style={{ fontSize: 12.5, color: T.text, lineHeight: 1.7, margin: "0 0 10px", fontWeight: 600 }}>
+          {STEEL_REINVESTIGATION.finding}
+        </p>
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, margin: "0 0 10px" }}>
+          <b>Mechanism:</b> {STEEL_REINVESTIGATION.mechanism}
+        </p>
+        <p style={{ fontSize: 12.5, color: "#b45309", lineHeight: 1.7, margin: 0 }}>
+          <b>Open question:</b> {STEEL_REINVESTIGATION.openQuestion}
         </p>
       </Section>
 
@@ -38,7 +62,7 @@ export default function ValidationPage() {
       </Section>
 
       {sectors.map(sector => {
-        const checks = sector === "Steel" ? null : SENSITIVITY_CHECKS.filter(c => c.sector === sector);
+        const checks = SENSITIVITY_CHECKS.filter(c => c.sector === sector);
         const robustness = SECTOR_ROBUSTNESS.find(r => r.sector === sector)!;
         return (
           <Section key={sector} id={`val-${sector.toLowerCase()}`}
