@@ -9,7 +9,7 @@ import {
 import { BriefingShell, Section, Stat, T, CARD, SECTOR_COLORS } from "./briefing-shell";
 import { SECTORS, SECTOR_LIST } from "@/lib/sectors";
 import { runScenario, type RunResult } from "@/lib/api";
-import { SOURCES, DATA_POINTS, GAPS } from "@/lib/briefing-data";
+import { EXTERNAL_SOURCES, DATA_POINTS, GAPS } from "@/lib/briefing-data";
 import { SECTOR_REFERENCES } from "@/lib/sector-references";
 
 const CARD_HOVER: React.CSSProperties = {
@@ -19,7 +19,7 @@ const CARD_HOVER: React.CSSProperties = {
 
 const PAGES_FEATURED = [
   { href: "/briefing/problem",       Icon: AlertCircle,  title: "The Problem",       desc: "Why decarbonising India's industry is a dual challenge — demand growth vs 2070 net-zero commitment." },
-  { href: "/briefing/sources",       Icon: Library,      title: "Sources",           desc: `${SOURCES.length} cited reports from NITI, IEA, CEEW, IAI, MoS, World Bank, GEI/Aii, with category and sector breakdown.` },
+  { href: "/briefing/sources",       Icon: Library,      title: "Sources",           desc: `${EXTERNAL_SOURCES.length} cited reports from NITI, IEA, CEEW, IAI, MoS, World Bank, GEI/Aii, with category and sector breakdown.` },
   { href: "/briefing/methodology",   Icon: BookOpenCheck, title: "Methodology",      desc: "7-step research framework: Sources → National context → Baseline → Gaps → Lever split → Model → Triangulate." },
   { href: "/briefing/framework",     Icon: Workflow,     title: "Tech Framework",    desc: "Routes + TRL for 5 sectors. Steel's 6-route MILP, cement's 5, aluminium's 5, fertiliser's 5, textile's 6." },
   { href: "/briefing/results",       Icon: Zap,          title: "Live Results",      desc: "Click a sector × scenario to execute the live MILP/LP solver and see the result render in real time." },
@@ -71,10 +71,10 @@ export default function BriefingHomePage() {
         </p>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <Stat label="Sectors modelled" value={5} />
-          <Stat label="Real sources" value={SOURCES.length} unit={`of ${SOURCES.length}`} />
+          <Stat label="External sources cited" value={EXTERNAL_SOURCES.length} />
           <Stat label="Data points extracted" value={DATA_POINTS.length} />
           <Stat label="Identified gaps" value={GAPS.length} />
-          <Stat label="Interventions tested" value={24} />
+          <Stat label="Candidate interventions" value={25} />
           <Stat label="Live in Lab today" value={11} unit="/ 24" color="#16a34a" />
           <Stat label="References cited" value={totalRefs} />
           <Stat label="Horizon" value="2024–2070" />
@@ -158,9 +158,10 @@ export default function BriefingHomePage() {
       </div>
 
       <p style={{ fontSize: 11, color: T.dim, textAlign: "center", marginTop: 30, maxWidth: 700, marginLeft: "auto", marginRight: "auto", lineHeight: 1.5 }}>
-        This briefing is structured around the supervisor&apos;s own stated methodology framework. Every citation
-        is to a real source document; every number has a provenance; every intervention&apos;s backend status
-        (live / paper / blocked) is honest. Sectors covered: {sectors.join(", ")}.
+        This briefing follows a fixed 7-step research methodology (sources → national context → baseline →
+        gaps → lever classification → modelling → triangulation). Every citation traces to a source document;
+        every number carries its provenance; every intervention&apos;s implementation status is reported as-is.
+        Sectors covered: {sectors.join(", ")}.
       </p>
     </BriefingShell>
   );

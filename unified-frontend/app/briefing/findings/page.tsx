@@ -37,9 +37,9 @@ const PATTERNS = [
     implication: "Modelling infrastructure build-out speed matters more than fine-tuning cost curves.",
   },
   {
-    title: "Three candidates were honestly refused",
-    detail: "Aluminium nuclear power (blocked on missing cost), Aluminium CCTS (screened on missing credit price), Textile heat-pump route (paper-only on derived rather than sourced electricity intensity). All three are evidenced as PRIORITIES by their sources, but implementing them would require inventing a number.",
-    implication: "Scope discipline — the supervisor's 'yeh nahi hona chahiye ki we filled a number' rule — maintained end-to-end.",
+    title: "Three candidates were excluded rather than estimated",
+    detail: "Aluminium nuclear power (blocked on missing cost), Aluminium CCTS (screened on missing credit price), Textile heat-pump route (paper-only on derived rather than sourced electricity intensity). All three are evidenced as priorities by their sources, but implementing them would require fabricating a number no source provides.",
+    implication: "Scope discipline — no parameter is filled with an invented value to complete a case — maintained end-to-end.",
   },
 ];
 

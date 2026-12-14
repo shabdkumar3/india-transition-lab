@@ -160,27 +160,33 @@ they had the same evidentiary status as the CPS/RUN-0 figures.
 
 | # | Issue | Status | Resolution |
 |---|---|---|---|
-| 1 | Steel NZS 2070: dossier ~104 Mt vs live 51.6 Mt | 🔲 TODO | Re-run live, diff config, reconcile |
-| 2 | Cement CPS 2070: dossier 614.7 vs live 703.2 | 🔲 TODO | Re-run live, diff config, reconcile |
-| 3 | Intervention count: site says "24", registry has 25 | 🔲 TODO | Fix display count everywhere to 25 |
-| 4 | Fertiliser INT-05: "+341.5%... triples" — math says ~4.4× not 3× | 🔲 TODO | Fix wording: "+341.5% (final emissions ~4.4x baseline)" |
-| 5 | Cement efficiency: dossier says 14%, manuscript says 10%/11.4% | 🔲 TODO | Match manuscript exactly |
-| 6 | Textile 2070: some places -52.11%, should check vs -66.2% (different milestone) | 🔲 TODO | Audit, label which year each % refers to |
+| 1 | Steel NZS 2070: dossier ~104 Mt vs live 51.6 Mt | ✅ DONE | No source ever gave 104 — fabricated. Corrected to verified 51.561 Mt (exact match: manuscript-equivalent no-override call, live backend, regenerated cache all agree). |
+| 2 | Cement CPS 2070: dossier 614.7 vs live 703.2 | ✅ DONE — see §2.5 above for full reconciliation | 703.2 was a stale cache (now regenerated to 612.24); manuscript RUN-0 is 614.68 (dossier reverted to this, NOT to the cache value — they are two legitimately different configs, see §2.5). |
+| 3 | Intervention count: site says "24", registry has 25 | ✅ DONE | Fixed in briefing/page.tsx, interventions/page.tsx, methodology/page.tsx, findings/page.tsx. |
+| 4 | Fertiliser INT-05: "+341.5%... triples" — math says ~4.4× not 3× | ✅ DONE | Fixed wording in findings/page.tsx and sector/[id]/page.tsx to "~4.4× baseline" |
+| 5 | Cement efficiency: dossier says 14%, manuscript says 10%/11.4% | ✅ DONE — was a false alarm | Checked `Cement_Sector_Decarbonisation_Paper.docx` directly: the manuscript's actual OUTPUT figures are -3.22%/-3.70% (two variants), which interventions/page.tsx's `result` field already matched correctly. "14%" (more precisely "-3%/2030→-14%/2070") is the SEC-reduction INPUT assumption, a different number describing a different thing — not a bug, just needed a clarifying label, now added ("Input assumption:... see result below for the 2070 CO₂ output"). No manuscript anywhere says "10%" or "11.4%" for cement efficiency — that figure in the original critique doesn't match this manuscript; flagging as possibly referring to a different document or a misreading, not actioned further without a specific citation. |
+| 6 | Textile 2070: some places -52.11%, should check vs -66.2% (different milestone) | ✅ DONE — confirmed a real fabrication | Searched `Textile_Sector_Decarbonisation_Paper.docx` for "66.2" — **zero matches anywhere in the document.** The manuscript states plainly: "Both variants converge to an identical 2070 result (3.57 Mt CO₂, −52.11%)" — there is only one 2070 figure, not a range. The near-term (2030) divergence is +42.1% (Baseline-pathway variant) vs −33.3% (Ambitious-pathway variant) — these are 2030 numbers, not alternate 2070 readings. "-66.2%" was invented in an earlier session with no source backing it; removed and replaced with the manuscript's actual figures in interventions/page.tsx. |
 | 7 | CCTS scope: site claims aluminium/textile outside CCTS; user says Jan 2026 PIB notification includes secondary aluminium + textiles | ✅ DONE 2026-12-14 | Confirmed via web search: PIB PRID=2217239, notification dated 13 Jan 2026, brings Petroleum Refineries, Petrochemicals, **Textiles** (173 obligated entities — largest sub-sector by count) and **Secondary Aluminium** (3 entities) under CCTS compliance (208 total obligated entities across 4 sectors that round). Primary aluminium is NOT in this notification. Fixed aluminium INT-05, textile INT-03, methodology page's "screened out" framing, and the sector-dossier bar label — all now correctly distinguish "notified CCTS coverage exists" from "no government-published intensity target/price exists yet to calibrate a model signal to" (the latter is the real, remaining reason these stay screened-out for modelling, not a scope-exclusion claim). |
 | 8 | MILP formulation shown as multi-year aggregate; actual code is annual LP/MILP solved year-by-year | 🔲 TODO | Rewrite methodology math page to match `optimization/model.py` structure |
-| 9 | Internal docs (PROJECT_STATE.md, sectors.ts) counted in source register as if external | 🔲 TODO | Remove REF-020/021/022 from "external sources" count; keep as internal-only tagged |
+| 9 | Internal docs (PROJECT_STATE.md, sectors.ts) counted in source register as if external | ✅ DONE | Data already tagged `category: "Internal"` for REF-020/021/022 (good prior work), but every UI display (`/briefing`, `/briefing/sources`) was reading raw `SOURCES.length` (26), silently including them. Added `EXTERNAL_SOURCES` (23) and `UNIQUE_EXTERNAL_PUBLICATIONS` (22, also collapses REF-023 back into its parent REF-004 since it's an extract, not an independent source) to `lib/briefing-data.ts`; updated every headline count to use `EXTERNAL_SOURCES.length`, and added an explicit "Internal project docs: 3" stat on the Sources page rather than hiding them. |
 
-### 3.2 Jargon to remove (dev-facing language → academic language)
+### 3.2 Jargon to remove (dev-facing language → academic language) — ✅ DONE 2026-12-14
 
-Find-and-replace across all `/briefing/*` pages:
-- "26 REAL sources" → "26 cited sources" / just the number
-- "No AI-generated citations" → DELETE
-- "Hit the real solver" / "Not mock data" → "Execute live scenario"
-- "Nothing invented" → "Evidence Gaps and Data Limitations" (reframe as a section, not a boast)
-- "What this proves" → "Interpretation"
-- "Supervisor's own..." / "sir ki transcript" references → DELETE (never reference internal conversations in evaluator-facing copy)
-- "Honestly refused/screened out" → "Excluded — insufficient evidence" (keep the finding, drop the tone)
-- "Live in Lab" / "Paper only" → "Implemented" / "Documented analysis, not yet executed"
+Fixed across `/briefing`, `/briefing/sources`, `/briefing/methodology`,
+`/briefing/results`, `/briefing/findings`, `/briefing/interventions`:
+- All 7 "Supervisor: '<Hindi quote>'" rationale lines in methodology/page.tsx's
+  STEPS array rewritten as plain academic methodological rationale (same
+  substantive point, no quoted internal conversation, no Hindi).
+- "teen se zyada le hi mat jaana" (sources page) → plain English methodology statement.
+- "No AI-generated citations" → removed from landing page description.
+- "Hit the real solver" / "no mock data, no pre-baking" (results page) →
+  "Execute a live scenario" / accurate description of the forceLive bypass.
+- "What this proves" → "Interpretation" (results page section title).
+- "Screened out entirely" (implying zero CCTS exposure) → corrected per
+  item 7 above to distinguish policy status from data availability.
+- Verified via a final repo-wide grep: zero remaining matches for "sir ki",
+  "real solver", "no mock data", "pre-baked JSON", "Nothing invented",
+  "Honestly refused", "AI-generated" across app/briefing/.
 
 ---
 

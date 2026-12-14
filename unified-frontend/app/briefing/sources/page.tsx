@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import { Library, Filter, ExternalLink } from "lucide-react";
 import { BriefingShell, Section, Stat, T, CARD, SECTOR_COLORS } from "../briefing-shell";
-import { SOURCES } from "@/lib/briefing-data";
+import { SOURCES, EXTERNAL_SOURCES } from "@/lib/briefing-data";
 import {
   PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, Legend,
@@ -59,14 +59,13 @@ export default function SourcesPage() {
   return (
     <BriefingShell
       title="Sources"
-      subtitle={`${SOURCES.length} real reports from NITI Aayog, IEA, CEEW, IAI, MoS, World Bank, GEI/Aii — the full library.`}
+      subtitle={`${EXTERNAL_SOURCES.length} externally published reports from NITI Aayog, IEA, CEEW, IAI, MoS, World Bank, GEI/Aii, plus ${SOURCES.length - EXTERNAL_SOURCES.length} internal project documents — the full library.`}
     >
-      <Section id="overview" icon={<Library size={16} color={T.accent} />} title="Why only 2–3 sources per sector">
+      <Section id="overview" icon={<Library size={16} color={T.accent} />} title="Why 2–3 primary sources per sector">
         <p style={{ fontSize: 13, color: T.sub, lineHeight: 1.7, margin: "0 0 10px" }}>
-          Per the supervisor&apos;s own methodology framework: <b>&quot;teen se zyada le hi mat jaana&quot;</b>{" "}
-          — never more than three primary sources per sector, so triangulation stays tractable. Each sector&apos;s
-          2-3 sources are read in full, their data extracted, and their assumptions compared horizontally.
-          Beyond that, extra sources only add noise, not insight.
+          Following the research methodology: no more than three primary sources per sector, so triangulation
+          stays tractable. Each sector&apos;s 2-3 sources are read in full, their data extracted, and their
+          assumptions compared horizontally. Beyond that, extra sources add volume without proportionate insight.
         </p>
         <p style={{ fontSize: 13, color: T.sub, lineHeight: 1.7, margin: 0 }}>
           The three slots fill a specific triangle: one <b>government</b> source (NITI Aayog roadmaps, India
@@ -76,9 +75,9 @@ export default function SourcesPage() {
       </Section>
 
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
-        <Stat label="Total sources" value={SOURCES.length} />
+        <Stat label="External sources" value={EXTERNAL_SOURCES.length} />
+        <Stat label="Internal project docs" value={SOURCES.length - EXTERNAL_SOURCES.length} color="#7a7e74" />
         <Stat label="Sector-specific" value={enriched.filter(s => s.sector !== "Cross-sector" && s.sector !== "All five").length} />
-        <Stat label="Cross-sector / national" value={enriched.filter(s => s.sector === "Cross-sector" || s.sector === "All five").length} />
         <Stat label="Government" value={enriched.filter(s => s._cat === "Government").length} />
         <Stat label="International agency" value={enriched.filter(s => s._cat === "International agency").length} />
         <Stat label="Academic" value={enriched.filter(s => s._cat === "Academic / research institute").length} />

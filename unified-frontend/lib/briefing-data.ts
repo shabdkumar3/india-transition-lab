@@ -7,6 +7,13 @@ export interface Source {
   scope: string; sector: string; geography: string; category: string; url: string;
 }
 export const SOURCES: Source[] = [
+  // NOTE: this array includes 3 entries tagged category:"Internal"
+  // (REF-020, REF-021, REF-022 -- this project's own repo files/workbooks,
+  // not external publications) and 1 entry (REF-023) that is an evidence
+  // extract from REF-004, not an independent source. Any UI claim of
+  // "N external/cited/published sources" must use EXTERNAL_SOURCES below,
+  // never SOURCES.length directly -- conflating internal project documents
+  // with external published evidence was flagged as a real bug 2026-12-14.
   {
     "id": "REF-001",
     "title": "Scenarios Towards Viksit Bharat and Net Zero: An Overview (Vol. 1)",
@@ -294,6 +301,16 @@ export const SOURCES: Source[] = [
     "url": "https://mnre.gov.in/hydrogen/"
   }
 ];
+
+/** Externally published sources only (excludes this project's own internal
+ *  documents: REF-020, REF-021, REF-022). Use this, not SOURCES.length,
+ *  for any "N sources/citations/publications" count shown to a reader. */
+export const EXTERNAL_SOURCES: Source[] = SOURCES.filter(s => s.category !== "Internal");
+
+/** Unique external publications (collapses REF-023, an evidence extract
+ *  of REF-004's Table E1, back into its parent document for counting
+ *  purposes -- an extract is not an independent publication). */
+export const UNIQUE_EXTERNAL_PUBLICATIONS: Source[] = EXTERNAL_SOURCES.filter(s => s.id !== "REF-023");
 
 export interface DataPoint {
   id: string; ref: string; sector: string; variable: string;
