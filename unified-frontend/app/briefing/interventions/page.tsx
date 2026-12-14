@@ -208,7 +208,7 @@ export default function InterventionsExplorerPage() {
   return (
     <BriefingShell
       title="Interventions Explorer"
-      subtitle="All 24 interventions across 5 sectors — mechanism, evidence, sources, result, and live link to the Lab (where available)."
+      subtitle="All 25 candidate interventions across 5 sectors (5 per sector) — mechanism, evidence, sources, result, and live link to the Lab (where available)."
     >
       <Section id="filters" icon={<ListChecks size={16} color={T.accent} />} title="Browse & filter" subtitle={`${filtered.length} of ${INTERVENTIONS.length} shown`}>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>

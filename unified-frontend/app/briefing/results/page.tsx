@@ -22,7 +22,7 @@ export default function ResultsPage() {
     setRuns(r => ({ ...r, [key]: { status: "running" } }));
     try {
       const sectorCfg = SECTORS[sectorId as keyof typeof SECTORS];
-      const res = await runScenario(sectorCfg, scenario);
+      const res = await runScenario(sectorCfg, scenario, {}, { forceLive: true });
       if (res.status === "ok" || res.yearly_results) {
         setRuns(r => ({ ...r, [key]: { status: "ok", result: res } }));
       } else {
@@ -63,8 +63,8 @@ export default function ResultsPage() {
       title="Live Results"
       subtitle="Real MILP/LP backend × 5 sectors × 2 scenarios = 10 live solves. Click any card to run; or run all at once."
     >
-      <Section id="overview" icon={<Zap size={16} color={T.accent} />} title="Hit the real solver from this page"
-        subtitle="This isn't a cached page or a lookup table. Every result below is a fresh MILP/LP solve, called from your browser to the Vercel+Render backend, returning in a few seconds.">
+      <Section id="overview" icon={<Zap size={16} color={T.accent} />} title="Execute a live scenario from this page"
+        subtitle="This page bypasses the pre-baked cache that powers the rest of the site. Every result below is a fresh MILP/LP solve, sent from your browser to the deployed backend, returning in a few seconds.">
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
           <Stat label="Live solvers" value={5} unit="sectors" />
           <Stat label="Scenarios per sector" value={2} unit="(CPS, NZS)" />
@@ -155,12 +155,12 @@ export default function ResultsPage() {
         })}
       </div>
 
-      <Section id="what-this-proves" icon={<Zap size={16} color={T.accent} />} title="What this proves">
+      <Section id="what-this-proves" icon={<Zap size={16} color={T.accent} />} title="Interpretation">
         <ul style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
-          <li>Backend is live on <code>itl-backend-20sh.onrender.com</code> — the real deployed FastAPI service.</li>
-          <li>Each click calls <code>runScenario()</code>, same code every sector&apos;s Lab UI uses.</li>
-          <li>Results come from the actual MILP/LP solver (HiGHS for steel, scipy milp for others), not pre-baked JSON.</li>
-          <li>Any failure here means a real backend issue, not a page bug — you&apos;d see the error message inline.</li>
+          <li>Backend runs on <code>itl-backend-20sh.onrender.com</code>, the deployed FastAPI service.</li>
+          <li>Each click calls <code>runScenario()</code> with <code>forceLive</code> set, bypassing the static cache the rest of the site uses for instant page loads.</li>
+          <li>Results come from the MILP/LP solver (HiGHS for steel, scipy milp for others) at the moment of the click, not from a pre-baked file.</li>
+          <li>Any failure here reflects a real backend issue, not a page bug — the error message is shown inline.</li>
         </ul>
       </Section>
     </BriefingShell>

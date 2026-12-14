@@ -251,9 +251,18 @@ function normalizeResult(result: RunResult): RunResult {
 export async function runScenario(
   sector: SectorConfig,
   scenario: string,
-  overrides: Record<string, unknown> = {}
+  overrides: Record<string, unknown> = {},
+  opts: { forceLive?: boolean } = {}
 ): Promise<RunResult> {
   const cKey = buildCacheKey(sector.id, scenario, overrides);
+
+  // ── forceLive: skip static cache + localStorage, hit the backend directly.
+  // Used by pages that explicitly claim to show a live solve (e.g. /briefing
+  // Live Results) — the default cache-first path below is correct for normal
+  // UI responsiveness but must never be the thing backing a "live" claim.
+  if (opts.forceLive) {
+    return _freshRun(sector, scenario, overrides, cKey);
+  }
 
   // ── 1. Static pre-baked file (canonical & demand-model variants) ──────────
   const staticUrl = _canonicalStaticUrl(sector.id, scenario, overrides);

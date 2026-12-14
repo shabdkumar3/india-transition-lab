@@ -19,11 +19,11 @@ const CARD_HOVER: React.CSSProperties = {
 
 const PAGES_FEATURED = [
   { href: "/briefing/problem",       Icon: AlertCircle,  title: "The Problem",       desc: "Why decarbonising India's industry is a dual challenge — demand growth vs 2070 net-zero commitment." },
-  { href: "/briefing/sources",       Icon: Library,      title: "Sources",           desc: `${SOURCES.length} real reports from NITI, IEA, CEEW, IAI, MoS, World Bank, GEI/Aii. No AI-generated citations.` },
-  { href: "/briefing/methodology",   Icon: BookOpenCheck, title: "Methodology",      desc: "Supervisor's own 7-step framework: Sources → National → Baseline → Gaps → Lever split → Model → Triangulate." },
+  { href: "/briefing/sources",       Icon: Library,      title: "Sources",           desc: `${SOURCES.length} cited reports from NITI, IEA, CEEW, IAI, MoS, World Bank, GEI/Aii, with category and sector breakdown.` },
+  { href: "/briefing/methodology",   Icon: BookOpenCheck, title: "Methodology",      desc: "7-step research framework: Sources → National context → Baseline → Gaps → Lever split → Model → Triangulate." },
   { href: "/briefing/framework",     Icon: Workflow,     title: "Tech Framework",    desc: "Routes + TRL for 5 sectors. Steel's 6-route MILP, cement's 5, aluminium's 5, fertiliser's 5, textile's 6." },
-  { href: "/briefing/results",       Icon: Zap,          title: "Live Results",      desc: "Click a sector × scenario to hit the real MILP solver right here — no mock data, no pre-baking." },
-  { href: "/briefing/interventions", Icon: ListChecks,   title: "Interventions",     desc: "All 24 interventions across 5 sectors with live/paper/blocked status and per-intervention deep cards." },
+  { href: "/briefing/results",       Icon: Zap,          title: "Live Results",      desc: "Click a sector × scenario to execute the live MILP/LP solver and see the result render in real time." },
+  { href: "/briefing/interventions", Icon: ListChecks,   title: "Interventions",     desc: "All 25 candidate interventions across 5 sectors with implemented/documented/blocked status and per-intervention deep cards." },
   { href: "/briefing/findings",      Icon: Lightbulb,    title: "Findings & Policy", desc: "Dominant lever per sector + cross-cutting patterns + policy recommendations by lever type." },
   { href: "/briefing/sector/steel",  Icon: Factory,      title: "Sector Dossiers",   desc: "Deep per-sector pages: profile, sources used, 5 interventions, strongest result, link to Lab." },
   { href: "/briefing/glossary",      Icon: GraduationCap, title: "Glossary",         desc: "CCTS, CCUS, CPS/NZS, MILP, PLI, NGHM, RUN-0, SEC, DRI — defined with real sourced context." },

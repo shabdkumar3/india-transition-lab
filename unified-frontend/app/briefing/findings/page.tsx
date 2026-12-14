@@ -28,7 +28,7 @@ const PATTERNS = [
   },
   {
     title: "Policy signals dominate where they exist",
-    detail: "Fertiliser INT-05 shows carbon-price REMOVAL triples 2070 CO₂ (+341%). This is far larger than any single-tech lever's addition. The baseline's own (unsourced) carbon price is doing most of the heavy lifting.",
+    detail: "Fertiliser INT-05 shows carbon-price REMOVAL raises 2070 CO₂ to ~4.4× its baseline level (+341.5%). This is far larger than any single-tech lever's addition. The baseline's own (unsourced) carbon price is doing most of the heavy lifting.",
     implication: "Honest baselines matter. A model's 'business as usual' often embeds policy assumptions that would be contested if stated openly.",
   },
   {
@@ -125,7 +125,7 @@ export default function FindingsPage() {
           <li><b>Not a ranking.</b> The &apos;dominant lever&apos; chart compares each sector to itself, not across sectors.</li>
           <li><b>Not combined.</b> Each intervention changes ONE parameter vs RUN-0. Real-world policy packages stack levers — interaction effects not tested here.</li>
           <li><b>Not an endorsement.</b> Nuclear, CBAM, blue hydrogen etc. appear where sources document them — this project doesn&apos;t vote for or against any.</li>
-          <li><b>Not complete.</b> 13 of 24 interventions are not yet live. See <Link href="/briefing/interventions" style={{ color: T.accent }}>Interventions Explorer</Link> for each one&apos;s status.</li>
+          <li><b>Not complete.</b> 14 of 25 interventions are not yet live. See <Link href="/briefing/interventions" style={{ color: T.accent }}>Interventions Explorer</Link> for each one&apos;s status.</li>
         </ul>
       </Section>
     </BriefingShell>

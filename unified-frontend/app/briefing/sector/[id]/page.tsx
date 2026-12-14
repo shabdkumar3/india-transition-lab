@@ -33,16 +33,16 @@ const DOSSIERS: Record<string, Dossier> = {
     profile: {
       prod_2024: "144.3 Mt", prod_2070: "821 Mt", growth: "5.7×",
       intensity_2024: "2.54 tCO₂/t", intensity_2070: "0.79 tCO₂/t",
-      emissions_2070_cps: "645.8 Mt CO₂", emissions_2070_nzs: "~104 Mt CO₂",
+      emissions_2070_cps: "645.8 Mt CO₂", emissions_2070_nzs: "51.6 Mt CO₂",
     },
     sources: ["REF-005", "REF-006", "REF-007", "REF-024", "REF-025"],
     sources_label: "IEA 2020 Iron & Steel Roadmap + MoS-CEEW 2024 Greening Steel + CEEW 2026 SME Clusters + BEE CCTS notification + LSE Grantham CCTS analysis",
     routes: ["BF-BOF", "Coal-DRI-EAF", "Coal-DRI-IF", "NG-DRI-EAF", "Scrap-EAF", "H₂-DRI-EAF"],
     trajectory: [
-      { year: 2024, cps: 2.54, nzs: 2.54 },
-      { year: 2030, cps: 2.44, nzs: 2.25 },
-      { year: 2050, cps: 1.63, nzs: 0.76 },
-      { year: 2070, cps: 0.79, nzs: 0.13 },
+      { year: 2024, cps: 2.53, nzs: 2.47 },
+      { year: 2030, cps: 2.44, nzs: 0.76 },
+      { year: 2050, cps: 1.63, nzs: 0.24 },
+      { year: 2070, cps: 0.79, nzs: 0.06 },
     ],
     intervention_bars: [
       { id: "INT-01", effect: -38.8, label: "CCTS carbon price" },
@@ -67,7 +67,7 @@ const DOSSIERS: Record<string, Dossier> = {
     profile: {
       prod_2024: "395 Mt", prod_2070: "1,900 Mt", growth: "4.8×",
       intensity_2024: "0.68 tCO₂/t", intensity_2070: "0.32 tCO₂/t",
-      emissions_2070_cps: "614.7 Mt CO₂", emissions_2070_nzs: "~557 Mt CO₂",
+      emissions_2070_cps: "612.2 Mt CO₂", emissions_2070_nzs: "557.7 Mt CO₂",
     },
     sources: ["REF-008", "REF-009"],
     sources_label: "IEA/WBCSD 2018 Low-Carbon Cement Roadmap + NITI Aayog 2026 Cement Sector Decarbonisation Roadmap",

@@ -54,7 +54,7 @@ const STEPS: Step[] = [
     short: "Classify each candidate — is it a policy lever or a tech lever?",
     what: "Each intervention is categorised: (a) government intervention (CCTS, PLI, NGHM, National CCUS Mission) or (b) technology intervention (route switching, efficiency improvement, capture retrofits). Not both.",
     why: "Supervisor: India's policy architecture is already two-tier (CCTS vs technology missions). The split must flow through to the modelling, or the results can't be interpreted as policy recommendations.",
-    output: "24 interventions tagged by lever type — see the Interventions Explorer.",
+    output: "25 candidate interventions tagged by lever type — see the Interventions Explorer.",
     example: "Steel INT-01 CCTS price = government. Steel INT-03 Comprehensive CCUS = technology. Scrap acceleration = mixed (policy + tech).",
   },
   {
@@ -62,7 +62,7 @@ const STEPS: Step[] = [
     short: "One parameter changed vs RUN-0; real MILP solve, not a lookup.",
     what: "For each intervention, change exactly one parameter against RUN-0 and re-solve. Verify at route level (not just headline numbers) — the solver can satisfy demand through unexpected substitutions, so always check the composition shift.",
     why: "Supervisor: 'bhai yeh mera Python model keh raha hai, lekin woh bhi model hi hai.' Verification isn't optional — many 'null' results are routes being phased out, not the lever being weak.",
-    output: "Each sector backend has runLab() hooks returning 47-year trajectories. 11 of 24 interventions are live via Lab UI; 9 have working mechanisms; 4 are blocked.",
+    output: "Each sector backend has runLab() hooks returning 47-year trajectories. 11 of 25 interventions are live via Lab UI; 12 are documented analysis only; 1 is blocked on missing cost data; 1 is excluded for insufficient evidence.",
     example: "Textile INT-04 efficiency: +1.3% near term, 0% at 2070. Root cause (route check): fossil routes already at zero production by 2050. Not a weak lever — a routing artefact.",
   },
   {
