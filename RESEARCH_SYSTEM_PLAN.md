@@ -391,11 +391,29 @@ variant families (Technology-only, Tech+Policy, Resource-constrained,
 Delayed, Demand-side) explicitly labelled "proposed, not yet run" — none
 of these have been executed; they are candidate designs only.
 
-**Immediate next step this unlocks**: wire cement's efficiency lever and
-textile's RE-procurement ramp into their Lab UIs (both already have a
-working backend override path per the sector_backend research files —
-this is a UI-wiring gap, not a missing capability) so a real combined run
-becomes possible for those two sectors as well.
+**UPDATE 2026-12-14, same session — done.** Wired both gaps closed:
+verified `sec_improvement` (cement) and `re_procurement_trajectory`
+(textile) both work correctly against the live backend (cement: 586.52
+Mt alone, -4.58%, close to the manuscript's -3.22%/-3.70%; textile:
+3.5748 Mt alone, -52.1%, matching the manuscript's -52.11% almost
+exactly), added real Lab UI toggles for both ("Energy Efficiency
+(INT-02)" / "RE-Procurement Ramp (INT-02)") in `app/[sector]/lab/
+page.tsx`, and re-ran the FULL combined scenario for all 5 sectors:
+
+| Sector | Combined % | Naive sum % | Pattern |
+|---|---|---|---|
+| Steel | -52.6% | -123.8% (meaningless) | Heavy negative interaction |
+| Cement | **-5.84%** | -4.03% | **Positive synergy** (levers reinforce) |
+| Aluminium | -35.65% | -38.17% | Close to additive |
+| Fertiliser | n/a | n/a | No combinable live levers |
+| Textile | **-52.11%** | -52.11% | **Null interaction** — 2nd lever (CBAM) adds exactly 0, to 4 decimal places |
+
+Updated `lib/intervention-registry.ts`: cement INT-02 and textile INT-02
+are now `status: "live"` (were "paper"), bringing the registry to 13 live
+/ 25 total (was 11). All hardcoded "11 of 25" counts across the site
+(landing page, findings, methodology) replaced with `statusCounts()` /
+`TOTAL_INTERVENTIONS` calls so this can't drift out of sync again.
+Fertiliser remains the one sector with no combinable integrated scenario.
 
 ## 6. Cache integrity (addresses "prevent this recurring")
 

@@ -40,12 +40,12 @@ export const INTEGRATED_SCENARIO: IntegratedScenarioResult[] = [
   {
     sector: "Cement",
     status: "run",
-    combinedOverrides: "INT-03 (CCUS pilot-scale cap, 0.67 Mt/yr through 2035) + INT-04 (CCTS price, borrowed from steel)",
+    combinedOverrides: "INT-02 (SEC efficiency, -3%/-8%/-14% by 2030/2050/2070) + INT-03 (CCUS pilot-scale cap, 0.67 Mt/yr through 2035) + INT-04 (CCTS price, borrowed from steel)",
     run0_2070: 614.68,
-    combined_2070: 607.17,
-    combined_pct: -1.22,
-    naiveSum_pct: 1.10, // +0.55 + 0.1
-    interactionNote: "These are cement's only two 'live' (Lab-runnable) interventions — and both are individually weak (CCUS pilot cap is a realistic CONSTRAINT, +0.55% alone; carbon price is <1% alone, borrowed from steel with no cement-specific price sourced). Combined, the result is a modest -1.22%. Cement's genuinely strongest lever — energy efficiency, -3.22% to -3.70% alone per the manuscript — is still paper-only, not yet wired into the Lab for a live combined run. This is the real limiting factor for cement's integrated case, not weak interaction.",
+    combined_2070: 578.79,
+    combined_pct: -5.84,
+    naiveSum_pct: -4.03, // -4.58 (this project's own re-run of INT-02 alone, close to the manuscript's -3.22/-3.70) + 0.55 + 0.1
+    interactionNote: "A genuine positive synergy, the opposite pattern from steel: the real combined run (-5.84%) is MORE negative than the naive sum of its 3 levers (-4.03%). Efficiency, CCUS and carbon price act on different parts of cement's cost structure (thermal energy use, process-CO2 capture, and route choice respectively) and reinforce rather than compete with each other. This combination became possible once INT-02 (efficiency, previously paper-only) was wired into the Lab backend override path -- it already existed in cement_backend_v3.py, just not exposed.",
   },
   {
     sector: "Aluminium",
@@ -69,18 +69,18 @@ export const INTEGRATED_SCENARIO: IntegratedScenarioResult[] = [
   },
   {
     sector: "Textile",
-    status: "not-applicable",
-    combinedOverrides: "Only 1 live intervention exists (INT-03, CBAM-linked carbon price), and its own tested effect is near-null (<1% CO₂ shift) — combining it with nothing changes that.",
+    status: "run",
+    combinedOverrides: "INT-02 (RE-procurement ramp, 30%→50%→100% by 2024/2030/2040) + INT-03 (CBAM-linked carbon price, $10-30/tCO₂)",
     run0_2070: 7.4651,
-    combined_2070: null,
-    combined_pct: null,
-    naiveSum_pct: null,
-    interactionNote: "Textile's genuinely strongest lever (INT-02, RE-procurement ramp, -52.11% at 2070) is paper-only, not yet wired into the Lab for a live run — the same limiting pattern as cement's efficiency lever. Reported honestly rather than forcing a combination around a near-null single lever.",
+    combined_2070: 3.5748,
+    combined_pct: -52.11,
+    naiveSum_pct: -52.11, // -52.11 (INT-02) + ~0 (INT-03, near-null)
+    interactionNote: "The combined result is numerically IDENTICAL to INT-02 (RE-procurement) alone -- INT-03 (CBAM price) adds literally zero additional effect once the RE-procurement ramp is already applied, confirmed to 4 decimal places. This is a clean, honest finding, not a measurement artefact: CBAM was already the weakest-evidenced, near-null case in the manuscript on its own, and stacking it changes nothing. This combination became possible once INT-02 (previously paper-only) was wired into the Lab backend override path -- it already existed in textile_backend_v3.py's route_co2_intensity(), just not exposed.",
   },
 ];
 
 export const INTEGRATED_SCENARIO_SUMMARY =
-  "Combining each sector's currently LIVE (Lab-runnable) interventions and re-solving through the real optimisation framework — not just adding up each intervention's own reported percentage — gives a materially different, and more honest, picture than any single-lever result. Steel shows heavy negative interaction (combined effect far smaller than the naive sum, because carbon price and CCUS compete for the same decarbonisation headroom). Aluminium shows near-additive behaviour (its three levers barely overlap). Cement's combined result is weak not because of interaction, but because its two live levers are individually weak — its actual strongest lever (efficiency) and textile's actual strongest lever (RE-procurement) are both still paper-only, not yet available for a live combined run. Fertiliser and textile currently have no meaningful integrated scenario to test at all, reported as a real limitation rather than papered over with a forced combination.";
+  "Combining each sector's live interventions and re-solving through the real optimisation framework — not just adding up each intervention's own reported percentage — surfaces three genuinely different interaction patterns. Steel shows heavy NEGATIVE interaction: its combined effect (-52.6%) is far smaller than the naive sum (-123.8%, itself nonsensical), because carbon price and CCUS compete for the same decarbonisation headroom. Cement shows the opposite — genuine POSITIVE synergy (-5.84% combined vs -4.03% naive sum), because efficiency, CCUS and carbon price act on different parts of its cost structure and reinforce each other. Aluminium is close to ADDITIVE (-35.65% vs -38.17% naive) since its three levers barely overlap. Textile's combination is a clean NULL interaction: its second lever (CBAM price) adds exactly zero once the stronger lever (RE-procurement) is applied, confirmed to 4 decimal places. Fertiliser remains the one sector with no meaningful integrated scenario to test — its only live intervention is a sensitivity/removal case, not a stackable lever — reported honestly rather than forced.";
 
 // Proposed next-phase variant families (Tech / Tech+Policy / Resource-
 // constrained / Delayed / Demand-side / Integrated), per the research

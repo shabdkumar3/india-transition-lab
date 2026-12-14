@@ -11,6 +11,7 @@ import { SECTORS, SECTOR_LIST } from "@/lib/sectors";
 import { runScenario, type RunResult } from "@/lib/api";
 import { EXTERNAL_SOURCES, DATA_POINTS, GAPS } from "@/lib/briefing-data";
 import { SECTOR_REFERENCES } from "@/lib/sector-references";
+import { statusCounts, TOTAL_INTERVENTIONS } from "@/lib/intervention-registry";
 
 const CARD_HOVER: React.CSSProperties = {
   ...CARD, padding: 18, textDecoration: "none", color: T.text,
@@ -75,7 +76,7 @@ export default function BriefingHomePage() {
           <Stat label="Data points extracted" value={DATA_POINTS.length} />
           <Stat label="Identified gaps" value={GAPS.length} />
           <Stat label="Candidate interventions" value={25} />
-          <Stat label="Live in Lab today" value={11} unit="/ 25" color="#16a34a" />
+          <Stat label="Live in Lab today" value={statusCounts().live} unit={`/ ${TOTAL_INTERVENTIONS}`} color="#16a34a" />
           <Stat label="References cited" value={totalRefs} />
           <Stat label="Horizon" value="2024–2070" />
         </div>

@@ -6,7 +6,7 @@ import { BriefingShell, Section, Stat, SourceChip, T, CARD, SECTOR_COLORS } from
 import {
   BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LabelList,
 } from "recharts";
-import { INTERVENTIONS, type Intervention } from "@/lib/intervention-registry";
+import { INTERVENTIONS, type Intervention, statusCounts, TOTAL_INTERVENTIONS } from "@/lib/intervention-registry";
 
 // Derived, not hardcoded: per sector, the intervention with the largest
 // |effect2070| among those that actually produced a comparable number
@@ -129,7 +129,7 @@ export default function FindingsPage() {
           <li><b>Not a ranking.</b> The &apos;dominant lever&apos; chart compares each sector to itself, not across sectors.</li>
           <li><b>Not combined.</b> Each intervention changes ONE parameter vs RUN-0. Real-world policy packages stack levers — interaction effects not tested here.</li>
           <li><b>Not an endorsement.</b> Nuclear, CBAM, blue hydrogen etc. appear where sources document them — this project doesn&apos;t vote for or against any.</li>
-          <li><b>Not complete.</b> 14 of 25 interventions are not yet live. See <Link href="/briefing/interventions" style={{ color: T.accent }}>Interventions Explorer</Link> for each one&apos;s status.</li>
+          <li><b>Not complete.</b> {TOTAL_INTERVENTIONS - statusCounts().live} of {TOTAL_INTERVENTIONS} interventions are not yet live. See <Link href="/briefing/interventions" style={{ color: T.accent }}>Interventions Explorer</Link> for each one&apos;s status.</li>
         </ul>
       </Section>
     </BriefingShell>

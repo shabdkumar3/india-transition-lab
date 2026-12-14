@@ -63,6 +63,8 @@ const SECTOR_TOGGLES: Record<string, Toggle[]> = {
     { key: "ccus_active",     label: "CCUS",        default: true,  desc: "Post-combustion CO₂ capture on kilns" },
     { key: "ccus_pilot_active", label: "CCUS Pilot-Scale Cap (realistic)", default: false,
       desc: "Caps CCUS at NITI Mission's stated 0.67 Mt/yr pilot scale through 2035 (5-10yr prerequisite infrastructure: storage-site mapping, land, pipelines — NITI 2026 §5.3.1/§5.3.4), instead of letting CCUS scale unconstrained from day one" },
+    { key: "sec_improvement_active", label: "Energy Efficiency (INT-02)", default: false,
+      desc: "Thermal SEC reduced -3%/2030, -8%/2050, -14%/2070 across all routes — the NITI 2026 Roadmap's 7 named energy-efficiency measures, classified as already cost-saving. This is cement's strongest single lever per the manuscript (-3.22% to -3.70% alone)." },
   ],
   aluminium: [
     { key: "pli_active",         label: "PLI Scheme",  default: true, desc: "Production-linked incentives active" },
@@ -77,6 +79,8 @@ const SECTOR_TOGGLES: Record<string, Toggle[]> = {
     { key: "gas_active",      label: "Gas Route",      default: true, desc: "Natural gas steam processing route" },
     { key: "biomass_active",  label: "Biomass Route",  default: true, desc: "Agri-residue / biomass steam route" },
     { key: "circular_active", label: "Circular",       default: true, desc: "High recycled-content fibre route" },
+    { key: "re_procurement_active", label: "RE-Procurement Ramp (INT-02)", default: false,
+      desc: "Replaces the flat 80% RE-Electrified blend with GEI/Aii's time-phased procurement ramp (30% in 2024 → 50% by 2030 → 100% by 2040). Textile's strongest single lever per the manuscript (-52.11% alone at 2070)." },
   ],
   fertiliser: [
     { key: "pli_active",         label: "NGHM PLI",       default: true,  desc: "National Green Hydrogen Mission incentives" },
@@ -380,6 +384,11 @@ export default function LabPage() {
         p.ccus_pilot_cap_mt = 0.67;
         p.ccus_pilot_cutoff_year = 2035;
       }
+      // INT-02 (energy efficiency): already supported by cement_backend_v3.py's
+      // build_milp via the sec_improvement key — only the Lab UI was missing.
+      if (l.toggles.sec_improvement_active) {
+        p.sec_improvement = { "2024": 0, "2030": 0.03, "2050": 0.08, "2070": 0.14 };
+      }
     } else if (sectorId==="aluminium") {
       if (rp.coal_mwh!==undefined)  p.coal_price_adj =rp.coal_mwh;
       if (rp.grid_elec!==undefined) p.grid_price_adj =rp.grid_elec;
@@ -403,6 +412,11 @@ export default function LabPage() {
       if (rp.gas!==undefined)     p.gas_price_adj    =rp.gas;
       if (rp.biomass!==undefined) p.biomass_price_adj=rp.biomass;
       if (rp.re_elec!==undefined) p.re_price_adj     =rp.re_elec;
+      // INT-02 (RE-procurement ramp): already supported by textile_backend_v3.py's
+      // route_co2_intensity() via re_procurement_trajectory — only the Lab UI was missing.
+      if (l.toggles.re_procurement_active) {
+        p.re_procurement_trajectory = { "2024": 0.30, "2030": 0.50, "2040": 1.0 };
+      }
     } else if (sectorId==="fertiliser") {
       if (rp.gas!==undefined)     p.gas_price_adj    =rp.gas;
       if (rp.coal!==undefined)    p.coal_price_adj   =rp.coal;

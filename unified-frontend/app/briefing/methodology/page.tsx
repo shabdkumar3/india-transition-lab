@@ -7,6 +7,9 @@ import {
   BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, Legend,
 } from "recharts";
+import { statusCounts, TOTAL_INTERVENTIONS } from "@/lib/intervention-registry";
+
+const _sc = statusCounts();
 
 interface Step {
   n: number; title: string; short: string;
@@ -62,7 +65,7 @@ const STEPS: Step[] = [
     short: "One parameter changed vs RUN-0; real MILP solve, not a lookup.",
     what: "For each intervention, change exactly one parameter against RUN-0 and re-solve. Verify at route level (not just headline numbers) — the solver can satisfy demand through unexpected substitutions, so always check the composition shift.",
     why: "A model output is still a model output, not ground truth — verification against route-level detail is not optional. Many apparent 'null' results are routes already being phased out, not the lever itself being weak.",
-    output: "Each sector backend has runLab() hooks returning 47-year trajectories. 11 of 25 interventions are live via Lab UI; 12 are documented analysis only; 1 is blocked on missing cost data; 1 is excluded for insufficient evidence.",
+    output: `Each sector backend has runLab() hooks returning 47-year trajectories. ${_sc.live} of ${TOTAL_INTERVENTIONS} interventions are live via Lab UI; ${_sc.paper} are documented analysis only; ${_sc.blocked} is blocked on missing cost data; ${_sc.screened} is excluded for insufficient evidence.`,
     example: "Textile INT-04 efficiency: +1.3% near term, 0% at 2070. Root cause (route check): fossil routes already at zero production by 2050. Not a weak lever — a routing artefact.",
   },
   {
