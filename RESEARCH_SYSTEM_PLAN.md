@@ -288,6 +288,30 @@ aluminium now notified, still no price to model). Chapter 3's cross-
 sector aggregate view (comparing patterns across all 5 sectors) is still
 not built — this is per-sector only so far.
 
+## 5.7 Validation & Uncertainty (Chapter 9) — scoped, mostly not yet buildable
+
+Checked all 5 manuscripts for existing sensitivity/robustness-check
+content (the real-data basis Chapter 9 needs). Found: **only steel** has
+a genuine systematic check — 9 single-variable price/cost sensitivity
+tests (hydrogen price, iron-ore price, new blast-furnace capex, etc.,
+each at low/high plausible values) run before any of the 5 intervention
+cases, all 9 producing a null 2070 result, demonstrating the model is
+constraint-driven (scrap/hydrogen availability) rather than price-driven.
+Surfaced this as a caveat on the steel dossier.
+
+Cement/aluminium/fertiliser/textile manuscripts have no equivalent
+systematic robustness check — their "sensitivity" language refers only to
+testing variants of a single named intervention (e.g. cement's two alt-
+fuel-ramp variants), not an independent robustness pass. **A real
+Validation & Uncertainty chapter cannot be honestly built from existing
+content for 4 of 5 sectors** — it needs new work: historical calibration
+(comparing the model's 2024 baseline against actual historical production/
+emissions data, not yet done for any sector), independent benchmarking
+against a second model's published trajectory (MAE/RMSE), and the same
+single-variable robustness sweep steel already has, replicated for the
+other 4. None of this exists yet; flagging honestly rather than building
+a thin or fabricated version of this chapter.
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40
