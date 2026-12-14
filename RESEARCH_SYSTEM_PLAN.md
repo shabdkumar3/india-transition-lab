@@ -483,6 +483,43 @@ This is a first pass, not a guarantee of completeness — any future
 addition to the site must be written in this register from the start,
 not scrubbed after the fact.
 
+## 5.11 Historical calibration (BUILT 2026-12-14)
+
+Independently researched real historical production data for all 5
+sectors (web search, government/industry sources: Ministry of Steel,
+Joint Plant Committee, Indian Bureau of Mines, Ministry of Mines,
+Department of Fertilizers, CEEW, IBEF), rather than concluding this
+couldn't be established. Compared each sector's model-calibrated 2024
+baseline against the best available published figure:
+
+| Sector | Model 2024 | Published | Deviation |
+|---|---|---|---|
+| Steel | 144.29 Mt | 149.4 Mt (CY2024, Min. of Steel) | -3.4% |
+| Cement | 395 Mt | 427 Mt (FY23-24, Infomerics) | -7.5% |
+| Aluminium | 4.4 Mt | 4.1 Mt (FY23-24 est.) | +7.3% |
+| Fertiliser | 17.3 Mt NH₃ | 18 Mt NH₃ (CEEW range 17-19) | -3.9% |
+| Textile | 8.4 Mt fibre | ~6.8 Mt (cotton+MMF only) | not computable |
+
+Honestly scoped: only steel has a complete enough published series
+(2017-2024, both calendar-year and JPC fiscal-year) to support more than
+a single-point check, and even steel's model treats 2024 as a fixed
+anchor rather than independently simulating earlier years, so a true
+multi-year MAE/RMSE isn't computable without a model-structure change.
+Cement's published figures disagree with each other by 1-5% even between
+official sources for the same year — part of its -7.5% gap is published-
+data uncertainty, not necessarily model error. Textile's comparison
+figure mixes non-matching years and units (cotton in bales, MMF in
+tonnes) and omits fibre categories (wool, jute, silk) the model's "all
+fibre" scope likely includes — reported as not computable rather than
+forced into a misleading number.
+
+New `lib/historical-calibration.ts` holds every sourced data point with
+its exact year/unit/source, plus the per-sector assessment text, added to
+`/briefing/validation` as a new "Historical calibration" section (now the
+first section on the page). This is the first genuine single-point
+historical validation this project has — not a full calibration exercise,
+reported as such.
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40

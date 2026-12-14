@@ -1,10 +1,11 @@
 "use client";
 
-import { FlaskConical, AlertTriangle, CheckCircle2, XCircle, SearchCode } from "lucide-react";
+import { FlaskConical, AlertTriangle, CheckCircle2, XCircle, SearchCode, History } from "lucide-react";
 import { BriefingShell, Section, Stat, T, CARD, SECTOR_COLORS } from "../briefing-shell";
 import {
   SENSITIVITY_CHECKS, STEEL_REINVESTIGATION, SECTOR_ROBUSTNESS, VALIDATION_SUMMARY,
 } from "@/lib/validation-data";
+import { SECTOR_CALIBRATION, CALIBRATION_METHOD_NOTE } from "@/lib/historical-calibration";
 
 export default function ValidationPage() {
   const sectors = ["Steel", "Cement", "Aluminium", "Fertiliser", "Textile"];
@@ -12,8 +13,44 @@ export default function ValidationPage() {
   return (
     <BriefingShell
       title="Validation & Uncertainty"
-      subtitle="Does the model's behaviour survive single-variable robustness checks? Replicated across all 5 sectors."
+      subtitle="Historical calibration, single-variable robustness checks and their scientific limitations, across all 5 sectors."
     >
+      <Section id="historical-calibration" icon={<History size={16} color={T.accent} />} title="Historical calibration"
+        subtitle="How closely does each sector's 2024 baseline anchor match independently published production data?">
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, margin: "0 0 14px" }}>{CALIBRATION_METHOD_NOTE}</p>
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+            <thead>
+              <tr style={{ borderBottom: `1px solid ${T.border}` }}>
+                {["Sector", "Model 2024", "Published figure", "Year / source", "Deviation"].map(h => (
+                  <th key={h} style={{ textAlign: "left", padding: "6px 8px", color: T.dim, fontWeight: 700, fontSize: 10, textTransform: "uppercase" }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {SECTOR_CALIBRATION.map(c => (
+                <tr key={c.sector} style={{ borderBottom: `1px solid ${T.border}` }}>
+                  <td style={{ padding: "7px 8px", fontWeight: 600, color: SECTOR_COLORS[c.sector.toLowerCase()] }}>{c.sector}</td>
+                  <td style={{ padding: "7px 8px", color: T.sub }}>{c.modelValue2024} {c.modelUnit}</td>
+                  <td style={{ padding: "7px 8px", color: T.sub }}>{c.comparisonValue} {c.modelUnit.split(" ").slice(1).join(" ")}</td>
+                  <td style={{ padding: "7px 8px", color: T.muted, fontSize: 11 }}>{c.comparisonYear}, {c.comparisonSource}</td>
+                  <td style={{ padding: "7px 8px", fontWeight: 700, color: c.deviationPct === null ? T.dim : Math.abs(c.deviationPct) < 5 ? "#16a34a" : "#b45309" }}>
+                    {c.deviationPct !== null ? `${c.deviationPct > 0 ? "+" : ""}${c.deviationPct.toFixed(1)}%` : "n/a"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 14 }}>
+          {SECTOR_CALIBRATION.map(c => (
+            <div key={c.sector} style={{ ...CARD, padding: 10, borderLeft: `3px solid ${SECTOR_COLORS[c.sector.toLowerCase()]}` }}>
+              <p style={{ fontSize: 12, fontWeight: 700, color: T.text, margin: "0 0 3px" }}>{c.sector}</p>
+              <p style={{ fontSize: 11.5, color: T.muted, lineHeight: 1.5, margin: 0 }}>{c.assessment}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
       <Section id="overview" icon={<FlaskConical size={16} color={T.accent} />} title="Methodology: single-variable robustness checks"
         subtitle="Change one price or cost variable at a time, nothing else, at low and high plausible values. Check whether the 2070 CO₂ outcome moves.">
         <p style={{ fontSize: 13, color: T.sub, lineHeight: 1.7, margin: 0 }}>
