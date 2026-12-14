@@ -1,0 +1,178 @@
+[
+  {
+    "sector": "cement",
+    "label": "Coal price adjustment",
+    "key": "coal_price_adj",
+    "low": -30,
+    "high": 60,
+    "baseline_2070": 614.6847,
+    "low_2070": 613.7211,
+    "high_2070": 615.677,
+    "moved": true
+  },
+  {
+    "sector": "cement",
+    "label": "Electricity price adjustment",
+    "key": "elec_price_adj",
+    "low": -20,
+    "high": 40,
+    "baseline_2070": 614.6847,
+    "low_2070": 615.6222,
+    "high_2070": 614.7816,
+    "moved": true
+  },
+  {
+    "sector": "cement",
+    "label": "WACC",
+    "key": "wacc",
+    "low": 0.06,
+    "high": 0.16,
+    "baseline_2070": 614.6847,
+    "low_2070": 613.0121,
+    "high_2070": 623.1809,
+    "moved": true
+  },
+  {
+    "sector": "cement",
+    "label": "Green premium",
+    "key": "green_premium",
+    "low": 0,
+    "high": 100,
+    "baseline_2070": 614.6847,
+    "low_2070": 614.6847,
+    "high_2070": 609.4788,
+    "moved": true
+  },
+  {
+    "sector": "aluminium",
+    "label": "Grid electricity price adjustment",
+    "key": "grid_price_adj",
+    "low": -20,
+    "high": 40,
+    "baseline_2070": 59.1023,
+    "low_2070": 61.8575,
+    "high_2070": 58.4529,
+    "moved": true
+  },
+  {
+    "sector": "aluminium",
+    "label": "RE electricity price adjustment",
+    "key": "re_price_adj",
+    "low": -20,
+    "high": 40,
+    "baseline_2070": 59.1023,
+    "low_2070": 59.1023,
+    "high_2070": 59.1023,
+    "moved": false
+  },
+  {
+    "sector": "aluminium",
+    "label": "WACC",
+    "key": "wacc",
+    "low": 0.06,
+    "high": 0.16,
+    "baseline_2070": 59.1023,
+    "low_2070": 58.9317,
+    "high_2070": 65.7935,
+    "moved": true
+  },
+  {
+    "sector": "aluminium",
+    "label": "Green premium",
+    "key": "green_premium",
+    "low": 0,
+    "high": 100,
+    "baseline_2070": 59.1023,
+    "low_2070": 59.1023,
+    "high_2070": 58.7087,
+    "moved": true
+  },
+  {
+    "sector": "fertiliser",
+    "label": "Gas price adjustment",
+    "key": "gas_price_adj",
+    "low": -3,
+    "high": 6,
+    "baseline_2070": 4.5356,
+    "low_2070": 6.9065,
+    "high_2070": 4.5356,
+    "moved": true
+  },
+  {
+    "sector": "fertiliser",
+    "label": "Coal price adjustment",
+    "key": "coal_price_adj",
+    "low": -30,
+    "high": 60,
+    "baseline_2070": 4.5356,
+    "low_2070": 4.5356,
+    "high_2070": 4.5356,
+    "moved": false
+  },
+  {
+    "sector": "fertiliser",
+    "label": "WACC",
+    "key": "wacc",
+    "low": 0.06,
+    "high": 0.16,
+    "baseline_2070": 4.5356,
+    "low_2070": 4.5356,
+    "high_2070": 4.9158,
+    "moved": true
+  },
+  {
+    "sector": "fertiliser",
+    "label": "Biomass price adjustment",
+    "key": "biomass_price_adj",
+    "low": -20,
+    "high": 40,
+    "baseline_2070": 4.5356,
+    "low_2070": 4.5356,
+    "high_2070": 8.197,
+    "moved": true
+  },
+  {
+    "sector": "textile",
+    "label": "Coal price adjustment",
+    "key": "coal_price_adj",
+    "low": -30,
+    "high": 60,
+    "baseline_2070": 7.4651,
+    "low_2070": 7.4651,
+    "high_2070": 7.4651,
+    "moved": false
+  },
+  {
+    "sector": "textile",
+    "label": "Gas price adjustment",
+    "key": "gas_price_adj",
+    "low": -3,
+    "high": 6,
+    "baseline_2070": 7.4651,
+    "low_2070": 7.4651,
+    "high_2070": 7.4651,
+    "moved": false
+  },
+  {
+    "sector": "textile",
+    "label": "RE electricity price adjustment",
+    "key": "re_price_adj",
+    "low": -20,
+    "high": 40,
+    "baseline_2070": 7.4651,
+    "low_2070": 7.4651,
+    "high_2070": 8.0586,
+    "moved": true
+  },
+  {
+    "sector": "textile",
+    "label": "WACC",
+    "key": "wacc",
+    "low": 0.06,
+    "high": 0.16,
+    "baseline_2070": 7.4651,
+    "low_2070": 7.4651,
+    "high_2070": 7.4651,
+    "moved": false
+  }
+]

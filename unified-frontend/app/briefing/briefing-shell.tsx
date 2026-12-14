@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Home, AlertCircle, Library, BookOpenCheck, Workflow, Cpu, Zap, ListChecks,
-  Lightbulb, Factory, GraduationCap, Landmark,
+  Lightbulb, Factory, GraduationCap, Landmark, FlaskConical,
 } from "lucide-react";
 
 export const T = {
@@ -32,6 +32,7 @@ const PAGES = [
   { href: "/briefing/interventions",  label: "Interventions",      Icon: ListChecks },
   { href: "/briefing/findings",       label: "Findings & Policy",  Icon: Lightbulb },
   { href: "/briefing/financial",      label: "Financial Assessment", Icon: Landmark },
+  { href: "/briefing/validation",     label: "Validation",         Icon: FlaskConical },
   { href: "/briefing/sector",         label: "Sector Dossiers",    Icon: Factory },
   { href: "/briefing/glossary",       label: "Glossary",           Icon: GraduationCap },
 ];

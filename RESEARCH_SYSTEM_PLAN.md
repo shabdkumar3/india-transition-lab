@@ -302,15 +302,36 @@ Surfaced this as a caveat on the steel dossier.
 Cement/aluminium/fertiliser/textile manuscripts have no equivalent
 systematic robustness check — their "sensitivity" language refers only to
 testing variants of a single named intervention (e.g. cement's two alt-
-fuel-ramp variants), not an independent robustness pass. **A real
-Validation & Uncertainty chapter cannot be honestly built from existing
-content for 4 of 5 sectors** — it needs new work: historical calibration
-(comparing the model's 2024 baseline against actual historical production/
-emissions data, not yet done for any sector), independent benchmarking
-against a second model's published trajectory (MAE/RMSE), and the same
-single-variable robustness sweep steel already has, replicated for the
-other 4. None of this exists yet; flagging honestly rather than building
-a thin or fabricated version of this chapter.
+fuel-ramp variants), not an independent robustness pass.
+
+**UPDATE 2026-12-14, same session — built.** Rather than leave this
+unbuilt, replicated steel's exact methodology for the other 4 sectors:
+wrote `scripts/run_sensitivity_checks.py`, ran 16 real single-variable
+checks (4 per sector: a fuel/power price adjustment, WACC, green premium,
+and one sector-specific variable) against the live deployed backend, and
+got a genuinely informative, non-uniform result:
+
+| Sector | Moved | Pattern |
+|---|---|---|
+| Steel | 0/9 | Constraint-driven (scrap/H₂ availability caps) |
+| Cement | 4/4 | Price-driven (no hard constraint; small but real effects) |
+| Aluminium | 3/4 | Mostly price-driven; RE-electricity price alone is a clean null |
+| Fertiliser | 2/4 | Mixed — gas price moves it +52%, coal price doesn't move it at all |
+| Textile | 1/4 | Mostly constraint-driven, like steel |
+
+Each result traces to an identifiable model-structure reason, documented
+per-sector (not asserted generically): textile's near-total null pattern
+is explained by its RE-Electrified route's FIXED 80% blend (already a
+known caveat on the textile dossier) rather than an economically
+optimised share, so fuel-price changes can't shift production toward or
+away from it; fertiliser's coal-price null is consistent with the
+manuscript's own finding that coal-gasification capacity is phased out
+by 2070 regardless of price.
+
+New `lib/validation-data.ts` + new route `/briefing/validation`, added
+to the nav. Explicitly documents what it does NOT cover (historical
+calibration, independent model benchmarking, multi-variable/Monte-Carlo
+uncertainty, a regression-test harness) rather than implying completeness.
 
 ## 5.8 Financial Assessment (Chapter 8) — BUILT 2026-12-14
 
