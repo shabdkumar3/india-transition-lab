@@ -255,6 +255,39 @@ Textile's and fertiliser's `Biomass-Reform` capex are tagged
 these as not yet properly externally sourced) — carried through to the
 page's provenance badge rather than hidden.
 
+## 5.6 Literature Assessment (Chapter 3) — scoped, partially blocked
+
+Attempted to build a genuine cross-source "Assumption Comparison Matrix"
+from `lib/briefing-data.ts`'s `DATA_POINTS` (98 extracted quantitative
+observations). Checked which sector+variable combinations have data from
+more than one source: only 7 do (cement/steel/aluminium/textile
+production, industry final-energy, industry green-H2, CCUS deployment —
+all REF-001 Vol.1 vs REF-004 Vol.4). All 7 are **already documented** in
+`GAPS` (GAP-REAL-001/002/003), now surfaced on `/briefing/problem`.
+
+Tried to build a proper side-by-side table anyway, but `DATA_POINTS` has
+no `year` field — several of REF-004's values for the same variable are
+different years of the same trajectory (e.g. cement production 1592,
+1985, 451, 1590 Mt are 4 different years, not 4 conflicting estimates),
+and without year alignment, picking one to compare against REF-001's
+single value would be arbitrary and could misrepresent a real trajectory
+as a disagreement. **Not built** rather than forced — this needs the
+original `data_extraction.xlsx` re-read for its year column before a
+comparison table can be built honestly. Flagged as a real, scoped
+next-step, not completed.
+
+**UPDATE 2026-12-14, same session:** did exactly that. Extracted each of
+the 5 manuscripts' own convergence/divergence prose (searched all 5 docx
+files for "both"/"converge"/"neither" near "source"/"review") and added
+`literature_convergence` / `literature_divergence` fields to each sector
+dossier in `sector/[id]/page.tsx`, rendered as a new "What the literature
+says" section. This is real content lifted from the manuscripts, not
+re-derived or invented — e.g. aluminium's divergence note directly covers
+the CCTS-notification nuance fixed earlier this session (secondary
+aluminium now notified, still no price to model). Chapter 3's cross-
+sector aggregate view (comparing patterns across all 5 sectors) is still
+not built — this is per-sector only so far.
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40

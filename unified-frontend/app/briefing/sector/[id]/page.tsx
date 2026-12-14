@@ -23,6 +23,8 @@ interface Dossier {
   routes: string[];      // key routes
   trajectory: Array<{ year: number; cps: number; nzs: number }>;
   caveats: string[];
+  literature_convergence: string; // where the 2-3 primary sources agree, quoted/paraphrased from the manuscript
+  literature_divergence: string;  // where they differ or where the model departs from both
 }
 
 // intervention_bars and the dominant-finding callout are DERIVED from
@@ -67,6 +69,8 @@ const DOSSIERS: Record<string, Dossier> = {
       "INT-01 NG-DRI surge is partly a model artefact: no NG supply cap exists (ML-01 flagged, not yet resolved in production backend).",
       "INT-03 assumes simultaneous CCUS rollout across 4 routes from 2030. Realistic deployment would be phased.",
     ],
+    literature_convergence: "Of the five source demand trajectories reviewed (NITI Vol.4, model-fitted logistic, India policy, international benchmark, and one more), all agree steel demand rises substantially by 2070; the national (NITI Vol.4) pathway was selected as the anchor because it is India-specific, not because the alternatives are less credible — a 500-821 Mt spread exists across all five sources by 2070.",
+    literature_divergence: "The reviewed sources describe CCTS and efficiency retrofits qualitatively but none structures them inside a route-choice optimisation model that tests how technologies compete for investment under a single constrained system over time — that gap is this paper's specific contribution. IEA's figures come from a global model where India is a sub-region and may not capture India's distinctive large Coal-DRI segment, scrap constraints or hydrogen programme.",
   },
   cement: {
     slug: "cement", label: "Cement",
@@ -90,6 +94,8 @@ const DOSSIERS: Record<string, Dossier> = {
       "INT-04 CCTS price is BORROWED from steel evidence (no India-specific cement price exists).",
       "INT-05 switches demand to NITI Roadmap's own 2,100 Mt — the model is INFEASIBLE under this. Real finding, not a bug.",
     ],
+    literature_convergence: "Both primary sources (IEA/WBCSD global roadmap, NITI Aayog India roadmap) converge on the core structural fact: process CO₂ from limestone calcination is ~55-60% of cement-sector emissions and cannot be removed by fuel switching or efficiency alone, which is why CCUS and clinker substitution dominate both roadmaps' long-run abatement potential. Both also classify energy efficiency as cost-saving, not contingent on a policy signal — the only lever either source describes that way, consistent with this paper's own finding that efficiency is the strongest, most robust of the 5 cases tested.",
+    literature_divergence: "Neither primary source is structured as a route-choice optimisation model testing how clinker substitution, alt-fuel, efficiency and CCUS compete for investment simultaneously — each quantifies levers in isolation. The five cases tested here each move 2070 emissions by under 4 percentage points, far narrower than steel's -74.3% to +10.3% range — not because cement's levers are individually weaker (both sources are explicit that CCUS and clinker substitution carry large long-run potential), but because the model tests each lever one at a time rather than a combined package.",
   },
   aluminium: {
     slug: "aluminium", label: "Aluminium",
@@ -113,6 +119,8 @@ const DOSSIERS: Record<string, Dossier> = {
       "INT-05: secondary aluminium is now CCTS-notified (13 Jan 2026, PIB PRID=2217239), but no intensity target or price exists yet to model — screened out for modelling, not for policy status.",
       "INT-04 assumes imported scrap is bundled in secondary-share figures (scope ambiguity flagged).",
     ],
+    literature_convergence: "Aluminium's policy context differs sharply from steel and cement: both reviewed sources name scrap/secondary supply-cap realignment as the dominant lever (NITI's own Fig.9 secondary-share trajectory, 18%→50% by 2070, which this paper implements directly) — consistent with this paper's own finding that it dominates every other tested lever by 6-8×. Both also describe aluminium's emissions as overwhelmingly a function of electricity-source carbon intensity rather than process chemistry, unlike steel (fuel/reduction-agent choice) or cement (calcination).",
+    literature_divergence: "Unlike steel and cement, where CCTS is explicitly notified with obligated-entity counts and either a credit price (steel) or an intensity-reduction target (cement), no equivalent quantified CCTS treatment for aluminium existed in the 96-page NITI roadmap reviewed ('CCTS' appears only twice, with zero numbers). The 13 Jan 2026 CCTS notification has since brought secondary aluminium under compliance, but still without a published price/target — this paper's screening decision (reject cross-sector price-borrowing as a second-order substitution) predates that notification but its conclusion stands.",
   },
   fertiliser: {
     slug: "fertiliser", label: "Fertiliser (ammonia)",
@@ -136,6 +144,8 @@ const DOSSIERS: Record<string, Dossier> = {
       "Hydrogen supply cap (INT-03) assumes a 50% capacity factor to translate IEA's 25-30 GW figure — stated as assumption, not source-derived.",
       "Urea subsidy asymmetry (INT-04) is most India-distinctive finding but requires LP objective restructure to implement.",
     ],
+    literature_convergence: "Both reviewed sources converge on hydrogen-source choice, not fuel combustion or process chemistry, as the dominant lever for ammonia-sector decarbonisation — IEA frames India as having an unusually large expected role in global electrolysis-based ammonia capacity (25% of the global total by 2050). Both also describe India's actual existing fleet as overwhelmingly natural-gas-based, which this paper's model (allocating ~34% of 2024 capacity to coal gasification) does not match — tested directly as a sensitivity (INT-02) rather than silently corrected.",
+    literature_divergence: "The two sources differ sharply on fiscal/policy treatment: CEEW's blending-ratio framework and urea/non-urea subsidy-asymmetry analysis have no counterpart in IEA's global roadmap, which predates India's CCTS by two years and doesn't address fertiliser subsidy design at all. Neither source gives an India-specific carbon-price or intensity-target figure for fertiliser under CCTS. By this paper's own assessment, the two candidates NOT implemented (blending ratio, subsidy asymmetry) are the most India-distinctive and policy-relevant findings in the whole review — reported in full so a future phase doesn't have to rediscover them.",
   },
   textile: {
     slug: "textile", label: "Textile",
@@ -159,6 +169,8 @@ const DOSSIERS: Record<string, Dossier> = {
       "INT-01 heat pump route is paper-only: electricity intensity would be DERIVED from GEI's reported COP range, not sourced directly from vendor data.",
       "INT-03 CBAM price is cross-country modelling convenience, not India-specific. Weakest-evidenced case.",
     ],
+    literature_convergence: "Textile is distinguished from steel, cement and aluminium by being a process-heat industry: the dominant emissions source in every route is thermal energy generation below 200°C, not a chemical reduction, calcination or electrolysis step. The reviewed GEI/Aii roadmap's time-phased renewable-procurement ramp (30% in 2024 rising to 100% by 2040) is the single most consequential finding reviewed — matching this paper's own result that RE-procurement is textile's strongest lever by a wide margin.",
+    literature_divergence: "The roadmap's carbon-price assumption (USD 10/20/30 by 2030/2035/2040) is applied uniformly across 5 very different countries studied, explicitly as a modelling convenience tied to a possible future CBAM, not an India-specific derived figure — which this paper preserves rather than smooths over, and which is consistent with the resulting near-null effect found here. The second source used for generic background (World Bank 2025) is Pakistan-specific and never used for India-calibrated numbers. The heat-pump route (INT-01), which this review found the single most consequential unimplemented candidate, requires a derived rather than directly-sourced electricity-intensity figure.",
   },
 };
 
@@ -255,6 +267,19 @@ export default function SectorDossierPage() {
         <p style={{ fontSize: 11.5, color: T.muted, lineHeight: 1.6 }}>
           Full reference list for {d.label}: <b>{refs.length} entries</b>. See the <Link href="/briefing/sources" style={{ color: T.accent }}>Sources page</Link> for the browsable library.
         </p>
+      </Section>
+
+      {/* Literature convergence/divergence */}
+      <Section id="literature" icon={<BookOpen size={16} color={SECTOR_COLORS[slug]} />} title="What the literature says"
+        subtitle="Where this sector's 2-3 primary sources agree, and where they diverge or leave a gap this paper tests.">
+        <div style={{ marginBottom: 10 }}>
+          <p style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: "#16a34a", margin: "0 0 4px" }}>Convergence</p>
+          <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, margin: 0 }}>{d.literature_convergence}</p>
+        </div>
+        <div>
+          <p style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: "#b45309", margin: "0 0 4px" }}>Divergence / gap</p>
+          <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, margin: 0 }}>{d.literature_divergence}</p>
+        </div>
       </Section>
 
       {/* Caveats */}
