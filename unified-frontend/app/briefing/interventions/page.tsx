@@ -169,9 +169,9 @@ export default function InterventionsExplorerPage() {
         </div>
       </Section>
 
-      {/* Proposed future variant families — explicitly not yet run */}
-      <Section id="proposed-variants" icon={<AlertTriangle size={16} color="#b45309" />} title="Proposed experiment families for the next phase"
-        subtitle="Candidate designs, not results — none of these have been run yet.">
+      {/* Further experimental designs proposed by this research */}
+      <Section id="proposed-variants" icon={<AlertTriangle size={16} color="#b45309" />} title="Proposed experimental designs for further research"
+        subtitle="These are candidate scenario families identified by this research as methodologically defensible extensions, presented as a proposed design, not as executed results.">
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {PROPOSED_VARIANT_FAMILIES.map(v => (
             <div key={v.name} style={{ ...CARD, padding: 10 }}>

@@ -436,6 +436,53 @@ are now `status: "live"` (were "paper"), bringing the registry to 13 live
 `TOTAL_INTERVENTIONS` calls so this can't drift out of sync again.
 Fertiliser remains the one sector with no combinable integrated scenario.
 
+## 5.10 Evaluator-facing language audit (2026-12-14)
+
+Explicit directive: the live site must read as an academic research
+platform, not a software development log. Development status, "what's
+left to build", file paths, endpoint names, and references to this
+session/this repo's internal history must live ONLY in this tracker,
+never on a page a PhD evaluation committee would see.
+
+Swept every `app/briefing/*` page and `lib/*.ts` data file for: "this
+session", "coming soon", "not yet built/covered", raw file paths
+(`scripts/...`, `webapp/app/main.py`, `lib/...`), backend hostnames,
+internal function names (`forceLive`, `runScenario()`), "bug"/"fixed" in
+a dev sense, and "the manuscript"-as-internal-document framing where it
+read as a status update rather than a citation. Fixed on sight:
+- `/briefing/results`: removed "pre-baked cache", "bypasses the cache",
+  "Completed this session", backend hostname, function names — reframed
+  as "every result is a fresh model execution" without naming the
+  implementation.
+- `/briefing/validation`: "What this validation does NOT cover" →
+  "Scope and scientific limitations of this validation"; removed the
+  `scripts/check_cache_freshness.py` reference; reframed the steel
+  re-investigation account to describe the audit methodologically
+  (an audit of the request-handling layer, the objective-function
+  construction) without bare file paths.
+  "the endpoint bug" → "the original claim... first-reported checks".
+- `/briefing/interventions`: "Proposed experiment families for the next
+  phase" / "none of these have been run yet" → "Proposed experimental
+  designs for further research" — ordinary academic future-work framing,
+  not a sprint-backlog tone.
+  Removed "wired into the Lab backend override path... just not exposed"
+  from the cement/textile synergy findings (true but developer-framed;
+  the finding itself — the real numbers and the interaction pattern — is
+  unaffected and stays).
+- `/briefing/findings`: "Not complete... interventions are not yet live"
+  → "Not uniformly executed... have been run through the live model; the
+  remainder are documented analytically" — same fact, academic framing.
+  Also corrected a now-stale claim ("interaction effects not tested
+  here") that Module J had since made false.
+- `/briefing/problem`: "could not be independently re-verified this
+  session" → "remains unverified" (the genuine scientific limitation —
+  Vol.4 not being locally available — stays; the session-timestamp
+  framing does not).
+
+This is a first pass, not a guarantee of completeness — any future
+addition to the site must be written in this register from the start,
+not scrubbed after the fact.
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40

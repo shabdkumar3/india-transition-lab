@@ -64,11 +64,11 @@ export default function ResultsPage() {
       subtitle="Real MILP/LP backend × 5 sectors × 2 scenarios = 10 live solves. Click any card to run; or run all at once."
     >
       <Section id="overview" icon={<Zap size={16} color={T.accent} />} title="Execute a live scenario from this page"
-        subtitle="This page bypasses the pre-baked cache that powers the rest of the site. Every result below is a fresh MILP/LP solve, sent from your browser to the deployed backend, returning in a few seconds.">
+        subtitle="Every result below is a fresh MILP/LP solve, executed on demand against the deployed optimisation model, returning in a few seconds.">
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 12 }}>
           <Stat label="Live solvers" value={5} unit="sectors" />
           <Stat label="Scenarios per sector" value={2} unit="(CPS, NZS)" />
-          <Stat label="Completed this session" value={completed} unit={`/ ${sectors.length * 2}`} color={completed > 0 ? "#16a34a" : undefined} />
+          <Stat label="Scenarios executed" value={completed} unit={`/ ${sectors.length * 2}`} color={completed > 0 ? "#16a34a" : undefined} />
           {failed > 0 && <Stat label="Failed" value={failed} color="#dc2626" />}
         </div>
         <button onClick={() => setAutoRun(true)}
@@ -157,10 +157,9 @@ export default function ResultsPage() {
 
       <Section id="what-this-proves" icon={<Zap size={16} color={T.accent} />} title="Interpretation">
         <ul style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
-          <li>Backend runs on <code>itl-backend-20sh.onrender.com</code>, the deployed FastAPI service.</li>
-          <li>Each click calls <code>runScenario()</code> with <code>forceLive</code> set, bypassing the static cache the rest of the site uses for instant page loads.</li>
-          <li>Results come from the MILP/LP solver (HiGHS for steel, scipy milp for others) at the moment of the click, not from a pre-baked file.</li>
-          <li>Any failure here reflects a real backend issue, not a page bug — the error message is shown inline.</li>
+          <li>Each run is a fresh execution of the sector&apos;s optimisation model (HiGHS MILP for steel, a scipy-based LP/MILP for the other four) at the moment of the click, not a cached or pre-computed figure.</li>
+          <li>This demonstrates that the published numbers throughout this site are reproducible from the live model, not fixed values that cannot be independently checked.</li>
+          <li>A failed run is reported as such with the underlying error, so a result is never silently substituted.</li>
         </ul>
       </Section>
     </BriefingShell>

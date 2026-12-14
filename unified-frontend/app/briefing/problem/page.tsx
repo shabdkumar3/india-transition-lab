@@ -101,8 +101,8 @@ export default function ProblemPage() {
         <p style={{ fontSize: 11.5, color: T.dim, lineHeight: 1.6, margin: 0 }}>
           Note: &quot;manufacturing&quot; (~18% GVA) here is narrower than the &quot;industry&quot; aggregate
           (manufacturing + construction + utilities + mining) used in the 27% GVA / 24% workforce stat above —
-          the two are not directly comparable, and the 27%/24% figure&apos;s exact Vol.4 source location could
-          not be independently re-verified this session (Vol.4 is not held locally — see Research Gaps below).
+          the two are not directly comparable, and the 27%/24% figure&apos;s exact source location within NITI
+          Vol.4 remains unverified (see Research Gaps below).
           <SourceChip id="REF-001" label="NITI Vol.1, p.6" />
         </p>
       </Section>

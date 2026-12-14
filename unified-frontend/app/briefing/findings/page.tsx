@@ -127,9 +127,9 @@ export default function FindingsPage() {
         <ul style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
           <li><b>Not a forecast.</b> Results are conditional on each scenario's stated assumptions and NITI Vol.4 demand.</li>
           <li><b>Not a ranking.</b> The &apos;dominant lever&apos; chart compares each sector to itself, not across sectors.</li>
-          <li><b>Not combined.</b> Each intervention changes ONE parameter vs RUN-0. Real-world policy packages stack levers — interaction effects not tested here.</li>
+          <li><b>Individual, not exhaustive.</b> Each intervention here changes ONE parameter against RUN-0; the Proposed Integrated Transition Scenario (see Interventions &amp; Scenario Builder) tests combined policy packages for 4 of the 5 sectors, with interaction effects reported explicitly.</li>
           <li><b>Not an endorsement.</b> Nuclear, CBAM, blue hydrogen etc. appear where sources document them — this project doesn&apos;t vote for or against any.</li>
-          <li><b>Not complete.</b> {TOTAL_INTERVENTIONS - statusCounts().live} of {TOTAL_INTERVENTIONS} interventions are not yet live. See <Link href="/briefing/interventions" style={{ color: T.accent }}>Interventions Explorer</Link> for each one&apos;s status.</li>
+          <li><b>Not uniformly executed.</b> {statusCounts().live} of {TOTAL_INTERVENTIONS} candidate interventions have been run through the live model; the remainder are documented analytically from the source evidence. See <Link href="/briefing/interventions" style={{ color: T.accent }}>Interventions Explorer</Link> for each candidate&apos;s status.</li>
         </ul>
       </Section>
     </BriefingShell>

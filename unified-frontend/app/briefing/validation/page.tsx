@@ -103,12 +103,12 @@ export default function ValidationPage() {
         );
       })}
 
-      <Section id="limitations" icon={<AlertTriangle size={16} color="#b45309" />} title="What this validation does NOT cover">
+      <Section id="limitations" icon={<AlertTriangle size={16} color="#b45309" />} title="Scope and scientific limitations of this validation">
         <ul style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
-          <li><b>No historical calibration.</b> None of the 5 sectors' 2024 baseline has been checked against actual historical production/emissions data from a third-party source — only against each sector's own configured demand anchor.</li>
-          <li><b>No independent model benchmarking.</b> No MAE/RMSE or equivalent comparison against a second published India-sector model's full trajectory exists yet.</li>
-          <li><b>No multi-variable / Monte Carlo uncertainty analysis.</b> Every check above changes exactly one variable; joint uncertainty across several parameters simultaneously has not been tested.</li>
-          <li><b>No reproducibility harness.</b> There is no automated regression test that re-runs these checks and flags a result that has silently changed after a future model/config edit — see <code>scripts/check_cache_freshness.py</code> for the adjacent (but different) problem of stale cached results, which this does not solve.</li>
+          <li><b>Historical calibration.</b> Each sector&apos;s 2024 baseline is calibrated to its own configured demand anchor; it has not been checked against an independently assembled historical production/emissions series, so calibration error prior to 2024 cannot currently be quantified.</li>
+          <li><b>Independent model benchmarking.</b> No formal error metric (such as MAE or RMSE) against a second published India-sector model&apos;s full trajectory has been computed; the comparisons available elsewhere on this site are qualitative, against each sector&apos;s 2-3 primary literature sources.</li>
+          <li><b>Joint parameter uncertainty.</b> Every check above varies exactly one parameter; the combined effect of simultaneous uncertainty across several parameters (a joint or Monte Carlo analysis) has not been estimated.</li>
+          <li><b>Result stability over time.</b> A subsequent change to a sector&apos;s model or configuration could alter these figures without an automatic warning; no regression test currently re-runs these specific checks to confirm the results still hold.</li>
         </ul>
       </Section>
     </BriefingShell>
