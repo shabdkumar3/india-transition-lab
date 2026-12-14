@@ -75,7 +75,7 @@ export default function BriefingHomePage() {
           <Stat label="Data points extracted" value={DATA_POINTS.length} />
           <Stat label="Identified gaps" value={GAPS.length} />
           <Stat label="Candidate interventions" value={25} />
-          <Stat label="Live in Lab today" value={11} unit="/ 24" color="#16a34a" />
+          <Stat label="Live in Lab today" value={11} unit="/ 25" color="#16a34a" />
           <Stat label="References cited" value={totalRefs} />
           <Stat label="Horizon" value="2024–2070" />
         </div>
