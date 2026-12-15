@@ -520,6 +520,53 @@ first section on the page). This is the first genuine single-point
 historical validation this project has — not a full calibration exercise,
 reported as such.
 
+## 5.12 Independent benchmarking against NITI's own roadmaps (BUILT 2026-12-15)
+
+Read NITI's own sector-specific decarbonisation roadmaps directly (both
+held locally: cement and aluminium) for their stated Business-As-Usual
+(BAU) and net-zero-achievable 2070 trajectories — not this project's
+own "niti" demand anchor, the roadmap's OWN headline numbers.
+
+**Cement** (p.44): BAU 1,323 MtCO2e by 2070 (demand reaching 2,100 Mt);
+net-zero-achievable 198-252 MtCO2e, with CCUS alone contributing 35-54%
+of the total reduction — by far the largest single lever. Compared
+against this project's own CPS (614.68 Mt) and NZS (557.7 Mt):
+- CPS sits well below the roadmap's BAU, as expected in direction (CPS
+  already assumes some policy, unlike no-intervention BAU), but the
+  demand assumption itself differs (project: 1,900 Mt; roadmap: 2,100
+  Mt; NITI Vol.4 Table E1: 1,985 Mt — a documented 3-way NITI-internal
+  conflict). The roadmap itself states its CMA-based demand figures and
+  NITI's macro-scenario figures "are therefore not directly comparable"
+  — an acknowledgement from the source, not an inference drawn here.
+- **NZS is 2.2-2.8x HIGHER than the roadmap's own net-zero target**
+  (557.7 vs ~225 Mt midpoint) — the more serious, genuinely comparable
+  discrepancy, since both are meant to be lever-maximised decarbonisation
+  cases. Leading hypothesis: this project's NZS likely doesn't activate
+  CCUS as aggressively as the roadmap's own case, since CCUS is the
+  roadmap's single largest lever by a wide margin. **Not yet confirmed**
+  by re-running the model with a CCUS-maximised configuration — reported
+  as a hypothesis, not a settled finding.
+
+**Aluminium** (p.7): BAU 83→376 MtCO2e by 2070, production 4→37 Mt.
+Production assumptions match closely with this project's own (38 Mt,
+within 2.6%) — demand is NOT a source of disagreement here, unlike
+cement. CPS (59.1 Mt) is ~84% below the roadmap's BAU — a much larger
+gap than cement's equivalent, not explained by demand mismatch since
+demand matches; indicates CPS already assumes substantially more
+abatement than genuine BAU. The roadmap's own net-zero-achievable figure
+was not located in this research pass (presented differently from
+cement's clean BAU-to-NZ waterfall) — reported as an open gap.
+
+**Scope, stated honestly**: only cement and aluminium have a locally-held
+NITI roadmap with an explicit quantified BAU/NZ trajectory. Steel,
+fertiliser and textile's benchmarking is qualitative (against the
+literature's levers/assumptions, via each sector's "What the literature
+says" section) — no equivalent quantified document for those 3 was
+located in this pass.
+
+New `lib/independent-benchmarking.ts`, added to `/briefing/validation`
+as a new "Independent benchmarking against published roadmaps" section.
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40

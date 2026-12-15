@@ -1,11 +1,12 @@
 "use client";
 
-import { FlaskConical, AlertTriangle, CheckCircle2, XCircle, SearchCode, History } from "lucide-react";
+import { FlaskConical, AlertTriangle, CheckCircle2, XCircle, SearchCode, History, Scale } from "lucide-react";
 import { BriefingShell, Section, Stat, T, CARD, SECTOR_COLORS } from "../briefing-shell";
 import {
   SENSITIVITY_CHECKS, STEEL_REINVESTIGATION, SECTOR_ROBUSTNESS, VALIDATION_SUMMARY,
 } from "@/lib/validation-data";
 import { SECTOR_CALIBRATION, CALIBRATION_METHOD_NOTE } from "@/lib/historical-calibration";
+import { ROADMAP_BENCHMARKS, BENCHMARK_COMPARISONS, BENCHMARKING_SCOPE_NOTE } from "@/lib/independent-benchmarking";
 
 export default function ValidationPage() {
   const sectors = ["Steel", "Cement", "Aluminium", "Fertiliser", "Textile"];
@@ -51,6 +52,45 @@ export default function ValidationPage() {
           ))}
         </div>
       </Section>
+
+      <Section id="independent-benchmarking" icon={<Scale size={16} color={T.accent} />} title="Independent benchmarking against published roadmaps"
+        subtitle="How this project's CPS and NZS scenarios compare against each roadmap's own stated Business-As-Usual and net-zero-achievable trajectories.">
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, margin: "0 0 14px" }}>{BENCHMARKING_SCOPE_NOTE}</p>
+        <div style={{ overflowX: "auto", marginBottom: 14 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+            <thead>
+              <tr style={{ borderBottom: `1px solid ${T.border}` }}>
+                {["Sector", "This project CPS 2070", "This project NZS 2070", "Roadmap BAU 2070", "Roadmap net-zero 2070"].map(h => (
+                  <th key={h} style={{ textAlign: "left", padding: "6px 8px", color: T.dim, fontWeight: 700, fontSize: 10, textTransform: "uppercase" }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {BENCHMARK_COMPARISONS.map(b => (
+                <tr key={b.sector} style={{ borderBottom: `1px solid ${T.border}` }}>
+                  <td style={{ padding: "7px 8px", fontWeight: 600, color: SECTOR_COLORS[b.sector.toLowerCase()] }}>{b.sector}</td>
+                  <td style={{ padding: "7px 8px", color: T.sub }}>{b.projectCPS2070} Mt</td>
+                  <td style={{ padding: "7px 8px", color: T.sub }}>{b.projectNZS2070} Mt</td>
+                  <td style={{ padding: "7px 8px", color: T.sub }}>{b.roadmapBAU2070} Mt</td>
+                  <td style={{ padding: "7px 8px", color: T.sub }}>{b.roadmapNZ2070 !== null ? `~${b.roadmapNZ2070} Mt` : "not located"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {BENCHMARK_COMPARISONS.map(b => (
+          <div key={b.sector} style={{ ...CARD, padding: 12, marginBottom: 10, borderLeft: `3px solid ${SECTOR_COLORS[b.sector.toLowerCase()]}` }}>
+            <p style={{ fontSize: 12.5, fontWeight: 700, color: T.text, margin: "0 0 6px" }}>{b.sector}</p>
+            <p style={{ fontSize: 11.5, color: T.muted, lineHeight: 1.6, margin: "0 0 6px" }}><b>Demand assumptions:</b> {b.demandAssumptionNote}</p>
+            <p style={{ fontSize: 11.5, color: T.muted, lineHeight: 1.6, margin: "0 0 6px" }}><b>CPS vs BAU:</b> {b.cpsVsBauNote}</p>
+            <p style={{ fontSize: 11.5, color: "#b45309", lineHeight: 1.6, margin: 0 }}><b>NZS vs net-zero target:</b> {b.nzsVsNzNote}</p>
+          </div>
+        ))}
+        <p style={{ fontSize: 10.5, color: T.dim, marginTop: 4 }}>
+          Sources: {ROADMAP_BENCHMARKS.map(r => `${r.source}, p.${r.page}`).join("; ")}.
+        </p>
+      </Section>
+
       <Section id="overview" icon={<FlaskConical size={16} color={T.accent} />} title="Methodology: single-variable robustness checks"
         subtitle="Change one price or cost variable at a time, nothing else, at low and high plausible values. Check whether the 2070 CO₂ outcome moves.">
         <p style={{ fontSize: 13, color: T.sub, lineHeight: 1.7, margin: 0 }}>
