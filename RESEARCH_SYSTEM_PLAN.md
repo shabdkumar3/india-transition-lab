@@ -696,6 +696,22 @@ comparison with published evidence, interpretation, policy implications,
 limitations, citations) and fix genuine gaps found — not just confirm
 the page builds.
 
+## 5.18 Chapter audit — Chapter 4 Sector & Technology Assessment (AUDITED + FIXED 2026-12-15)
+
+Found Module F's explicit "Technology Interaction Matrix" requirement
+completely absent from `/briefing/framework`. Added a real version with
+4 genuine cross-sector dependencies, not a generic template:
+- Green hydrogen (steel ↔ fertiliser): cross-references the already-
+  verified supply-cap finding from Validation & Uncertainty.
+- CCUS (steel, cement, aluminium): flags that none of the 3 models
+  represents shared CO2 transport/storage infrastructure as a
+  cross-sector constraint — an honest, reported modelling limitation.
+- Grid decarbonisation (all 5): a correlated, shared risk across every
+  sector's indirect emissions, not 5 independent uncertainties.
+- Scrap/secondary material (steel ↔ aluminium): explicitly flagged as
+  NOT a genuine competition (physically distinct material streams),
+  to avoid a false analogy a reader might otherwise draw.
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40

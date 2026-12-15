@@ -208,6 +208,55 @@ export default function FrameworkPage() {
         </ResponsiveContainer>
       </Section>
 
+      <Section id="interaction-matrix" icon={<Workflow size={16} color={T.accent} />} title="Technology interaction across sectors"
+        subtitle="Where do the 5 sectors' technology choices share, or compete for, the same underlying infrastructure?">
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <div style={{ ...CARD, padding: 12, borderLeft: "3px solid #65a30d" }}>
+            <p style={{ fontSize: 12.5, fontWeight: 700, color: T.text, margin: "0 0 4px" }}>Green hydrogen: Steel ↔ Fertiliser</p>
+            <p style={{ fontSize: 12, color: T.sub, lineHeight: 1.6, margin: 0 }}>
+              Steel&apos;s H₂-DRI-EAF route and fertiliser&apos;s Green-H₂ route both draw on the same National Green
+              Hydrogen Mission electrolyser build-out. This project&apos;s own model confirms steel&apos;s hydrogen
+              demand is supply-capped, not price-sensitive (see Validation &amp; Uncertainty) — consistent with a
+              genuinely scarce, shared early-stage resource rather than two independent sector-specific supplies.
+              A quantified competition check is not currently possible without an assumed electrolyser capacity
+              factor (see Findings &amp; Policy Recommendations for why that assumption is not invented here).
+            </p>
+          </div>
+          <div style={{ ...CARD, padding: 12, borderLeft: "3px solid #2563eb" }}>
+            <p style={{ fontSize: 12.5, fontWeight: 700, color: T.text, margin: "0 0 4px" }}>CCUS: Steel, Cement, Aluminium</p>
+            <p style={{ fontSize: 12, color: T.sub, lineHeight: 1.6, margin: 0 }}>
+              All three sectors model a CCUS-equipped route, each treated as an independent capacity-ramp constraint
+              within its own sector model. None of the 3 models currently represents shared CO₂ transport or storage
+              infrastructure (pipelines, saline aquifer storage) as a cross-sector constraint — each sector&apos;s
+              CCUS ramp rate is set independently. If a shared national CO₂ transport network were a genuine
+              near-term bottleneck, the 3 sectors&apos; CCUS ramp assumptions would be optimistic in combination,
+              even where each is individually defensible. This is reported as an open modelling limitation, not a
+              resolved finding.
+            </p>
+          </div>
+          <div style={{ ...CARD, padding: 12, borderLeft: "3px solid #ea580c" }}>
+            <p style={{ fontSize: 12.5, fontWeight: 700, color: T.text, margin: "0 0 4px" }}>Grid decarbonisation: all 5 sectors</p>
+            <p style={{ fontSize: 12, color: T.sub, lineHeight: 1.6, margin: 0 }}>
+              Every sector&apos;s electricity-consuming routes (aluminium&apos;s GridPP-Primary, cement and textile&apos;s
+              electrified processes, etc.) depend on the same national grid-emission-intensity trajectory. A
+              slower-than-assumed pace of power-sector decarbonisation would raise every sector&apos;s indirect
+              emissions simultaneously, not just one — this is a shared, correlated risk across all 5 sectors&apos;
+              results, not 5 independent uncertainties.
+            </p>
+          </div>
+          <div style={{ ...CARD, padding: 12, borderLeft: "3px solid #db2777" }}>
+            <p style={{ fontSize: 12.5, fontWeight: 700, color: T.text, margin: "0 0 4px" }}>Scrap and secondary material: Steel ↔ Aluminium</p>
+            <p style={{ fontSize: 12, color: T.sub, lineHeight: 1.6, margin: 0 }}>
+              Steel&apos;s Scrap-EAF route and aluminium&apos;s Secondary-Al route both depend on domestic end-of-life
+              metal collection infrastructure, but draw on physically distinct material streams (ferrous vs
+              non-ferrous scrap) with no shared supply-chain constraint in either model — unlike hydrogen and CCUS,
+              this is NOT a genuine competition, despite the superficial similarity of both being &quot;recycling
+              levers&quot;. Reported explicitly to avoid a false analogy.
+            </p>
+          </div>
+        </div>
+      </Section>
+
       <p style={{ fontSize: 11, color: T.dim, textAlign: "center", marginTop: 20 }}>
         For live scenario testing with these routes: <Link href="/compare" style={{ color: T.accent }}>Compare page</Link> or any sector&apos;s{" "}
         <Link href="/steel/lab" style={{ color: T.accent }}>Lab</Link>.
