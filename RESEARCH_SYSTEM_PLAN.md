@@ -73,10 +73,25 @@ every number traced to a real source or live solver call):
   likely explained by under-aggressive CCUS activation) has NOT been
   confirmed by actually re-running the model with CCUS maximised.
 
+**UPDATE 2026-12-15, same session**: expanded sensitivity analysis with
+a CAPEX dimension — each sector's key clean-technology route (cement
+CCUS-Blended, aluminium Inert-Anode, fertiliser Green-H2, textile
+RE-Electrified), ±20%, verified directly against the solver. Steel
+already had this (BF-BOF capex). New total: 21 checks (was 16). Major
+finding: aluminium's Inert-Anode capex is the single most elastic
+variable found anywhere in this exercise (+20% capex -> +11.3% 2070
+emissions), larger than any price-adjustment check in any sector —
+identifies the Inert-Anode investment decision as the most consequential
+single assumption in the aluminium model. Textile's capex check is also
+null, consistent with and reinforcing its already-documented fixed-blend
+explanation. Updated SECTOR_ROBUSTNESS counts and VALIDATION_SUMMARY
+accordingly.
+
 **Next session should**: continue the per-chapter audit (Chapters 2, 3,
-5, 7, 8, 10 against the full content checklist above), then expand
-sensitivity analysis breadth per the still-open item above, in that
-order of priority.
+5, 7, 8, 10 against the full content checklist above), then continue
+expanding sensitivity breadth (OPEX, efficiency, deployment timelines,
+capacity constraints remain untested), tornado-chart visualisation, and
+switching-threshold identification, in that order of priority.
 
 ---
 
