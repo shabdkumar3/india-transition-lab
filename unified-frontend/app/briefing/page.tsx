@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   Home, AlertCircle, Library, BookOpenCheck, Workflow, Cpu, Zap, ListChecks,
-  Lightbulb, Factory, GraduationCap, ArrowRight, Loader2,
+  Lightbulb, Factory, GraduationCap, ArrowRight, Loader2, Target,
 } from "lucide-react";
 import { BriefingShell, Section, Stat, T, CARD, SECTOR_COLORS } from "./briefing-shell";
 import { SECTORS, SECTOR_LIST } from "@/lib/sectors";
@@ -12,6 +12,10 @@ import { runScenario, type RunResult } from "@/lib/api";
 import { EXTERNAL_SOURCES, DATA_POINTS, GAPS } from "@/lib/briefing-data";
 import { SECTOR_REFERENCES } from "@/lib/sector-references";
 import { statusCounts, TOTAL_INTERVENTIONS } from "@/lib/intervention-registry";
+import {
+  RESEARCH_TITLE, RESEARCH_SUBTITLE, RESEARCH_QUESTION, RESEARCH_OBJECTIVES,
+  RESEARCH_SCOPE_IN, RESEARCH_SCOPE_OUT, ORIGINAL_CONTRIBUTION,
+} from "@/lib/research-overview";
 
 const CARD_HOVER: React.CSSProperties = {
   ...CARD, padding: 18, textDecoration: "none", color: T.text,
@@ -62,9 +66,12 @@ export default function BriefingHomePage() {
         <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: T.dim, margin: "0 0 4px" }}>
           India Transition Lab · NITI Aayog Internship Project
         </p>
-        <h1 style={{ fontSize: 24, fontWeight: 800, color: T.text, margin: "0 0 10px", lineHeight: 1.2 }}>
-          Decarbonising India&apos;s Hard-to-Abate Industry
+        <h1 style={{ fontSize: 24, fontWeight: 800, color: T.text, margin: "0 0 6px", lineHeight: 1.2 }}>
+          {RESEARCH_TITLE}
         </h1>
+        <p style={{ fontSize: 14, color: T.muted, fontWeight: 600, margin: "0 0 14px", maxWidth: 820 }}>
+          {RESEARCH_SUBTITLE}
+        </p>
         <p style={{ fontSize: 13, color: T.sub, lineHeight: 1.7, margin: "0 0 16px", maxWidth: 820 }}>
           A techno-economic transition modelling platform for India&apos;s 5 heavy-industry sectors — steel, cement,
           aluminium, fertiliser, textile — calibrated to NITI Aayog Vol.4, benchmarked against IEA/CEEW/IAI
@@ -80,6 +87,33 @@ export default function BriefingHomePage() {
           <Stat label="References cited" value={totalRefs} />
           <Stat label="Horizon" value="2024–2070" />
         </div>
+      </div>
+
+      <Section id="research-question" icon={<Target size={16} color={T.accent} />} title="Research question">
+        <p style={{ fontSize: 14, color: T.text, lineHeight: 1.7, fontWeight: 600, margin: 0 }}>{RESEARCH_QUESTION}</p>
+      </Section>
+
+      <Section id="objectives" icon={<ListChecks size={16} color={T.accent} />} title="Research objectives">
+        <ol style={{ fontSize: 13, color: T.sub, lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
+          {RESEARCH_OBJECTIVES.map((o, i) => <li key={i} style={{ marginBottom: 6 }}>{o}</li>)}
+        </ol>
+      </Section>
+
+      <Section id="contribution" icon={<Lightbulb size={16} color={T.accent} />} title="Original contribution — &quot;what is your contribution?&quot;">
+        <p style={{ fontSize: 13, color: T.sub, lineHeight: 1.75, margin: 0 }}>{ORIGINAL_CONTRIBUTION}</p>
+      </Section>
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
+        <Section id="scope-in" icon={<AlertCircle size={16} color="#16a34a" />} title="Scope: what this research covers">
+          <ul style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, paddingLeft: 18, margin: 0 }}>
+            {RESEARCH_SCOPE_IN.map((s, i) => <li key={i} style={{ marginBottom: 6 }}>{s}</li>)}
+          </ul>
+        </Section>
+        <Section id="scope-out" icon={<AlertCircle size={16} color="#b45309" />} title="Scope: explicit boundaries">
+          <ul style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, paddingLeft: 18, margin: 0 }}>
+            {RESEARCH_SCOPE_OUT.map((s, i) => <li key={i} style={{ marginBottom: 6 }}>{s}</li>)}
+          </ul>
+        </Section>
       </div>
 
       {/* Quick live run — proves backend is live */}

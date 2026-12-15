@@ -664,6 +664,38 @@ the explicit instruction. New route `/briefing/thesis-repository`:
 
 Added to the nav under Chapter 11 alongside Glossary.
 
+## 5.17 Chapter audit — Chapter 1 Research Overview (AUDITED + FIXED 2026-12-15)
+
+Major gap found: the explicitly specified research title ("India's
+Industrial Transition towards Net Zero 2070", subtitle "An Integrated
+Assessment of Technology Pathways, Policy Interventions, Resource
+Constraints and Financial Implications") had NEVER actually been
+implemented anywhere on the site — confirmed by a zero-match grep. The
+landing page instead used an ad-hoc title ("Decarbonising India's
+Hard-to-Abate Industry") that was never corrected. This is exactly the
+"creating a page ≠ completing the chapter" failure mode flagged.
+
+Also missing entirely: an explicit Research Question, a stated list of
+Research Objectives, explicit Scope boundaries (what's in/out), and —
+most importantly — an explicit answer to "what is your contribution?"
+The page described what the project DOES, never what is NEW about it.
+
+Fixed: new `lib/research-overview.ts` holds the title/subtitle (centrally
+configurable, as instructed — change it once, every page using it
+updates), research question, 6 objectives, explicit in/out scope lists,
+and a full Original Contribution statement that names 3 concrete findings
+from this research as evidence (steel's negative interaction, cement's
+positive synergy, the steel sensitivity correction) rather than asserting
+originality abstractly. All added to `/briefing` (Chapter 1).
+
+**Audit methodology going forward**: for each remaining chapter, check
+against the explicit list the directive gave (research motivation,
+literature, data, methodology, mathematical formulation where
+applicable, assumptions, interactive analysis, original results,
+comparison with published evidence, interpretation, policy implications,
+limitations, citations) and fix genuine gaps found — not just confirm
+the page builds.
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40
