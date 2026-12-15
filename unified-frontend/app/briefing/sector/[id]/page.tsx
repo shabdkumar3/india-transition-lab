@@ -290,6 +290,18 @@ export default function SectorDossierPage() {
         </ul>
       </Section>
 
+      <Section id="cross-references" icon={<ExternalLink size={16} color={T.muted} />} title="This sector elsewhere on this site"
+        subtitle="Financial and validation data for every sector lives in its own chapter, not duplicated here — these link directly to this sector's rows.">
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <Link href="/briefing/financial#sector-investment" style={{ fontSize: 12.5, color: T.accent, textDecoration: "none", fontWeight: 600, display: "flex", alignItems: "center", gap: 5 }}>
+            {d.label}&apos;s investment requirement (Financial Assessment) <ExternalLink size={11} />
+          </Link>
+          <Link href="/briefing/validation#historical-calibration" style={{ fontSize: 12.5, color: T.accent, textDecoration: "none", fontWeight: 600, display: "flex", alignItems: "center", gap: 5 }}>
+            {d.label}&apos;s historical calibration check (Validation) <ExternalLink size={11} />
+          </Link>
+        </div>
+      </Section>
+
       {/* Lab link */}
       <div style={{ ...CARD, padding: 16, display: "flex", alignItems: "center", gap: 12 }}>
         <Zap size={20} color={SECTOR_COLORS[slug]} />
