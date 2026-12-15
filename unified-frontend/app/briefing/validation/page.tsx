@@ -1,12 +1,13 @@
 "use client";
 
-import { FlaskConical, AlertTriangle, CheckCircle2, XCircle, SearchCode, History, Scale } from "lucide-react";
+import { FlaskConical, AlertTriangle, CheckCircle2, XCircle, SearchCode, History, Scale, Calculator } from "lucide-react";
 import { BriefingShell, Section, Stat, T, CARD, SECTOR_COLORS } from "../briefing-shell";
 import {
   SENSITIVITY_CHECKS, STEEL_REINVESTIGATION, SECTOR_ROBUSTNESS, VALIDATION_SUMMARY,
 } from "@/lib/validation-data";
 import { SECTOR_CALIBRATION, CALIBRATION_METHOD_NOTE } from "@/lib/historical-calibration";
 import { ROADMAP_BENCHMARKS, BENCHMARK_COMPARISONS, BENCHMARKING_SCOPE_NOTE } from "@/lib/independent-benchmarking";
+import { VERIFICATION_ROWS, VERIFICATION_METHODOLOGY } from "@/lib/mathematical-verification";
 
 export default function ValidationPage() {
   const sectors = ["Steel", "Cement", "Aluminium", "Fertiliser", "Textile"];
@@ -179,6 +180,44 @@ export default function ValidationPage() {
           </Section>
         );
       })}
+
+      <Section id="mathematical-verification" icon={<Calculator size={16} color={T.accent} />} title="Mathematical verification"
+        subtitle="Internal consistency checks: does the solver's output satisfy its own constraints? This is distinct from empirical validation (above) and published benchmarking — it checks the arithmetic, not the real-world match.">
+        <div style={{ overflowX: "auto", marginBottom: 14 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11.5 }}>
+            <thead>
+              <tr style={{ borderBottom: `1px solid ${T.border}` }}>
+                {["Sector", "Scenario", "Status", "Demand (Mt)", "Σ route production", "Reported CO₂", "Recomputed CO₂", "Deviation", "Unmet demand"].map(h => (
+                  <th key={h} style={{ textAlign: "left", padding: "5px 7px", color: T.dim, fontWeight: 700, fontSize: 9.5, textTransform: "uppercase" }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {VERIFICATION_ROWS.map((r, i) => (
+                <tr key={i} style={{ borderBottom: `1px solid ${T.border}` }}>
+                  <td style={{ padding: "6px 7px", fontWeight: 600, color: SECTOR_COLORS[r.sector.toLowerCase()] }}>{r.sector}</td>
+                  <td style={{ padding: "6px 7px", color: T.muted }}>{r.scenario}</td>
+                  <td style={{ padding: "6px 7px" }}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 3, color: "#16a34a", fontWeight: 600 }}><CheckCircle2 size={11} /> {r.solverStatus}</span>
+                  </td>
+                  <td style={{ padding: "6px 7px", color: T.muted }}>{r.demandMt}</td>
+                  <td style={{ padding: "6px 7px", color: T.muted }}>{r.sumOfRouteProductionMt}</td>
+                  <td style={{ padding: "6px 7px", color: T.muted }}>{r.reportedCO2TotalMt}</td>
+                  <td style={{ padding: "6px 7px", color: T.muted }}>{r.recomputedCO2FromIntensityMt}</td>
+                  <td style={{ padding: "6px 7px", color: "#16a34a", fontWeight: 600 }}>{r.deviationPct}%</td>
+                  <td style={{ padding: "6px 7px", color: T.muted }}>{r.unmetDemandMt}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <p style={{ fontSize: 12, color: T.sub, lineHeight: 1.6, margin: 0 }}><b>Demand satisfaction:</b> {VERIFICATION_METHODOLOGY.demandSatisfaction}</p>
+          <p style={{ fontSize: 12, color: T.sub, lineHeight: 1.6, margin: 0 }}><b>Emissions accounting:</b> {VERIFICATION_METHODOLOGY.emissionsAccounting}</p>
+          <p style={{ fontSize: 12, color: T.sub, lineHeight: 1.6, margin: 0 }}><b>Solver convergence:</b> {VERIFICATION_METHODOLOGY.solverConvergence}</p>
+          <p style={{ fontSize: 12, color: T.sub, lineHeight: 1.6, margin: 0 }}><b>Reproducibility:</b> {VERIFICATION_METHODOLOGY.reproducibility}</p>
+        </div>
+      </Section>
 
       <Section id="limitations" icon={<AlertTriangle size={16} color="#b45309" />} title="Scope and scientific limitations of this validation">
         <ul style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>

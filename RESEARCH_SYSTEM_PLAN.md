@@ -567,6 +567,28 @@ located in this pass.
 New `lib/independent-benchmarking.ts`, added to `/briefing/validation`
 as a new "Independent benchmarking against published roadmaps" section.
 
+## 5.13 Mathematical verification (BUILT 2026-12-15)
+
+Distinct from empirical validation and published benchmarking above:
+checks that the solver's own output is internally consistent, not
+whether it matches the real world. Computed directly from all 10
+canonical 2070 results (5 sectors x CPS/NZS):
+
+- **Demand satisfaction**: sum of production across all routes equals
+  imposed demand to within 0.0001 Mt in every case; unmet demand is
+  exactly zero in every case.
+- **Emissions accounting**: recomputing total emissions independently
+  (reported intensity x production) and comparing to the solver's own
+  reported total agrees to within 0.27% in every case (median 0.014%) —
+  consistent with display-rounding of the intensity figure, not an
+  accounting error.
+- **Solver convergence**: all 10 report feasible/optimal status. The
+  one documented infeasible case (cement INT-05, under the Cement
+  Roadmap's own higher 2,100 Mt demand figure) is a genuine capacity-
+  ramp finding, reported separately, not a solver error.
+
+New `lib/mathematical-verification.ts`, added to `/briefing/validation`.
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40
