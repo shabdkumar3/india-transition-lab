@@ -84,7 +84,7 @@ export default function BriefingHomePage() {
 
       {/* Quick live run — proves backend is live */}
       <Section id="live" icon={<Zap size={16} color={T.accent} />} title="Quick Live Verification"
-        subtitle="Prove the deployed MILP/LP solver is actually reachable — pick a sector × scenario, click Run, see the real 2070 result in a few seconds.">
+        subtitle="Execute the live optimisation model directly — pick a sector × scenario, click Run, see the computed 2070 result in a few seconds.">
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
           {SECTOR_LIST.map(s => (
             <button key={s.id} onClick={() => { setLiveSector(s.id); setLiveResult(null); setLiveError(null); }}

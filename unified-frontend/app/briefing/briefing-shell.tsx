@@ -22,20 +22,47 @@ export const SECTOR_COLORS: Record<string, string> = {
   textile: "#db2777", fertiliser: "#65a30d",
 };
 
-const PAGES = [
-  { href: "/briefing",                label: "Overview",           Icon: Home },
-  { href: "/briefing/problem",        label: "The Problem",        Icon: AlertCircle },
-  { href: "/briefing/sources",        label: "Sources",            Icon: Library },
-  { href: "/briefing/methodology",    label: "Methodology",        Icon: BookOpenCheck },
-  { href: "/briefing/framework",      label: "Tech Framework",     Icon: Workflow },
-  { href: "/briefing/results",        label: "Live Results",       Icon: Zap },
-  { href: "/briefing/interventions",  label: "Interventions",      Icon: ListChecks },
-  { href: "/briefing/findings",       label: "Findings & Policy",  Icon: Lightbulb },
-  { href: "/briefing/financial",      label: "Financial Assessment", Icon: Landmark },
-  { href: "/briefing/validation",     label: "Validation",         Icon: FlaskConical },
-  { href: "/briefing/sector",         label: "Sector Dossiers",    Icon: Factory },
-  { href: "/briefing/glossary",       label: "Glossary",           Icon: GraduationCap },
+// Grouped by the project's 11-chapter research structure. Multiple pages
+// can serve one chapter (e.g. Chapter 6 covers both the live Results page
+// and the 5 Sector Dossiers); grouping is for navigation only and does
+// not imply a separate file per sub-item beyond what already exists.
+const CHAPTERS: { n: number; chapter: string; pages: { href: string; label: string; Icon: typeof Home }[] }[] = [
+  { n: 1, chapter: "Research Overview", pages: [
+    { href: "/briefing", label: "Overview", Icon: Home },
+  ]},
+  { n: 2, chapter: "India & the Transition Challenge", pages: [
+    { href: "/briefing/problem", label: "National Context", Icon: AlertCircle },
+  ]},
+  { n: 3, chapter: "Published Pathways & Research Gaps", pages: [
+    { href: "/briefing/sources", label: "Evidence Library", Icon: Library },
+  ]},
+  { n: 4, chapter: "Sector & Technology Assessment", pages: [
+    { href: "/briefing/framework", label: "Technology Framework", Icon: Workflow },
+  ]},
+  { n: 5, chapter: "Data & Model Methodology", pages: [
+    { href: "/briefing/methodology", label: "Methodology", Icon: BookOpenCheck },
+  ]},
+  { n: 6, chapter: "Sector Laboratories", pages: [
+    { href: "/briefing/results", label: "Live Results", Icon: Zap },
+    { href: "/briefing/sector", label: "Sector Dossiers", Icon: Factory },
+  ]},
+  { n: 7, chapter: "Interventions & Scenario Builder", pages: [
+    { href: "/briefing/interventions", label: "Interventions Explorer", Icon: ListChecks },
+  ]},
+  { n: 8, chapter: "Financial & Feasibility Assessment", pages: [
+    { href: "/briefing/financial", label: "Financial Assessment", Icon: Landmark },
+  ]},
+  { n: 9, chapter: "Validation & Uncertainty", pages: [
+    { href: "/briefing/validation", label: "Validation", Icon: FlaskConical },
+  ]},
+  { n: 10, chapter: "Findings & Policy Recommendations", pages: [
+    { href: "/briefing/findings", label: "Findings & Policy", Icon: Lightbulb },
+  ]},
+  { n: 11, chapter: "Thesis Repository", pages: [
+    { href: "/briefing/glossary", label: "Glossary", Icon: GraduationCap },
+  ]},
 ];
+const PAGES = CHAPTERS.flatMap(c => c.pages);
 
 export function BriefingShell({ title, subtitle, children }:
   { title: string; subtitle: string; children: React.ReactNode }) {
@@ -81,28 +108,36 @@ export function BriefingShell({ title, subtitle, children }:
         maxWidth: 1400, margin: "0 auto", padding: "20px 24px 60px",
         display: "grid", gridTemplateColumns: "220px 1fr", gap: 20, alignItems: "start",
       }}>
-        <nav style={{ ...CARD, padding: 12, position: "sticky", top: 108 }}>
-          <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: T.dim, margin: "0 0 10px", paddingLeft: 10 }}>
-            Briefing Pages
-          </p>
-          {PAGES.map(p => {
-            const active = p.href === "/briefing" ? pathname === p.href :
-                           pathname === p.href || pathname.startsWith(p.href + "/");
-            return (
-              <Link key={p.href} href={p.href}
-                style={{
-                  display: "flex", alignItems: "center", gap: 8,
-                  fontSize: 12, textDecoration: "none",
-                  padding: "7px 10px", borderRadius: 6,
-                  background: active ? `${T.accent}15` : "transparent",
-                  color: active ? T.accent : T.muted, fontWeight: active ? 600 : 500,
-                  transition: "background 120ms",
-                }}>
-                <p.Icon size={13} />
-                {p.label}
-              </Link>
-            );
-          })}
+        <nav style={{ ...CARD, padding: "12px 8px", position: "sticky", top: 108, maxHeight: "calc(100vh - 128px)", overflowY: "auto" }}>
+          {CHAPTERS.map(c => (
+            <div key={c.n} style={{ marginBottom: 10 }}>
+              <p style={{
+                fontSize: 9, fontWeight: 700, letterSpacing: "0.04em", color: T.dim,
+                margin: "0 0 3px", padding: "0 10px 0 8px", display: "flex", gap: 5,
+              }}>
+                <span style={{ color: T.accent, fontWeight: 800 }}>{c.n}.</span>
+                <span style={{ textTransform: "uppercase" }}>{c.chapter}</span>
+              </p>
+              {c.pages.map(p => {
+                const active = p.href === "/briefing" ? pathname === p.href :
+                               pathname === p.href || pathname.startsWith(p.href + "/");
+                return (
+                  <Link key={p.href} href={p.href}
+                    style={{
+                      display: "flex", alignItems: "center", gap: 8,
+                      fontSize: 12, textDecoration: "none",
+                      padding: "6px 10px 6px 20px", borderRadius: 6,
+                      background: active ? `${T.accent}15` : "transparent",
+                      color: active ? T.accent : T.muted, fontWeight: active ? 600 : 500,
+                      transition: "background 120ms",
+                    }}>
+                    <p.Icon size={13} />
+                    {p.label}
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
         </nav>
 
         <div>{children}</div>

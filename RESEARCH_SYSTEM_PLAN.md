@@ -604,6 +604,33 @@ Reported honestly as a qualitative finding (the sectors plausibly
 compete for scarce early-stage supply) rather than forcing a fabricated
 quantified number.
 
+## 5.15 11-chapter nav consolidation (BUILT 2026-12-15)
+
+Reorganized `briefing-shell.tsx`'s flat 12-item sidebar into the explicit
+11-chapter structure, numbered, with pages grouped under their chapter
+(not renamed routes — same URLs, same files, just organized navigation):
+
+1. Research Overview → Overview
+2. India & the Transition Challenge → National Context
+3. Published Pathways & Research Gaps → Evidence Library
+4. Sector & Technology Assessment → Technology Framework
+5. Data & Model Methodology → Methodology
+6. Sector Laboratories → Live Results + Sector Dossiers (2 pages, 1 chapter)
+7. Interventions & Scenario Builder → Interventions Explorer
+8. Financial & Feasibility Assessment → Financial Assessment
+9. Validation & Uncertainty → Validation
+10. Findings & Policy Recommendations → Findings & Policy
+11. Thesis Repository → Glossary (placeholder; real Thesis Repository
+    page still to be built — see next item)
+
+No URLs changed, no files moved — purely a navigation reorganization,
+zero regression risk. Verified in browser: all 11 numbered chapter
+headers render with their pages grouped correctly.
+
+Also caught and fixed one remaining dev-testing phrase during this
+verification pass ("Prove the deployed MILP/LP solver is actually
+reachable") that the earlier language-audit sweep missed.
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40
