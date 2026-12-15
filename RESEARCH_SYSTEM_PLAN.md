@@ -6,6 +6,80 @@
 
 ---
 
+## STATUS SUMMARY (updated 2026-12-15 — read this first)
+
+**Push status: still held.** Nothing has been pushed to origin since the
+explicit "abhi push mat karwa" instruction. All work below is committed
+locally only. Ask before pushing, or wait for explicit instruction.
+
+**What genuinely exists now** (all verified: typecheck + build + browser,
+every number traced to a real source or live solver call):
+- Phase 0 correctness: cache-staleness bug found and fixed (real root
+  cause: stale pre-baked cache serving wrong numbers), CCTS scope
+  corrected (verified against the real Jan 2026 notification), several
+  fabricated/wrong figures found and corrected (textile -66.2%, steel
+  "~104 Mt" dossier figure, cement's capex table — all were invented or
+  wrong, now fixed with real sourced values).
+- Single-source-of-truth data layer: `lib/intervention-registry.ts`,
+  `lib/national-context.ts`, `lib/financial-data.ts`,
+  `lib/scenario-builder.ts`, `lib/historical-calibration.ts`,
+  `lib/independent-benchmarking.ts`, `lib/mathematical-verification.ts`,
+  `lib/validation-data.ts`, `lib/research-overview.ts`,
+  `lib/thesis-repository.ts` — each one real data, not duplicated
+  hardcoded copies.
+- All 11 chapters have real content (not placeholder pages): nav is
+  consolidated and numbered (§5.15); Chapter 11 (Thesis Repository) has
+  a real bibliography, the actual MILP/LP formulation (verified against
+  the solver code), 5 reproducible experiment payloads, and dataset
+  exports (§5.16).
+- Validation & Uncertainty (Chapter 9) is now genuinely deep: historical
+  calibration (5 sectors, real government data, §5.11), independent
+  benchmarking against NITI's own cement/aluminium roadmaps (§5.12, a
+  major finding: this project's cement NZS is 2.2-2.8x NITI's own
+  net-zero target), mathematical verification (§5.13), and a full
+  re-investigation of steel's "9/9 null" sensitivity claim that found it
+  does NOT hold for 3 of 5 variables re-tested (§5.9/5.13-area, search
+  "STEEL_REINVESTIGATION").
+- Module J (Proposed Integrated Transition Scenario) is real and run for
+  4 of 5 sectors against the live backend, with 4 distinct interaction
+  patterns found (negative/positive/additive/null) — see §5.9.
+- Evaluator-facing language audit done once (§5.10) — dev-status, file
+  paths, function names, "this session" language removed from every
+  page. This needs to stay true for any NEW content added later — write
+  new sections in this register from the start, don't scrub after.
+- Chapter-content audit started (not finished): Chapter 1 had a real gap
+  (the specified title was never implemented — fixed), Chapter 4 was
+  missing its Technology Interaction Matrix (fixed), Chapter 6 had no
+  cross-references to Chapters 8/9 (fixed). Chapters 2, 3, 5, 7, 8, 10
+  have NOT yet been audited against the full checklist (motivation,
+  literature, data, methodology, assumptions, interactive analysis,
+  results, comparison, interpretation, policy implications, limitations,
+  citations) — this is real, scoped remaining work, not finished.
+
+**What is explicitly NOT done yet** (do not claim otherwise):
+- Sensitivity analysis still covers only 4 variables per sector (16 +
+  5 steel-specific = 21 checks total). The directive asked for CAPEX,
+  OPEX, efficiency, deployment timelines, capacity constraints and
+  technology-penetration limits too, with multiple perturbation levels,
+  tornado charts, switching thresholds and sensitivity rankings — none
+  of that breadth exists yet, only the core price/WACC checks.
+- No Monte Carlo / joint multi-variable uncertainty analysis exists.
+- No automated regression-test harness re-runs the sensitivity or
+  verification checks after a future model/config change (the cache-
+  freshness script, §6, is a related but different problem).
+- Quantified independent benchmarking exists for only 2 of 5 sectors
+  (cement, aluminium) — steel, fertiliser, textile remain qualitative.
+- The hypothesis in §5.12 (cement's NZS gap vs NITI's own target is
+  likely explained by under-aggressive CCUS activation) has NOT been
+  confirmed by actually re-running the model with CCUS maximised.
+
+**Next session should**: continue the per-chapter audit (Chapters 2, 3,
+5, 7, 8, 10 against the full content checklist above), then expand
+sensitivity analysis breadth per the still-open item above, in that
+order of priority.
+
+---
+
 ## 0. Governing decisions (locked in by user, 2026-12-14)
 
 - Full 11-chapter architecture, NOT phase-gated on per-phase approval.
