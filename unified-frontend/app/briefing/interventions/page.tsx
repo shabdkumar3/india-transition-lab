@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ListChecks, ExternalLink, Zap, X, FlaskConical, AlertTriangle } from "lucide-react";
+import { ListChecks, ExternalLink, Zap, X, FlaskConical, AlertTriangle, ScatterChartIcon } from "lucide-react";
 import { BriefingShell, Section, SourceChip, T, CARD, SECTOR_COLORS } from "../briefing-shell";
+import {
+  ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell as RCell,
+} from "recharts";
 import {
   INTERVENTIONS, STATUS_LABEL, STATUS_COLOR, TYPE_COLOR,
   type InterventionStatus as Status,
@@ -124,6 +127,44 @@ export default function InterventionsExplorerPage() {
             );
           })}
         </div>
+      </Section>
+
+      <Section id="comparison-dashboard" icon={<ScatterChartIcon size={16} color={T.accent} />} title="Intervention comparison dashboard"
+        subtitle="Every intervention with a comparable 2070 effect, plotted against its implementation maturity — reveals which levers are both well-evidenced and impactful, vs weakly evidenced or weak in effect.">
+        <ResponsiveContainer width="100%" height={300}>
+          <ScatterChart margin={{ top: 10, right: 20, bottom: 10, left: 0 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" />
+            <XAxis type="number" dataKey="maturity" name="Implementation status" domain={[-0.5, 3.5]}
+              ticks={[0, 1, 2, 3]} tickFormatter={(v) => ["Excluded", "Blocked", "Documented", "Implemented"][v] ?? ""}
+              tick={{ fontSize: 10, fill: T.dim }} />
+            <YAxis type="number" dataKey="effect" name="2070 effect" unit="%" tick={{ fontSize: 11, fill: T.dim }}
+              label={{ value: "2070 CO₂ effect (%)", angle: -90, position: "insideLeft", style: { fontSize: 10, fill: T.dim } }} />
+            <ZAxis range={[60, 60]} />
+            <Tooltip cursor={{ strokeDasharray: "3 3" }}
+              content={({ payload }) => {
+                if (!payload || !payload[0]) return null;
+                const d = payload[0].payload as { label: string; sector: string; effect: number };
+                return (
+                  <div style={{ background: "#fff", border: `1px solid ${T.border}`, padding: "6px 10px", fontSize: 11 }}>
+                    <b>{d.sector} · {d.label}</b><br/>2070 effect: {d.effect}%
+                  </div>
+                );
+              }} />
+            {SECTORS.map(sector => {
+              const maturityOf = { screened: 0, blocked: 1, paper: 2, live: 3 } as Record<string, number>;
+              const data = INTERVENTIONS
+                .filter(i => i.sector === sector && i.effect2070 !== null)
+                .map(i => ({ maturity: maturityOf[i.status], effect: i.effect2070, label: i.name, sector: i.sector }));
+              return <Scatter key={sector} data={data} fill={SECTOR_COLORS[sector.toLowerCase()]} name={sector} />;
+            })}
+          </ScatterChart>
+        </ResponsiveContainer>
+        <p style={{ fontSize: 11.5, color: T.muted, lineHeight: 1.6, margin: "8px 0 0" }}>
+          Excludes the 4 candidates with no comparable 2070 figure (infeasible or structurally not-yet-implementable
+          cases — see the explorer above for those). Fertiliser&apos;s +341.5% point (a carbon-price-removal
+          sensitivity, not an additive lever) is the clear outlier on the effect axis; excluding it, most
+          implemented levers cluster between -75% and +15%.
+        </p>
       </Section>
 
       {/* Module J: Proposed Integrated Transition Scenario — the original contribution */}

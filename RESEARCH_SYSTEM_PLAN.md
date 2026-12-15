@@ -119,8 +119,19 @@ bioenergy)" residual category rather than silently folding unaccounted
 percentages into Renewables or pretending the 4 named categories summed
 to 100%.
 
-**Next session should**: continue the per-chapter audit (Chapters 7, 8,
-10 remain — note Chapters 2, 3 and 5 are now done), then continue
+**UPDATE 2026-12-15, same session**: audited Chapter 7 (Interventions &
+Scenario Builder). Found Module I's "Intervention Comparison Dashboard
+scatter plot" requirement entirely absent. Added a real scatter chart
+plotting every intervention with a comparable 2070 effect against its
+implementation maturity (Excluded/Blocked/Documented/Implemented),
+coloured by sector — real data (effect2070 + status from the registry),
+not fabricated cost data (no per-intervention $/t cost data exists, so a
+true MAC-curve scatter was not attempted). Verified in browser:
+fertiliser's +341.5% outlier is clearly visible, confirming the chart
+reads correctly. Chapters 8 and 10 remain unaudited.
+
+**Next session should**: continue the per-chapter audit (Chapters 8, 10
+remain — note Chapters 2, 3, 5 and 7 are now done), then continue
 expanding sensitivity breadth (OPEX, efficiency, deployment timelines,
 capacity constraints remain untested), tornado-chart visualisation, and
 switching-threshold identification, in that order of priority.
