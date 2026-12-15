@@ -8,7 +8,7 @@ import {
 import {
   NATIONAL_INVESTMENT_BY_SECTOR, NATIONAL_FINANCING_NOTES,
   SECTOR_INVESTMENT, SECTOR_INVESTMENT_TOTAL_CPS_TN, SECTOR_INVESTMENT_TOTAL_NZS_TN,
-  TOP_DOWN_VS_BOTTOM_UP_NOTE,
+  TOP_DOWN_VS_BOTTOM_UP_NOTE, IMPLIED_COST_PER_TONNE, IMPLIED_COST_METHOD_NOTE,
 } from "@/lib/financial-data";
 
 export default function FinancialPage() {
@@ -109,6 +109,42 @@ export default function FinancialPage() {
 
       <Section id="reconciliation" icon={<AlertTriangle size={16} color="#b45309" />} title="Top-down vs bottom-up: an honest reconciliation">
         <p style={{ fontSize: 13, color: T.sub, lineHeight: 1.7, margin: 0 }}>{TOP_DOWN_VS_BOTTOM_UP_NOTE}</p>
+      </Section>
+
+      <Section id="implied-cost" icon={<TrendingUp size={16} color={T.accent} />} title="Implied cost per tonne abated"
+        subtitle="Computed directly from the live model: the cumulative whole-system cost change an intervention causes, divided by the cumulative CO₂ it avoids.">
+        <p style={{ fontSize: 12, color: "#b45309", lineHeight: 1.6, margin: "0 0 12px" }}>{IMPLIED_COST_METHOD_NOTE}</p>
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+            <thead>
+              <tr style={{ borderBottom: `1px solid ${T.border}` }}>
+                {["Sector", "Intervention", "Δ Total cost (USD M)", "Δ CO₂ (cumulative Mt)", "Implied USD/t"].map(h => (
+                  <th key={h} style={{ textAlign: "left", padding: "6px 8px", color: T.dim, fontWeight: 700, fontSize: 10, textTransform: "uppercase" }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {IMPLIED_COST_PER_TONNE.map(c => (
+                <tr key={c.sector} style={{ borderBottom: `1px solid ${T.border}` }}>
+                  <td style={{ padding: "7px 8px", fontWeight: 600, color: SECTOR_COLORS[c.sector.toLowerCase()] }}>{c.sector}</td>
+                  <td style={{ padding: "7px 8px", color: T.sub }}>{c.intervention}</td>
+                  <td style={{ padding: "7px 8px", color: T.muted }}>{c.deltaCostUSDMillion.toLocaleString()}</td>
+                  <td style={{ padding: "7px 8px", color: T.muted }}>{c.deltaCO2CumulativeMt.toLocaleString()}</td>
+                  <td style={{ padding: "7px 8px", fontWeight: 700, color: c.impliedUSDPerTonne < 0 ? "#16a34a" : T.text }}>
+                    {c.impliedUSDPerTonne < 0 ? "−" : ""}${Math.abs(c.impliedUSDPerTonne).toFixed(2)}/t
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 12 }}>
+          {IMPLIED_COST_PER_TONNE.map(c => (
+            <p key={c.sector} style={{ fontSize: 11.5, color: T.muted, lineHeight: 1.6, margin: 0 }}>
+              <b style={{ color: T.sub }}>{c.sector}:</b> {c.comparisonNote}
+            </p>
+          ))}
+        </div>
       </Section>
     </BriefingShell>
   );

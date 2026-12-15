@@ -130,10 +130,26 @@ true MAC-curve scatter was not attempted). Verified in browser:
 fertiliser's +341.5% outlier is clearly visible, confirming the chart
 reads correctly. Chapters 8 and 10 remain unaudited.
 
-**Next session should**: continue the per-chapter audit (Chapters 8, 10
-remain — note Chapters 2, 3, 5 and 7 are now done), then continue
-expanding sensitivity breadth (OPEX, efficiency, deployment timelines,
-capacity constraints remain untested), tornado-chart visualisation, and
+**UPDATE 2026-12-15, same session**: audited Chapter 8 (Financial &
+Feasibility Assessment). Found the "Marginal Abatement Cost formula"
+requirement entirely absent — no NPV or MAC calculation of any kind
+existed. Computed real implied-cost-per-tonne figures directly from the
+live solver for 2 interventions (cumulative whole-model total_cost delta
+/ cumulative CO2 delta, 2024-2070): steel's comprehensive CCUS gives
+$45.32/t (consistent in order of magnitude with typical literature CCUS
+costs); aluminium's scrap realignment gives -$304.02/t (cost-saving,
+same DIRECTION as the manuscript's own cited CEEW figure of -$25/t, but
+~12x larger in magnitude — reported as an unreconciled discrepancy, not
+papered over). Explicitly labelled as an undiscounted, whole-model
+illustrative figure, NOT a standard levelized/discounted MAC curve
+point, with the distinction spelled out on the page itself so it cannot
+be mistaken for a publication-grade MAC calculation. Chapter 10 remains
+unaudited.
+
+**Next session should**: audit Chapter 10 (Findings & Policy
+Recommendations, the last unaudited chapter), then continue expanding
+sensitivity breadth (OPEX, efficiency, deployment timelines, capacity
+constraints remain untested), tornado-chart visualisation, and
 switching-threshold identification, in that order of priority.
 
 ---

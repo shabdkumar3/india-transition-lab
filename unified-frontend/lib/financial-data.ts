@@ -84,3 +84,36 @@ export const SECTOR_INVESTMENT_TOTAL_NZS_TN =
 
 export const TOP_DOWN_VS_BOTTOM_UP_NOTE =
   "This project's 5 sectors, summed, require ~USD 0.88 trillion (CPS) to ~USD 0.92 trillion (NZS) cumulative investment by 2070 by the live model's own capex terms -- roughly 26% of NITI's national 'Industry' CPS figure (USD 3.42tn) but only ~15% of its NZS figure (USD 6.11tn). This is a real, reportable finding, not a discrepancy to paper over: these 5 sectors are a major but partial share of India's industrial economy (excluding chemicals, auto manufacturing, electronics, pharma, food processing and most captive-power decarbonisation capex), so a share below 100% is expected. The more notable gap is growth rate: NITI's national industry figure grows 79% from CPS to NZS (3.42->6.11), while this project's 5-sector sum grows only ~4.5% (0.88->0.92) -- aluminium's model-computed NZS investment is actually LOWER than CPS (NZS shifts toward lower-capex secondary/scrap routes). This suggests the national NZS industry figure is likely driven substantially by capex this project's current sector models do not yet price -- CCUS infrastructure, green-hydrogen production plant and captive renewable power, each of which exists as a toggle/cap in these models but may not carry its own full capex term in every backend. Flagged as an open item for Phase 1 model extension, not resolved here.";
+
+// ── Implied cost per tonne abated ("marginal abatement cost"-style)
+//    for 2 interventions, computed directly: (cumulative total_cost with
+//    the intervention minus cumulative total_cost under RUN-0) divided by
+//    (cumulative CO2 avoided), summed year-by-year across 2024-2070 from
+//    the live solver. This is an UNDISCOUNTED, whole-model total-cost
+//    figure (capex + opex + carbon price, everything in the objective),
+//    not a standard discounted/levelized MAC curve point -- stated
+//    explicitly, not presented as equivalent to one.
+export interface ImpliedCostPerTonne {
+  sector: string;
+  intervention: string;
+  deltaCostUSDMillion: number;
+  deltaCO2CumulativeMt: number;
+  impliedUSDPerTonne: number;
+  comparisonNote: string;
+}
+export const IMPLIED_COST_PER_TONNE: ImpliedCostPerTonne[] = [
+  {
+    sector: "Steel", intervention: "Comprehensive CCUS deployment (INT-03)",
+    deltaCostUSDMillion: 1070604.3, deltaCO2CumulativeMt: -23623.3,
+    impliedUSDPerTonne: 45.32,
+    comparisonNote: "Consistent in order of magnitude with typically-cited CCUS abatement costs in the literature (commonly USD 40-100/t for industrial CCUS), though this figure is undiscounted and whole-model, not a standard levelized cost.",
+  },
+  {
+    sector: "Aluminium", intervention: "Scrap/secondary supply-cap realignment (INT-04)",
+    deltaCostUSDMillion: -505238.6, deltaCO2CumulativeMt: -1661.8,
+    impliedUSDPerTonne: -304.02,
+    comparisonNote: "Negative (cost-saving), the same DIRECTION the manuscript's own cited source gives (CEEW's MAC curve ranks scrap as the most cost-negative lever, at approximately -USD 25/tCO2), but the MAGNITUDE here is roughly 12x larger. This discrepancy is reported explicitly, not reconciled -- the two figures likely differ in scope (this project's whole-model total-cost change vs CEEW's narrower marginal process-cost estimate) and this has not been independently investigated further.",
+  },
+];
+export const IMPLIED_COST_METHOD_NOTE =
+  "This is not a standard discounted or levelized marginal abatement cost (MAC) curve. A proper MAC point requires discounting both the cost and the abatement to present value over the asset's life and expressing the result per tonne of ANNUAL abatement at a reference year, not per tonne of UNDISCOUNTED CUMULATIVE abatement summed across 47 years, as computed here. This simpler calculation (total undiscounted cost change / total undiscounted CO2 change, both cumulative 2024-2070) is presented as an illustrative, directionally useful figure, not a publication-grade MAC curve point -- building the latter is listed as remaining work in the research tracker.";
