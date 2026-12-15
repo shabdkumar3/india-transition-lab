@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { BookMarked, Sigma, FlaskConical, Download, FileCode } from "lucide-react";
+import Link from "next/link";
+import { BookMarked, Sigma, FlaskConical, Download, FileCode, ArrowRight } from "lucide-react";
 import { BriefingShell, Section, T, CARD, SourceChip } from "../briefing-shell";
-import { BIBLIOGRAPHY, MATH_FORMULATION, REPRODUCIBLE_RUNS, CODE_ANNEXURE_NOTE } from "@/lib/thesis-repository";
+import { BIBLIOGRAPHY, REPRODUCIBLE_RUNS, CODE_ANNEXURE_NOTE } from "@/lib/thesis-repository";
 import { EXTERNAL_SOURCES } from "@/lib/briefing-data";
 import { INTERVENTIONS } from "@/lib/intervention-registry";
 import { SECTOR_CALIBRATION } from "@/lib/historical-calibration";
@@ -39,20 +40,15 @@ export default function ThesisRepositoryPage() {
         </button>
       </Section>
 
-      <Section id="math-formulation" icon={<Sigma size={16} color={T.accent} />} title="Mathematical formulation"
-        subtitle="The actual optimisation structure the deployed solvers use, verified directly against the model source code — not a generic MILP textbook template.">
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          {MATH_FORMULATION.map(m => (
-            <div key={m.title} style={{ ...CARD, padding: 14 }}>
-              <p style={{ fontSize: 13, fontWeight: 700, color: T.text, margin: "0 0 8px" }}>{m.title}</p>
-              <pre style={{
-                fontSize: 11.5, color: T.sub, background: T.bg, padding: 12, borderRadius: 6,
-                overflowX: "auto", margin: "0 0 8px", fontFamily: "ui-monospace, monospace", lineHeight: 1.6,
-              }}>{m.latex}</pre>
-              <p style={{ fontSize: 11.5, color: T.muted, lineHeight: 1.6, margin: 0 }}>{m.note}</p>
-            </div>
-          ))}
-        </div>
+      <Section id="math-formulation" icon={<Sigma size={16} color={T.accent} />} title="Mathematical formulation">
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.6, margin: "0 0 10px" }}>
+          The full mathematical formulation (decision variables, objective function, demand/capacity/resource
+          constraints), verified directly against the model source code, is owned by the Data &amp; Model
+          Methodology chapter — not duplicated here, per this site&apos;s single-source-of-truth principle.
+        </p>
+        <Link href="/briefing/methodology#formulation" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12.5, color: T.accent, textDecoration: "none", fontWeight: 600 }}>
+          View the full formulation in Data &amp; Model Methodology <ArrowRight size={13} />
+        </Link>
       </Section>
 
       <Section id="reproducible-experiments" icon={<FlaskConical size={16} color={T.accent} />} title="Reproducible experiments"

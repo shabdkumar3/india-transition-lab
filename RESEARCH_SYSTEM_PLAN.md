@@ -96,9 +96,20 @@ showing each gap individually. This directly satisfies Module C's
 explicit "Research Gap Identification" requirement, which the chapter
 previously had zero content for.
 
-**Next session should**: continue the per-chapter audit (Chapters 2, 5,
-7, 8, 10 remain against the full content checklist above — note Chapter
-3 is now done), then continue expanding sensitivity breadth (OPEX,
+**UPDATE 2026-12-15, same session**: audited Chapter 5 (Data & Model
+Methodology, `/briefing/methodology`). Found a real single-source-of-
+truth violation: the chapter's own "modelling core" section had a
+simplified, slightly-imprecise generic formulation (no SLACK/shortfall
+term, no resource-accounting block, ambiguous on steel's annualised vs
+overnight capex) while the REAL, code-verified formulation lived on
+Thesis Repository instead — backwards, since the content-ownership table
+(§2) says "Mathematical equations" belongs to Model Methodology. Fixed:
+moved the real `MATH_FORMULATION` content to own this chapter, and
+Thesis Repository now links to it instead of duplicating.
+
+**Next session should**: continue the per-chapter audit (Chapters 2, 7,
+8, 10 remain against the full content checklist above — note Chapters 3
+and 5 are now done), then continue expanding sensitivity breadth (OPEX,
 efficiency, deployment timelines, capacity constraints remain untested),
 tornado-chart visualisation, and switching-threshold identification, in
 that order of priority.

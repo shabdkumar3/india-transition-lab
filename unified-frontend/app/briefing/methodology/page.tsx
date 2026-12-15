@@ -8,6 +8,7 @@ import {
   ResponsiveContainer, Legend,
 } from "recharts";
 import { statusCounts, TOTAL_INTERVENTIONS } from "@/lib/intervention-registry";
+import { MATH_FORMULATION } from "@/lib/thesis-repository";
 
 const _sc = statusCounts();
 
@@ -104,20 +105,21 @@ export default function MethodologyDeepDivePage() {
     >
       {/* MILP formulation card */}
       <Section id="formulation" icon={<Cpu size={16} color={T.accent} />} title="The modelling core"
-        subtitle="All 5 sectors share a common solver structure: minimise total system cost over 2024-2070 subject to demand, capacity, resource and policy constraints.">
-        <div style={{ padding: 14, background: T.bg, borderRadius: 8, border: `1px solid ${T.border}`, fontFamily: "monospace", fontSize: 11.5, color: T.text, lineHeight: 1.7, overflowX: "auto" }}>
-          <div style={{ marginBottom: 6 }}>
-            <b>min</b>{"  "}<span style={{ color: T.accent }}>Σ_t Σ_r</span> [ CAPEX_r(t) · NewCap_r(t) + OPEX_r(t) · Prod_r(t) + CarbonPrice(t) · CO₂_r(t) ]
-          </div>
-          <div style={{ color: T.muted }}>subject to:</div>
-          <div>  <b>demand:</b> Σ_r Prod_r(t) ≥ Demand(t)                    — all t</div>
-          <div>  <b>capacity:</b> Prod_r(t) ≤ ExistingCap_r + ΣCumNewCap_r(t)  — all r, t</div>
-          <div>  <b>resource:</b> Σ_r Res_r · Prod_r(t) ≤ Supply(t)             — scrap, H₂, NG, electricity</div>
-          <div>  <b>policy:</b> ramp limits · cutoffs · PLI · NGHM · CCUS       — scenario-specific</div>
-          <div>  <b>bounds:</b> NewCap_r(t), Prod_r(t) ≥ 0                        — non-negativity</div>
+        subtitle="The actual optimisation structure the deployed solvers use, verified directly against the model source code.">
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {MATH_FORMULATION.map(m => (
+            <div key={m.title} style={{ ...CARD, padding: 12 }}>
+              <p style={{ fontSize: 12.5, fontWeight: 700, color: T.text, margin: "0 0 6px" }}>{m.title}</p>
+              <pre style={{
+                fontSize: 11, color: T.sub, background: T.bg, padding: 10, borderRadius: 6,
+                overflowX: "auto", margin: "0 0 6px", fontFamily: "ui-monospace, monospace", lineHeight: 1.6,
+              }}>{m.latex}</pre>
+              <p style={{ fontSize: 11, color: T.muted, lineHeight: 1.6, margin: 0 }}>{m.note}</p>
+            </div>
+          ))}
         </div>
         <p style={{ fontSize: 11.5, color: T.muted, lineHeight: 1.6, margin: "12px 0 0" }}>
-          <b>Steel</b>: full Pyomo MILP (6 routes, integer new-build decisions, HiGHS solver). <b>Cement, aluminium, fertiliser, textile</b>: scipy <code>milp</code> annual LP with route-level cost minimisation. Both solve 2024–2070 inclusive (47 years).
+          <b>Steel</b>: full Pyomo MILP (6 routes, integer new-build decisions, HiGHS solver). <b>Cement, aluminium, fertiliser, textile</b>: scipy <code>milp</code>, jointly solved across the full 2024–2070 horizon (47 years) rather than year-by-year — see the Validation &amp; Uncertainty chapter&apos;s mathematical verification for confirmation that demand satisfaction and emissions accounting hold exactly in this joint solve. A reproducible example request for each formulation is available in the Thesis Repository.
         </p>
       </Section>
 
