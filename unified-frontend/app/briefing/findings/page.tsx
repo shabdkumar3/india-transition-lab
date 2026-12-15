@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Lightbulb, TrendingDown, TrendingUp, Target, AlertCircle } from "lucide-react";
+import { Lightbulb, TrendingDown, TrendingUp, Target, AlertCircle, Shuffle } from "lucide-react";
 import { BriefingShell, Section, Stat, SourceChip, T, CARD, SECTOR_COLORS } from "../briefing-shell";
 import {
   BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LabelList,
@@ -97,6 +97,35 @@ export default function FindingsPage() {
             </div>
           ))}
         </div>
+      </Section>
+
+      <Section id="resource-competition" icon={<Shuffle size={16} color={T.accent} />} title="Cross-sector resource competition: green hydrogen"
+        subtitle="Steel and fertiliser both draw on the same national green-hydrogen supply story. Does one sector's demand compete with the other's?">
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, margin: "0 0 10px" }}>
+          Both sectors model a green-hydrogen-based route against a national supply story explicitly tied to the
+          National Green Hydrogen Mission (NGHM): steel&apos;s H₂-DRI-EAF route ramps toward a baseline hydrogen
+          supply of 14 Mt/yr by 2070 (this project&apos;s own estimate of steel&apos;s share of the national
+          mission target, not a confirmed government sectoral allocation), while fertiliser&apos;s Green-H₂ route
+          is bounded by the IEA Sustainable Development Scenario&apos;s estimate that India could account for 25%
+          of global electrolysis-based ammonia capacity by 2050 (25-30 GW of electrolyser capacity).
+        </p>
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, margin: "0 0 10px" }}>
+          Steel&apos;s hydrogen demand is independently verified to be supply-capped rather than price-sensitive in
+          this project&apos;s own model (see Validation &amp; Uncertainty: a ±50%+ hydrogen price change produces
+          zero change in steel&apos;s 2070 outcome), which is consistent with a genuinely binding national supply
+          constraint rather than a modelling artefact. If steel&apos;s and fertiliser&apos;s hydrogen demand both
+          draw on the same finite near-term electrolyser build-out, the two sectors are, in principle, competing
+          for the same scarce early-stage supply.
+        </p>
+        <p style={{ fontSize: 12.5, color: "#b45309", lineHeight: 1.7, margin: 0 }}>
+          <b>What cannot currently be established:</b> a quantified comparison (e.g. &quot;combined 2030 demand
+          exceeds the NGHM&apos;s target by X Mt&quot;) requires converting fertiliser&apos;s electrolyser-capacity
+          figure (GW) into an annual hydrogen mass figure (Mt/yr), which needs an assumed capacity factor — an
+          assumption this project has explicitly declined to invent, for the same reason the Financial Assessment
+          and other chapters decline to fill unsourced parameters. Until an India-specific electrolyser capacity-
+          factor figure is sourced, this remains a qualitative finding (the two sectors plausibly compete for the
+          same early-stage supply) rather than a quantified one.
+        </p>
       </Section>
 
       <Section id="policy-matrix" icon={<Target size={16} color={T.accent} />} title="Policy implications matrix"

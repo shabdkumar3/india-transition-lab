@@ -589,6 +589,21 @@ canonical 2070 results (5 sectors x CPS/NZS):
 
 New `lib/mathematical-verification.ts`, added to `/briefing/validation`.
 
+## 5.14 Cross-sector resource competition (BUILT 2026-12-15)
+
+Added the previously-missing "Cross-sector resource competition" finding
+to `/briefing/findings`: steel and fertiliser both model a green-hydrogen
+route against the same national supply story (NGHM). Steel's H2 demand is
+independently confirmed supply-capped, not price-sensitive, in this
+project's own model (consistent with Validation chapter's sensitivity
+checks). A QUANTIFIED comparison (combined demand vs NGHM target) would
+require converting fertiliser's electrolyser-capacity figure (GW) to an
+annual mass figure (Mt/yr) via an assumed capacity factor — an assumption
+this project has already, elsewhere, explicitly declined to invent.
+Reported honestly as a qualitative finding (the sectors plausibly
+compete for scarce early-stage supply) rather than forcing a fabricated
+quantified number.
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40
