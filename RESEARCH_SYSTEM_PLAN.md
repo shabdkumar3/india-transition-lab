@@ -87,11 +87,21 @@ null, consistent with and reinforcing its already-documented fixed-blend
 explanation. Updated SECTOR_ROBUSTNESS counts and VALIDATION_SUMMARY
 accordingly.
 
-**Next session should**: continue the per-chapter audit (Chapters 2, 3,
-5, 7, 8, 10 against the full content checklist above), then continue
-expanding sensitivity breadth (OPEX, efficiency, deployment timelines,
-capacity constraints remain untested), tornado-chart visualisation, and
-switching-threshold identification, in that order of priority.
+**UPDATE 2026-12-15, same session**: audited Chapter 3 (Published
+Pathways & Research Gaps, `/briefing/sources`). Found all 8 entries of
+`GAPS` (carefully researched, each with topic/what_sources_report/
+what_is_absent) were never displayed anywhere on the site — only ever
+counted as a stat. Added a "Research gap identification" section
+showing each gap individually. This directly satisfies Module C's
+explicit "Research Gap Identification" requirement, which the chapter
+previously had zero content for.
+
+**Next session should**: continue the per-chapter audit (Chapters 2, 5,
+7, 8, 10 remain against the full content checklist above — note Chapter
+3 is now done), then continue expanding sensitivity breadth (OPEX,
+efficiency, deployment timelines, capacity constraints remain untested),
+tornado-chart visualisation, and switching-threshold identification, in
+that order of priority.
 
 ---
 

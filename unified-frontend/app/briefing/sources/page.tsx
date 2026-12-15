@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Library, Filter, ExternalLink } from "lucide-react";
+import { Library, Filter, ExternalLink, AlertTriangle } from "lucide-react";
 import { BriefingShell, Section, Stat, T, CARD, SECTOR_COLORS } from "../briefing-shell";
-import { SOURCES, EXTERNAL_SOURCES } from "@/lib/briefing-data";
+import { SOURCES, EXTERNAL_SOURCES, GAPS } from "@/lib/briefing-data";
 import {
   PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, Legend,
@@ -111,6 +111,23 @@ export default function SourcesPage() {
           </ResponsiveContainer>
         </Section>
       </div>
+
+      <Section id="research-gaps" icon={<AlertTriangle size={16} color="#b45309" />} title="Research gap identification"
+        subtitle={`${GAPS.length} documented gaps, inconsistencies or absences found while triangulating the sources above against each other and against this project's own model — reported individually, not just counted.`}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {GAPS.map(g => (
+            <div key={g.id} style={{ ...CARD, padding: 12, borderLeft: `3px solid #b45309` }}>
+              <div style={{ display: "flex", gap: 8, alignItems: "baseline", marginBottom: 6 }}>
+                <code style={{ fontSize: 10.5, color: T.dim, fontWeight: 700 }}>{g.id}</code>
+                <p style={{ fontSize: 12.5, fontWeight: 700, color: T.text, margin: 0 }}>{g.topic}</p>
+                <span style={{ fontSize: 10, color: T.muted, marginLeft: "auto" }}>{g.sector}</span>
+              </div>
+              <p style={{ fontSize: 11.5, color: T.sub, lineHeight: 1.6, margin: "0 0 4px" }}><b>What the sources report:</b> {g.what_sources_report}</p>
+              <p style={{ fontSize: 11.5, color: T.muted, lineHeight: 1.6, margin: 0 }}><b>What is absent:</b> {g.what_is_absent}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
 
       {/* Filter bar */}
       <Section id="list" icon={<Filter size={16} color={T.accent} />} title="Browse all sources"
