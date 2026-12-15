@@ -47,14 +47,33 @@ every number traced to a real source or live solver call):
   paths, function names, "this session" language removed from every
   page. This needs to stay true for any NEW content added later — write
   new sections in this register from the start, don't scrub after.
-- Chapter-content audit started (not finished): Chapter 1 had a real gap
-  (the specified title was never implemented — fixed), Chapter 4 was
-  missing its Technology Interaction Matrix (fixed), Chapter 6 had no
-  cross-references to Chapters 8/9 (fixed). Chapters 2, 3, 5, 7, 8, 10
-  have NOT yet been audited against the full checklist (motivation,
-  literature, data, methodology, assumptions, interactive analysis,
-  results, comparison, interpretation, policy implications, limitations,
-  citations) — this is real, scoped remaining work, not finished.
+- Chapter-content audit now COMPLETE for all 10 content chapters (the
+  full checklist: motivation, literature, data, methodology, assumptions,
+  interactive analysis, results, comparison, interpretation, policy
+  implications, limitations, citations). Real gaps found and fixed in
+  each: Chapter 1 (specified title never implemented), Chapter 2 (Energy
+  Demand/Supply Sankey requirement had zero content — a real Sankey
+  needs flow data this project's PDF extraction didn't yield, so a real,
+  honestly-scoped stacked-bar primary-energy-mix chart was built instead,
+  §this entry), Chapter 3 (8 real research gaps were counted but never
+  displayed — now shown individually), Chapter 4 (missing Technology
+  Interaction Matrix), Chapter 5 (math formulation was owned by the
+  wrong chapter per the content-ownership table — moved), Chapter 6 (no
+  cross-references to Chapters 8/9), Chapter 7 (Intervention Comparison
+  Dashboard scatter plot entirely absent — built from real registry
+  data, §this entry), Chapter 8 (Marginal Abatement Cost requirement
+  entirely absent — computed 2 real implied-cost-per-tonne figures
+  directly from the live solver, explicitly NOT a standard discounted
+  MAC curve, §this entry), Chapter 10 (Implementation Roadmap and
+  Conclusions sections both absent — built from the existing Policy
+  Matrix and Original Contribution content, not new claims, §this
+  entry). Chapter 9 was already audited in depth earlier this session.
+  This is a genuine milestone: every chapter in the 11-chapter structure
+  now has real, checked content against the full content checklist —
+  NOT a claim that each chapter is now beyond further improvement (see
+  the remaining items below, especially sensitivity breadth and
+  benchmarking coverage, which are real further-depth work, not
+  audit-checklist gaps).
 
 **What is explicitly NOT done yet** (do not claim otherwise):
 - Sensitivity analysis still covers only 4 variables per sector (16 +
@@ -146,11 +165,34 @@ point, with the distinction spelled out on the page itself so it cannot
 be mistaken for a publication-grade MAC calculation. Chapter 10 remains
 unaudited.
 
-**Next session should**: audit Chapter 10 (Findings & Policy
-Recommendations, the last unaudited chapter), then continue expanding
-sensitivity breadth (OPEX, efficiency, deployment timelines, capacity
-constraints remain untested), tornado-chart visualisation, and
-switching-threshold identification, in that order of priority.
+**UPDATE 2026-12-15, same session**: audited Chapter 10 (Findings &
+Policy Recommendations) — the last unaudited chapter, completing the
+full 10-chapter content audit. Found the "Implementation Roadmap
+timeline" and "Conclusions" requirements both entirely absent. Added an
+"Implementation sequencing" section that groups the same 6 levers
+already in the Policy Matrix by how far each already is from being a
+real policy instrument (already-in-motion / near-term-action-needed /
+structural-longer-horizon) — explicitly a re-sequencing of existing
+analysis, not a new empirical timeline claim. Added a "Conclusions"
+section that restates the research question, the 3-finding original
+contribution (reusing `lib/research-overview.ts`'s already-verified
+text, not inventing new claims), and an explicit statement of where the
+evidence runs out. Verified both in browser.
+
+**Next session should** (priority order): expand sensitivity-analysis
+breadth (OPEX, efficiency, deployment timelines, capacity constraints,
+technology-penetration limits remain untested — only price/WACC/
+green-premium/CAPEX covered so far), build tornado-chart and
+switching-threshold visualisation for the existing sensitivity checks,
+consider Monte Carlo or a transparent scenario-ensemble uncertainty
+analysis, extend independent benchmarking beyond cement/aluminium if an
+equivalent locally-held roadmap document can be found for steel/
+fertiliser/textile, and confirm or refute the cement-CCUS-under-
+activation hypothesis by actually re-running the model with CCUS
+parameters maximised. A second-pass re-audit of all 10 chapters (this
+was the first pass; the directive explicitly warns a first pass is not
+a guarantee of completeness) is lower priority than these substantive
+analytical gaps.
 
 ---
 

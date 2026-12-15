@@ -7,6 +7,40 @@ import {
   BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LabelList,
 } from "recharts";
 import { INTERVENTIONS, type Intervention, statusCounts, TOTAL_INTERVENTIONS } from "@/lib/intervention-registry";
+import { RESEARCH_QUESTION, ORIGINAL_CONTRIBUTION } from "@/lib/research-overview";
+
+// Implementation sequencing derived from the Policy Matrix above, not a
+// new empirical claim -- groups the same 6 levers by how far each
+// already is from being a real, live policy instrument, per the
+// provenance already documented in POLICY_MATRIX's "who"/"takeaway"
+// fields (e.g. CCTS already notified Jan 2026; aluminium's scrap lever
+// has literally no dedicated policy yet).
+const ROADMAP_PHASES = [
+  {
+    phase: "Already in motion (2026)",
+    items: [
+      "CCTS compliance obligations for steel, cement, textile & secondary aluminium are notified (13 Jan 2026) -- the policy exists; this project's finding is that a published, credible PRICE and INTENSITY TARGET for each obligated sector still needs to follow, since an uncertain price produces a null modelled response.",
+      "BEE PAT-to-CCTS transition is underway for existing covered sectors; cement's own dominant lever (efficiency) is already a cost-saving, industry-implementable action needing frictions removed, not new funding.",
+      "National Green Hydrogen Mission's 5 Mt-by-2030 target is already set; this project's finding is that supply infrastructure (electrolyser capacity), not price support, is the binding constraint for steel's H₂-DRI route.",
+    ],
+  },
+  {
+    phase: "Near-term action needed (towards 2030)",
+    items: [
+      "Aluminium has no dedicated scrap/secondary-recycling policy equivalent to steel's 2019 Scrap Recycling Policy, despite scrap realignment being aluminium's single largest and (by this project's own calculation above) cost-negative lever -- the clearest concrete policy gap this analysis surfaces.",
+      "CCUS Mission pilot-scale caps (e.g. cement's 0.67 Mt/yr) materially change modelled 2070 outcomes; the timing of scale-up beyond pilot scale is a first-order, still-undecided policy choice for cement, steel and aluminium alike.",
+      "Aluminium and textile still lack a published CCTS price/intensity target even though both are now within notified coverage -- closing this gap is a precondition for the carbon-price lever to function as intended for either sector.",
+    ],
+  },
+  {
+    phase: "Structural, longer-horizon dependencies (2030s-2070)",
+    items: [
+      "Steel and fertiliser's green-hydrogen pathways both depend on the same national electrolyser build-out; this project's cross-sector resource-competition finding (see above) is that neither sector's own modelling currently prices in the other's demand on that shared capacity.",
+      "Cement's process (calcination) emissions cannot be fully resolved by any fuel or electricity switch -- its 2070 gap to NITI's own roadmap net-zero target depends on CCUS activation and alternative-binder uptake reaching far beyond what current pilot-scale caps allow.",
+      "PLI schemes exist across all 5 sectors but, per the Policy Matrix above, their alignment with the specific decarbonisation routes this project models is uneven -- revisiting PLI eligibility criteria against route-level outcomes is a longer-horizon institutional task, not a 2026-2030 one.",
+    ],
+  },
+];
 
 // Derived, not hardcoded: per sector, the intervention with the largest
 // |effect2070| among those that actually produced a comparable number
@@ -152,6 +186,20 @@ export default function FindingsPage() {
         </div>
       </Section>
 
+      <Section id="roadmap" icon={<Target size={16} color={T.accent} />} title="Implementation sequencing"
+        subtitle="The same 6 levers from the Policy Matrix above, grouped by how far each already is from being a real, live policy instrument — a sequencing read off the existing analysis, not a new empirical claim.">
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {ROADMAP_PHASES.map((p, i) => (
+            <div key={p.phase} style={{ ...CARD, padding: 14, borderLeft: `3px solid ${["#16a34a", "#b45309", T.accent][i]}` }}>
+              <h4 style={{ fontSize: 13, fontWeight: 700, color: T.text, margin: "0 0 8px" }}>{p.phase}</h4>
+              <ul style={{ fontSize: 12, color: T.sub, lineHeight: 1.7, paddingLeft: 18, margin: 0 }}>
+                {p.items.map((it, j) => <li key={j} style={{ marginBottom: 4 }}>{it}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+
       <Section id="limits" icon={<AlertCircle size={16} color="#b45309" />} title="What this does NOT claim">
         <ul style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
           <li><b>Not a forecast.</b> Results are conditional on each scenario's stated assumptions and NITI Vol.4 demand.</li>
@@ -160,6 +208,26 @@ export default function FindingsPage() {
           <li><b>Not an endorsement.</b> Nuclear, CBAM, blue hydrogen etc. appear where sources document them — this project doesn&apos;t vote for or against any.</li>
           <li><b>Not uniformly executed.</b> {statusCounts().live} of {TOTAL_INTERVENTIONS} candidate interventions have been run through the live model; the remainder are documented analytically from the source evidence. See <Link href="/briefing/interventions" style={{ color: T.accent }}>Interventions Explorer</Link> for each candidate&apos;s status.</li>
         </ul>
+      </Section>
+
+      <Section id="conclusions" icon={<Lightbulb size={16} color={T.accent} />} title="Conclusions">
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.75, margin: "0 0 10px" }}>
+          This project set out to answer: <i>&quot;{RESEARCH_QUESTION}&quot;</i>
+        </p>
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.75, margin: "0 0 10px" }}>
+          The modelling across 5 sectors, 25 candidate interventions and one proposed integrated scenario does not
+          support a single dominant lever or a uniform policy prescription. Instead, three findings carry across
+          sectors and are defensible against the evidence assembled here: {ORIGINAL_CONTRIBUTION}
+        </p>
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.75, margin: 0 }}>
+          None of this is a forecast of what India&apos;s industrial sector will do by 2070 — it is a conditional,
+          auditable account of what this project&apos;s own models say would happen under stated assumptions, checked
+          against historical production data, two independently published roadmaps, and a documented sensitivity
+          exercise (see <Link href="/briefing/validation" style={{ color: T.accent }}>Validation &amp; Uncertainty</Link>).
+          Where the evidence runs out — aluminium&apos;s net-zero roadmap target, a full cross-sector hydrogen
+          capacity-balance, discounted marginal abatement cost curves — this project says so explicitly rather than
+          filling the gap with an invented number.
+        </p>
       </Section>
     </BriefingShell>
   );
