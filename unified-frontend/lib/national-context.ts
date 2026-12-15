@@ -100,6 +100,27 @@ export const SECTOR_TRANSITION_TABLE: SectorTransitionRow[] = [
 export const SECTOR_TRANSITION_NOTE =
   "These CPS/NZS figures are THIS PROJECT'S OWN model output (RUN-0 under each sector's internally-configured NZS carbon-price and technology-availability assumptions), not an independent NITI Vol.4 scenario result. NITI Vol.4 (the sector-specific pathways volume where an official Table E1 CPS/NZS comparison would live) is not held locally this session and its figures could not be independently re-verified here -- see the Research Gaps below for a documented, previously-found inconsistency specifically regarding cement's Vol.4 demand figure. Cement's unusually small CPS→NZS reduction (-9.3%, far below steel's -92.0%) reflects that ~55-60% of cement's emissions are process CO2 from limestone calcination, which no technology switch alone removes -- this is a genuine structural finding, documented in the cement manuscript and the Methodology page, not a modelling error.";
 
+// ── National primary energy supply mix, 2070, CPS vs NZS (NITI Vol.1,
+//    Figure 4.3, p.51) -- the real, sourced equivalent of an energy
+//    supply/demand breakdown, visualised here as a stacked comparison
+//    rather than a Sankey diagram, since the underlying PDF extraction
+//    did not yield the year-by-year, source-to-sector flow data a true
+//    Sankey needs (see RESEARCH_SYSTEM_PLAN.md for this scoping note).
+export interface EnergyMixRow {
+  scenario: "CPS" | "NZS";
+  coal: number; oil: number; gas: number; renewables: number; other: number;
+}
+// coal/oil/gas/renewables are the 4 categories the source text names
+// explicitly with numbers; "other" is the arithmetic residual to 100%
+// (Figure 4.3's legend also lists Nuclear and Bioenergy as separate
+// categories, but the source text extracted did not give their
+// individual 2070 percentages) -- shown honestly as an unlabelled
+// residual, not invented or silently folded into renewables.
+export const ENERGY_MIX_2070: EnergyMixRow[] = [
+  { scenario: "CPS", coal: 30, oil: 16, gas: 8, renewables: 32, other: 14 },
+  { scenario: "NZS", coal: 3, oil: 7, gas: 4, renewables: 63, other: 23 },
+];
+
 // ── Genuine evidence conflicts carried over from lib/briefing-data.ts GAPS
 //    (already-extracted, carefully page-cited findings about where NITI's
 //    own volumes disagree with each other or with this project's repo --

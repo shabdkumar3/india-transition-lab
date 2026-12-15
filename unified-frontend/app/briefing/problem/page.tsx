@@ -8,6 +8,7 @@ import {
 } from "recharts";
 import {
   NATIONAL_FIGURES, SECTOR_TRANSITION_TABLE, SECTOR_TRANSITION_NOTE, NATIONAL_EVIDENCE_GAPS_NOTE,
+  ENERGY_MIX_2070,
 } from "@/lib/national-context";
 
 const nf = (id: string) => NATIONAL_FIGURES.find(f => f.id === id)!;
@@ -178,13 +179,29 @@ export default function ProblemPage() {
           <Stat label="Electricity share of final energy, 2070" value="40%" unit="CPS" />
           <Stat label="Electricity share of final energy, 2070" value="60%" unit="NZS" color="#16a34a" />
         </div>
-        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, margin: "0 0 8px" }}>
+        <p style={{ fontSize: 12.5, color: T.sub, lineHeight: 1.7, margin: "0 0 12px" }}>
           By 2070, CPS still runs on <b>30% coal, 16% oil, 8% gas, 32% renewables</b> in the primary energy mix.
           NZS reaches <b>3% coal, 7% oil, 4% gas, 63% renewables</b> — a near-complete reversal of the fossil/
           renewable split in the same 47-year horizon. {nf("NF-11").quote}
         </p>
-        <p style={{ fontSize: 11, color: T.dim, margin: 0 }}>
-          <SourceChip id="REF-001" label="NITI Vol.1, Figures 4.1, 4.3, 4.5" />
+        <ResponsiveContainer width="100%" height={160}>
+          <BarChart data={ENERGY_MIX_2070} layout="vertical" margin={{ top: 4, right: 20, left: 8, bottom: 4 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" horizontal={false} />
+            <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11, fill: T.dim }} unit="%" />
+            <YAxis type="category" dataKey="scenario" width={50} tick={{ fontSize: 12, fill: T.sub, fontWeight: 700 }} />
+            <Tooltip contentStyle={{ background: "#fff", border: `1px solid ${T.border}`, borderRadius: 6, fontSize: 12 }} />
+            <Legend wrapperStyle={{ fontSize: 11 }} />
+            <Bar dataKey="coal" stackId="mix" fill="#374151" name="Coal" />
+            <Bar dataKey="oil" stackId="mix" fill="#b45309" name="Oil" />
+            <Bar dataKey="gas" stackId="mix" fill="#ea580c" name="Gas" />
+            <Bar dataKey="renewables" stackId="mix" fill="#16a34a" name="Renewables" />
+            <Bar dataKey="other" stackId="mix" fill="#cbd5e1" name="Other (nuclear, bioenergy — not separately sourced)" />
+          </BarChart>
+        </ResponsiveContainer>
+        <p style={{ fontSize: 11, color: T.dim, margin: "8px 0 0" }}>
+          <SourceChip id="REF-001" label="NITI Vol.1, Figures 4.1, 4.3, 4.5" /> — &quot;Other&quot; is the residual to
+          100%; the source names nuclear and bioenergy as separate categories but this extraction did not yield
+          their individual 2070 percentages, so they are shown honestly as an unlabelled residual rather than invented.
         </p>
       </Section>
 

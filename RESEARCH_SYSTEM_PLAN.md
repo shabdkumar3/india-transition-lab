@@ -107,12 +107,23 @@ Thesis Repository instead — backwards, since the content-ownership table
 moved the real `MATH_FORMULATION` content to own this chapter, and
 Thesis Repository now links to it instead of duplicating.
 
-**Next session should**: continue the per-chapter audit (Chapters 2, 7,
-8, 10 remain against the full content checklist above — note Chapters 3
-and 5 are now done), then continue expanding sensitivity breadth (OPEX,
-efficiency, deployment timelines, capacity constraints remain untested),
-tornado-chart visualisation, and switching-threshold identification, in
-that order of priority.
+**UPDATE 2026-12-15, same session**: audited Chapter 2 (India & the
+Transition Challenge, `/briefing/problem`). Found the explicitly-named
+"Energy Demand/Supply Sankey" requirement had zero content — primary
+energy mix data existed only as prose, not visualised. A true Sankey
+needs year-by-year source-to-sector flow data this project's PDF
+extraction did not yield (scoped honestly, not forced); added instead a
+real stacked-bar visualisation of the actual sourced 2070 primary-energy
+mix (CPS vs NZS, NITI Vol.1 Figure 4.3), with an honest "Other (nuclear,
+bioenergy)" residual category rather than silently folding unaccounted
+percentages into Renewables or pretending the 4 named categories summed
+to 100%.
+
+**Next session should**: continue the per-chapter audit (Chapters 7, 8,
+10 remain — note Chapters 2, 3 and 5 are now done), then continue
+expanding sensitivity breadth (OPEX, efficiency, deployment timelines,
+capacity constraints remain untested), tornado-chart visualisation, and
+switching-threshold identification, in that order of priority.
 
 ---
 
