@@ -631,6 +631,39 @@ Also caught and fixed one remaining dev-testing phrase during this
 verification pass ("Prove the deployed MILP/LP solver is actually
 reachable") that the earlier language-audit sweep missed.
 
+## 5.16 Thesis Repository (BUILT 2026-12-15)
+
+Built as substantive content, not a collection of download buttons, per
+the explicit instruction. New route `/briefing/thesis-repository`:
+
+- **Bibliography**: all 23 external sources formatted as a proper
+  academic reference list (institution/year/title/URL), generated
+  directly from the already-verified `EXTERNAL_SOURCES` data — not
+  hand-retyped, so it can never drift from the Evidence Library.
+- **Mathematical formulation**: the actual decision variables, objective
+  function, demand-satisfaction, capacity-accounting and resource-
+  accounting constraints, verified directly against `optimization/
+  objective.py` and `constraints.py` (the same code audited during the
+  steel sensitivity re-investigation) — not a generic MILP textbook
+  template. Each block cross-references the specific finding elsewhere
+  on this site that the formulation explains (e.g. the shortfall-penalty
+  term explains why demand satisfaction holds exactly in every
+  Mathematical Verification check).
+- **Reproducible experiments**: 5 exact request payloads (steel RUN-0,
+  steel's Module J integrated scenario, cement RUN-0, cement's Module J
+  scenario, steel's iron-ore sensitivity check) with a one-click copy
+  button, so any headline result on this site can be independently
+  re-executed against the live deployed model.
+- **Code and configuration annexure**: a real description of the
+  model architecture (Pyomo/HiGHS for steel, scipy.optimize.milp for the
+  other 4) and the provenance-tagging discipline in every config file.
+- **Dataset exports**: JSON download for the Evidence Library, the full
+  25-entry intervention registry, and the historical-calibration table —
+  genuine data exports, in addition to (not instead of) the substantive
+  content above.
+
+Added to the nav under Chapter 11 alongside Glossary.
+
 ## 6. Cache integrity (addresses "prevent this recurring")
 
 Added 2026-12-14, in response to the explicit ask: "regenerating the 40

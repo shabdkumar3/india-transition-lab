@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Home, AlertCircle, Library, BookOpenCheck, Workflow, Cpu, Zap, ListChecks,
-  Lightbulb, Factory, GraduationCap, Landmark, FlaskConical,
+  Lightbulb, Factory, GraduationCap, Landmark, FlaskConical, BookMarked,
 } from "lucide-react";
 
 export const T = {
@@ -59,6 +59,7 @@ const CHAPTERS: { n: number; chapter: string; pages: { href: string; label: stri
     { href: "/briefing/findings", label: "Findings & Policy", Icon: Lightbulb },
   ]},
   { n: 11, chapter: "Thesis Repository", pages: [
+    { href: "/briefing/thesis-repository", label: "Repository", Icon: BookMarked },
     { href: "/briefing/glossary", label: "Glossary", Icon: GraduationCap },
   ]},
 ];
